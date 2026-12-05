@@ -54,7 +54,7 @@ for (const key in schema) {
 	await fs
 		.readFile(`extends/${key.match(/\w+$/)?.[0]}.txt`, "utf-8")
 		.then(async data => {
-			const extendData = data.split("\r\n").filter(line => !bagBindings.has(line))
+			const extendData = data.split(/\r?\n/).filter(line => !bagBindings.has(line))
 			await ext(extendData).then(v => console.log(`Extended ${key} with ${extendData.length} values`))
 		})
 		.catch(() => ext())
