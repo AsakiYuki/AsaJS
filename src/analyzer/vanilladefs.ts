@@ -4801,7 +4801,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "image",
             "extend": {
                 "name": "background_image",
-                "namespace": "furnace_pocket"
+                "namespace": "beacon_pocket"
             }
         },
         "beacon_panel/root_panel": {
@@ -4867,6 +4867,146 @@ export const vanilladefs: VanillaDefs = {
                 "name": "flying_item_renderer",
                 "namespace": "common"
             }
+        }
+    },
+    "beta_feedback_qr": {
+        "beta_feedback_qr": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "screen",
+            "extend": {
+                "name": "base_screen",
+                "namespace": "common"
+            }
+        },
+        "background": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "image",
+            "extend": {
+                "name": "screen_background",
+                "namespace": "common"
+            }
+        },
+        "beta_feedback_qr_screen_content": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "panel",
+            "children": [
+                "dialog"
+            ]
+        },
+        "beta_feedback_qr_screen_content/dialog": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "panel",
+            "extend": {
+                "name": "beta_feedback_qr_popup",
+                "namespace": "beta_feedback_qr"
+            }
+        },
+        "beta_feedback_qr_popup": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "panel",
+            "extend": {
+                "name": "main_panel_one_button",
+                "namespace": "common_dialogs"
+            }
+        },
+        "close_button": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "button",
+            "extend": {
+                "name": "light_text_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "main_panel_qr": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "stack_panel",
+            "children": [
+                "left_panel",
+                "divider",
+                "right_panel"
+            ]
+        },
+        "main_panel_qr/left_panel": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "left_panel",
+                "namespace": "beta_feedback_qr"
+            }
+        },
+        "main_panel_qr/divider": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_divider",
+                "namespace": "common"
+            }
+        },
+        "main_panel_qr/right_panel": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "right_panel",
+                "namespace": "beta_feedback_qr"
+            }
+        },
+        "left_panel": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "stack_panel",
+            "children": [
+                "header",
+                "header_padding",
+                "body_text_line1",
+                "body_line_padding",
+                "body_text_line2"
+            ]
+        },
+        "left_panel/header": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "label",
+            "extend": {
+                "name": "minecraftTenLabel",
+                "namespace": "common"
+            }
+        },
+        "left_panel/header_padding": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "panel"
+        },
+        "left_panel/body_text_line1": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "label"
+        },
+        "left_panel/body_line_padding": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "panel"
+        },
+        "left_panel/body_text_line2": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "label"
+        },
+        "right_panel": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "stack_panel",
+            "children": [
+                "qr_panel"
+            ]
+        },
+        "right_panel/qr_panel": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "panel",
+            "children": [
+                "qr_border",
+                "qr_code"
+            ]
+        },
+        "right_panel/qr_panel/qr_border": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "image"
+        },
+        "right_panel/qr_panel/qr_code": {
+            "file": "ui/beta_feedback_qr.json",
+            "type": "custom"
         }
     },
     "blast_furnace": {
@@ -7725,33 +7865,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "cartography"
             }
         },
-        "inventory_panel": {
-            "file": "ui/cartography_screen_pocket.json",
-            "type": "stack_panel",
-            "children": [
-                "inventory_title_label_centerer",
-                "inventory_scroll_panel"
-            ]
-        },
-        "inventory_panel/inventory_title_label_centerer": {
-            "file": "ui/cartography_screen_pocket.json",
-            "type": "panel",
-            "children": [
-                "inventory_title_label"
-            ]
-        },
-        "inventory_panel/inventory_title_label_centerer/inventory_title_label": {
-            "file": "ui/cartography_screen_pocket.json",
-            "type": "label"
-        },
-        "inventory_panel/inventory_scroll_panel": {
-            "file": "ui/cartography_screen_pocket.json",
-            "type": "panel",
-            "extend": {
-                "name": "inventory_scroll_panel",
-                "namespace": "cartography_pocket"
-            }
-        },
         "inventory_scroll_panel": {
             "file": "ui/cartography_screen_pocket.json",
             "type": "panel",
@@ -7839,8 +7952,8 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/cartography_screen_pocket.json",
             "type": "stack_panel",
             "extend": {
-                "name": "inventory_panel",
-                "namespace": "cartography_pocket"
+                "name": "pocket_inventory_panel",
+                "namespace": "pocket_containers"
             }
         },
         "left_tab_inventory": {
@@ -9572,10 +9685,7 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "realms_world_item_grid",
                 "padding_0",
-                "add_realm_button",
-                "ten_player_button",
-                "padding_1",
-                "two_player_button"
+                "add_realm_button"
             ]
         },
         "realms_scroll_panel/realms_stack_panel/realms_world_item_grid": {
@@ -9595,26 +9705,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "add_realm_button",
-                "namespace": "choose_realm"
-            }
-        },
-        "realms_scroll_panel/realms_stack_panel/ten_player_button": {
-            "file": "ui/choose_realm_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "ten_player_button",
-                "namespace": "choose_realm"
-            }
-        },
-        "realms_scroll_panel/realms_stack_panel/padding_1": {
-            "file": "ui/choose_realm_screen.json",
-            "type": "panel"
-        },
-        "realms_scroll_panel/realms_stack_panel/two_player_button": {
-            "file": "ui/choose_realm_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "two_player_button",
                 "namespace": "choose_realm"
             }
         },
@@ -9645,28 +9735,16 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
+        "plus": {
+            "file": "ui/choose_realm_screen.json",
+            "type": "image"
+        },
         "add_realm_button": {
             "file": "ui/choose_realm_screen.json",
             "type": "button",
             "extend": {
                 "name": "action_button_dark_text",
                 "namespace": "settings_common"
-            }
-        },
-        "ten_player_button": {
-            "file": "ui/choose_realm_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button_dark_text",
-                "namespace": "settings_common"
-            }
-        },
-        "two_player_button": {
-            "file": "ui/choose_realm_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
             }
         },
         "realms_world_content_panel": {
@@ -9882,7 +9960,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "image",
             "extend": {
                 "name": "plus",
-                "namespace": "realms_slots"
+                "namespace": "choose_realm"
             }
         },
         "slot_content_panel/world_slot_top/world_thumbnail": {
@@ -10248,24 +10326,8 @@ export const vanilladefs: VanillaDefs = {
         "bonus_coins_stack/currency_panel/currency_price_panel": {
             "file": "ui/coin_purchase_screen.json",
             "type": "image",
-            "children": [
-                "price",
-                "debug_price"
-            ]
-        },
-        "bonus_coins_stack/currency_panel/currency_price_panel/price": {
-            "file": "ui/coin_purchase_screen.json",
-            "type": "label",
             "extend": {
-                "name": "price",
-                "namespace": "coin_purchase"
-            }
-        },
-        "bonus_coins_stack/currency_panel/currency_price_panel/debug_price": {
-            "file": "ui/coin_purchase_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "price",
+                "name": "currency_price_panel",
                 "namespace": "coin_purchase"
             }
         },
@@ -10418,24 +10480,8 @@ export const vanilladefs: VanillaDefs = {
         "call_out_bonus_coins_stack/currency_panel/currency_price_panel": {
             "file": "ui/coin_purchase_screen.json",
             "type": "image",
-            "children": [
-                "price",
-                "debug_price"
-            ]
-        },
-        "call_out_bonus_coins_stack/currency_panel/currency_price_panel/price": {
-            "file": "ui/coin_purchase_screen.json",
-            "type": "label",
             "extend": {
-                "name": "price",
-                "namespace": "coin_purchase"
-            }
-        },
-        "call_out_bonus_coins_stack/currency_panel/currency_price_panel/debug_price": {
-            "file": "ui/coin_purchase_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "price",
+                "name": "currency_price_panel",
                 "namespace": "coin_purchase"
             }
         },
@@ -10525,10 +10571,15 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/coin_purchase_screen.json",
             "type": "image"
         },
+        "price_disclaimer": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "label"
+        },
         "coin_purchase_panel": {
             "file": "ui/coin_purchase_screen.json",
             "type": "stack_panel",
             "children": [
+                "price_disclaimer",
                 "padding_0",
                 "not_enough_coins_panel",
                 "padding_1",
@@ -10536,6 +10587,14 @@ export const vanilladefs: VanillaDefs = {
                 "divider_panel",
                 "faq_button"
             ]
+        },
+        "coin_purchase_panel/price_disclaimer": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "price_disclaimer",
+                "namespace": "coin_purchase"
+            }
         },
         "coin_purchase_panel/padding_0": {
             "file": "ui/coin_purchase_screen.json",
@@ -10730,24 +10789,8 @@ export const vanilladefs: VanillaDefs = {
         "bundle_coins_stack/currency_panel/currency_price_panel": {
             "file": "ui/coin_purchase_screen.json",
             "type": "image",
-            "children": [
-                "price",
-                "debug_price"
-            ]
-        },
-        "bundle_coins_stack/currency_panel/currency_price_panel/price": {
-            "file": "ui/coin_purchase_screen.json",
-            "type": "label",
             "extend": {
-                "name": "price",
-                "namespace": "coin_purchase"
-            }
-        },
-        "bundle_coins_stack/currency_panel/currency_price_panel/debug_price": {
-            "file": "ui/coin_purchase_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "price",
+                "name": "currency_price_panel",
                 "namespace": "coin_purchase"
             }
         },
@@ -10755,12 +10798,51 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/coin_purchase_screen.json",
             "type": "panel"
         },
+        "currency_price_panel": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "image",
+            "children": [
+                "price",
+                "debug_price"
+            ]
+        },
+        "currency_price_panel/price": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "price",
+                "namespace": "coin_purchase"
+            }
+        },
+        "currency_price_panel/debug_price": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "price",
+                "namespace": "coin_purchase"
+            }
+        },
+        "bundle_callout_background_OLD": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "image",
+            "children": [
+                "bevel"
+            ]
+        },
+        "bundle_callout_background_OLD/bevel": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "image"
+        },
+        "bundle_callout_background": {
+            "file": "ui/coin_purchase_screen.json",
+            "type": "image"
+        },
         "bundle_button_content": {
             "file": "ui/coin_purchase_screen.json",
             "type": "panel",
             "children": [
                 "bundle_coins_stack",
-                "call_out_background"
+                "callout_background"
             ]
         },
         "bundle_button_content/bundle_coins_stack": {
@@ -10771,16 +10853,9 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "coin_purchase"
             }
         },
-        "bundle_button_content/call_out_background": {
+        "bundle_button_content/callout_background": {
             "file": "ui/coin_purchase_screen.json",
-            "type": "image",
-            "children": [
-                "bevel"
-            ]
-        },
-        "bundle_button_content/call_out_background/bevel": {
-            "file": "ui/coin_purchase_screen.json",
-            "type": "image"
+            "type": "unknown"
         },
         "bundle_offer_panel": {
             "file": "ui/coin_purchase_screen.json",
@@ -13878,8 +13953,8 @@ export const vanilladefs: VanillaDefs = {
                 "content_section_vertical_padding_1",
                 "popular_packs_label_panel",
                 "content_section_vertical_padding_2",
-                "content_pack_types",
                 "content_packs_included",
+                "content_pack_types",
                 "content_section_vertical_padding_3"
             ]
         },
@@ -13923,19 +13998,19 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "csb"
             }
         },
-        "csb_content_section/content_pack_types": {
-            "file": "ui/csb_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "content_pack_types_section",
-                "namespace": "csb_content"
-            }
-        },
         "csb_content_section/content_packs_included": {
             "file": "ui/csb_sections/content_section.json",
             "type": "stack_panel",
             "extend": {
                 "name": "content_packs_included_section",
+                "namespace": "csb_content"
+            }
+        },
+        "csb_content_section/content_pack_types": {
+            "file": "ui/csb_sections/content_section.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "content_pack_types_section",
                 "namespace": "csb_content"
             }
         },
@@ -14190,8 +14265,9 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "children": [
                 "padding_0",
-                "pack_grid",
                 "view_all_packs_panel",
+                "padding_after_ctas",
+                "pack_grid",
                 "padding_1"
             ]
         },
@@ -14201,14 +14277,6 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "empty_panel",
                 "namespace": "common"
-            }
-        },
-        "popular_packs/pack_grid": {
-            "file": "ui/csb_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "packs_collection",
-                "namespace": "csb_content"
             }
         },
         "popular_packs/view_all_packs_panel": {
@@ -14238,6 +14306,22 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "light_content_button",
                 "namespace": "common_buttons"
+            }
+        },
+        "popular_packs/padding_after_ctas": {
+            "file": "ui/csb_sections/content_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "empty_panel",
+                "namespace": "common"
+            }
+        },
+        "popular_packs/pack_grid": {
+            "file": "ui/csb_sections/content_section.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "packs_collection",
+                "namespace": "csb_content"
             }
         },
         "popular_packs/padding_1": {
@@ -15288,6 +15372,48 @@ export const vanilladefs: VanillaDefs = {
                 "name": "light_text_button",
                 "namespace": "common_buttons"
             }
+        },
+        "csb_gold_icon_button_content": {
+            "file": "ui/csb_sections/csb_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "empty_panel",
+                "namespace": "common"
+            },
+            "children": [
+                "csb_button_icon_panel",
+                "csb_button_label_panel"
+            ]
+        },
+        "csb_gold_icon_button_content/csb_button_icon_panel": {
+            "file": "ui/csb_sections/csb_common.json",
+            "type": "panel",
+            "children": [
+                "csb_icon"
+            ]
+        },
+        "csb_gold_icon_button_content/csb_button_icon_panel/csb_icon": {
+            "file": "ui/csb_sections/csb_common.json",
+            "type": "image"
+        },
+        "csb_gold_icon_button_content/csb_button_label_panel": {
+            "file": "ui/csb_sections/csb_common.json",
+            "type": "panel",
+            "children": [
+                "csb_button_label"
+            ]
+        },
+        "csb_gold_icon_button_content/csb_button_label_panel/csb_button_label": {
+            "file": "ui/csb_sections/csb_common.json",
+            "type": "label"
+        },
+        "csb_gold_icon_button": {
+            "file": "ui/csb_sections/csb_common.json",
+            "type": "button",
+            "extend": {
+                "name": "csb_gold_button",
+                "namespace": "common_csb"
+            }
         }
     },
     "csb_purchase_amazondevicewarning": {
@@ -16200,83 +16326,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "label"
         }
     },
-    "csb_packs": {
-        "view_all_packs_screen": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "store_base_screen",
-                "namespace": "common_store"
-            }
-        },
-        "view_packs_screen_content": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "panel",
-            "children": [
-                "main_panel"
-            ]
-        },
-        "view_packs_screen_content/main_panel": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "store_header_with_coins",
-                "namespace": "common_store"
-            }
-        },
-        "csb_view_packs_screen_main_panel": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "sidebar_view",
-                "namespace": "sidebar_navigation"
-            }
-        },
-        "main_panel": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "input_panel",
-            "children": [
-                "offers",
-                "progress_loading"
-            ]
-        },
-        "main_panel/offers": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "main_panel/progress_loading": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
-            }
-        },
-        "scrolling_content_stack": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding_0",
-                "store_factory"
-            ]
-        },
-        "scrolling_content_stack/padding_0": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "panel"
-        },
-        "scrolling_content_stack/store_factory": {
-            "file": "ui/csb_sections/csb_view_packs_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "store_section_factory",
-                "namespace": "common_store"
-            }
-        }
-    },
     "csb_welcome": {
         "csb_welcome_screen": {
             "file": "ui/csb_sections/csb_welcome_screen.json",
@@ -16754,9 +16803,18 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "csb"
             },
             "children": [
+                "free_weekend_panel",
                 "landing_section_vertical_padding",
                 "landing_content"
             ]
+        },
+        "landing_content_section/free_weekend_panel": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "free_weekend_panel",
+                "namespace": "csb_landing"
+            }
         },
         "landing_content_section/landing_section_vertical_padding": {
             "file": "ui/csb_sections/landing_section.json",
@@ -16824,6 +16882,85 @@ export const vanilladefs: VanillaDefs = {
         "vertical_small_spacer": {
             "file": "ui/csb_sections/landing_section.json",
             "type": "panel"
+        },
+        "free_weekend_label_title": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "label"
+        },
+        "free_weekend_label_body": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "label"
+        },
+        "free_weekend_labels": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "stack_panel",
+            "children": [
+                "free_weekend_label_title",
+                "free_weekend_label_body"
+            ]
+        },
+        "free_weekend_labels/free_weekend_label_title": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "label",
+            "extend": {
+                "name": "free_weekend_label_title",
+                "namespace": "csb_landing"
+            }
+        },
+        "free_weekend_labels/free_weekend_label_body": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "label",
+            "extend": {
+                "name": "free_weekend_label_body",
+                "namespace": "csb_landing"
+            }
+        },
+        "free_weekend_label_padded": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "stack_panel",
+            "children": [
+                "label_spacer",
+                "free_weekend_labels"
+            ]
+        },
+        "free_weekend_label_padded/label_spacer": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "panel"
+        },
+        "free_weekend_label_padded/free_weekend_labels": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "free_weekend_labels",
+                "namespace": "csb_landing"
+            }
+        },
+        "free_weekend_panel": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "panel",
+            "children": [
+                "colored_square_sizer",
+                "free_weekend_label_padded"
+            ]
+        },
+        "free_weekend_panel/colored_square_sizer": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "panel",
+            "children": [
+                "colored_square"
+            ]
+        },
+        "free_weekend_panel/colored_square_sizer/colored_square": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "image"
+        },
+        "free_weekend_panel/free_weekend_label_padded": {
+            "file": "ui/csb_sections/landing_section.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "free_weekend_label_padded",
+                "namespace": "csb_landing"
+            }
         },
         "vertical_large_spacer": {
             "file": "ui/csb_sections/landing_section.json",
@@ -17586,6 +17723,183 @@ export const vanilladefs: VanillaDefs = {
             "type": "image",
             "extend": {
                 "name": "screen_background",
+                "namespace": "common"
+            }
+        }
+    },
+    "data_driven_container": {
+        "item_grid": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "grid"
+        },
+        "container_label": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "chest_label",
+                "namespace": "chest"
+            }
+        },
+        "panel_top_half": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "panel",
+            "children": [
+                "container_label",
+                "item_grid"
+            ]
+        },
+        "panel_top_half/container_label": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "container_label",
+                "namespace": "data_driven_container"
+            }
+        },
+        "panel_top_half/item_grid": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "grid",
+            "extend": {
+                "name": "item_grid",
+                "namespace": "data_driven_container"
+            }
+        },
+        "selected_item_details": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "selected_item_details",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "panel",
+            "children": [
+                "container_gamepad_helpers",
+                "selected_item_details_factory",
+                "item_lock_notification_factory",
+                "root_panel"
+            ]
+        },
+        "desktop_panel/container_gamepad_helpers": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "container_gamepad_helpers",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/selected_item_details_factory": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "factory",
+            "extend": {
+                "name": "selected_item_details_factory",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/item_lock_notification_factory": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "factory",
+            "extend": {
+                "name": "item_lock_notification_factory",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/root_panel": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "root_panel",
+                "namespace": "common"
+            },
+            "children": [
+                "common_panel",
+                "container_panel",
+                "inventory_selected_icon_button",
+                "gamepad_cursor"
+            ]
+        },
+        "desktop_panel/root_panel/common_panel": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "common_panel",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/root_panel/container_panel": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "panel",
+            "children": [
+                "panel_top_half",
+                "inventory_panel_bottom_half_with_label",
+                "hotbar_grid",
+                "inventory_take_progress_icon_button",
+                "flying_item_renderer"
+            ]
+        },
+        "desktop_panel/root_panel/container_panel/panel_top_half": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "panel_top_half",
+                "namespace": "data_driven_container"
+            }
+        },
+        "desktop_panel/root_panel/container_panel/inventory_panel_bottom_half_with_label": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_panel_bottom_half_with_label",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/root_panel/container_panel/hotbar_grid": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "grid",
+            "extend": {
+                "name": "hotbar_grid_template",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/root_panel/container_panel/inventory_take_progress_icon_button": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "inventory_take_progress_icon_button",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/root_panel/container_panel/flying_item_renderer": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "custom",
+            "extend": {
+                "name": "flying_item_renderer",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/root_panel/inventory_selected_icon_button": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "inventory_selected_icon_button",
+                "namespace": "common"
+            }
+        },
+        "desktop_panel/root_panel/gamepad_cursor": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "gamepad_cursor_button",
+                "namespace": "common"
+            }
+        },
+        "screen": {
+            "file": "ui/data_driven_container_screen.json",
+            "type": "screen",
+            "extend": {
+                "name": "inventory_screen_common",
                 "namespace": "common"
             }
         }
@@ -19411,13 +19725,156 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "chat"
             }
         },
-        "dev_console_dialog": {
+        "clipboard_icon": {
+            "file": "ui/dev_console_screen.json",
+            "type": "image"
+        },
+        "clipboard_button_content": {
             "file": "ui/dev_console_screen.json",
             "type": "panel",
+            "children": [
+                "stack_panel"
+            ]
+        },
+        "clipboard_button_content/stack_panel": {
+            "file": "ui/dev_console_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "icon_panel",
+                "offset",
+                "label_panel"
+            ]
+        },
+        "clipboard_button_content/stack_panel/icon_panel": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel",
+            "children": [
+                "icon"
+            ]
+        },
+        "clipboard_button_content/stack_panel/icon_panel/icon": {
+            "file": "ui/dev_console_screen.json",
+            "type": "image",
             "extend": {
-                "name": "main_panel_no_buttons",
-                "namespace": "common_dialogs"
+                "name": "clipboard_icon",
+                "namespace": "dev_console"
             }
+        },
+        "clipboard_button_content/stack_panel/offset": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel"
+        },
+        "clipboard_button_content/stack_panel/label_panel": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel",
+            "children": [
+                "label"
+            ]
+        },
+        "clipboard_button_content/stack_panel/label_panel/label": {
+            "file": "ui/dev_console_screen.json",
+            "type": "label"
+        },
+        "copy_button": {
+            "file": "ui/dev_console_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "clear_icon": {
+            "file": "ui/dev_console_screen.json",
+            "type": "image"
+        },
+        "clear_button_content": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel",
+            "children": [
+                "stack_panel"
+            ]
+        },
+        "clear_button_content/stack_panel": {
+            "file": "ui/dev_console_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "icon_panel",
+                "offset",
+                "label_panel"
+            ]
+        },
+        "clear_button_content/stack_panel/icon_panel": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel",
+            "children": [
+                "icon"
+            ]
+        },
+        "clear_button_content/stack_panel/icon_panel/icon": {
+            "file": "ui/dev_console_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "clear_icon",
+                "namespace": "dev_console"
+            }
+        },
+        "clear_button_content/stack_panel/offset": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel"
+        },
+        "clear_button_content/stack_panel/label_panel": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel",
+            "children": [
+                "label"
+            ]
+        },
+        "clear_button_content/stack_panel/label_panel/label": {
+            "file": "ui/dev_console_screen.json",
+            "type": "label"
+        },
+        "clear_button": {
+            "file": "ui/dev_console_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "button_bar": {
+            "file": "ui/dev_console_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "copy_button",
+                "clear_button"
+            ]
+        },
+        "button_bar/copy_button": {
+            "file": "ui/dev_console_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "copy_button",
+                "namespace": "dev_console"
+            }
+        },
+        "button_bar/clear_button": {
+            "file": "ui/dev_console_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "clear_button",
+                "namespace": "dev_console"
+            }
+        },
+        "dev_console_dialog_panel": {
+            "file": "ui/dev_console_screen.json",
+            "type": "panel",
+            "children": [
+                "dev_console_dialog"
+            ]
+        },
+        "dev_console_dialog_panel/dev_console_dialog": {
+            "file": "ui/dev_console_screen.json",
+            "type": "unknown"
         },
         "dev_console_screen": {
             "file": "ui/dev_console_screen.json",
@@ -30326,8 +30783,6 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "paragraph_1",
                 "padding_1",
-                "paragraph_2",
-                "padding_2",
                 "get_minecoins_button",
                 "padding_3",
                 "header_1",
@@ -30343,22 +30798,6 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "minecoins_section/padding_1": {
-            "file": "ui/encyclopedia_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "padding",
-                "namespace": "how_to_play_common"
-            }
-        },
-        "minecoins_section/paragraph_2": {
-            "file": "ui/encyclopedia_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "paragraph",
-                "namespace": "how_to_play_common"
-            }
-        },
-        "minecoins_section/padding_2": {
             "file": "ui/encyclopedia_screen.json",
             "type": "panel",
             "extend": {
@@ -32406,6 +32845,107 @@ export const vanilladefs: VanillaDefs = {
         }
     },
     "furnace": {
+        "inventory_x_gamepad_helper": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_x_14",
+                "namespace": "common"
+            }
+        },
+        "inventory_y_gamepad_helper": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_y_14",
+                "namespace": "common"
+            }
+        },
+        "inventory_a_gamepad_helper": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_a_14",
+                "namespace": "common"
+            }
+        },
+        "inventory_b_gamepad_helper": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_b_14",
+                "namespace": "common"
+            }
+        },
+        "gamepad_helper_left_trigger": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_left_trigger",
+                "namespace": "common"
+            }
+        },
+        "gamepad_helper_right_trigger": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_right_trigger",
+                "namespace": "common"
+            }
+        },
+        "container_gamepad_helpers_second_row": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "buffer_panel_left",
+                "left_thumbstick_visibility",
+                "fill_panel",
+                "right_thumbstick_visibility",
+                "buffer_panel_right"
+            ]
+        },
+        "container_gamepad_helpers_second_row/buffer_panel_left": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "container_gamepad_helpers_second_row/left_thumbstick_visibility": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "gamepad_helper_thumbstick_left"
+            ]
+        },
+        "container_gamepad_helpers_second_row/left_thumbstick_visibility/gamepad_helper_thumbstick_left": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_thumbstick_left",
+                "namespace": "common"
+            }
+        },
+        "container_gamepad_helpers_second_row/fill_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "container_gamepad_helpers_second_row/right_thumbstick_visibility": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "gamepad_helper_thumbstick_right"
+            ]
+        },
+        "container_gamepad_helpers_second_row/right_thumbstick_visibility/gamepad_helper_thumbstick_right": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_thumbstick_right",
+                "namespace": "common"
+            }
+        },
+        "container_gamepad_helpers_second_row/buffer_panel_right": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
         "flame_panel": {
             "file": "ui/furnace_screen.json",
             "type": "panel",
@@ -32445,6 +32985,683 @@ export const vanilladefs: VanillaDefs = {
         "flame_full_image": {
             "file": "ui/furnace_screen.json",
             "type": "image"
+        },
+        "food_icon": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "tab_icon_image",
+                "namespace": "common"
+            }
+        },
+        "blocks_icon": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "tab_icon_image",
+                "namespace": "common"
+            }
+        },
+        "items_icon": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "tab_icon_image",
+                "namespace": "common"
+            }
+        },
+        "empty_tab_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "img"
+            ]
+        },
+        "empty_tab_panel/img": {
+            "file": "ui/furnace_screen.json",
+            "type": "unknown"
+        },
+        "top_tab": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "tab_top",
+                "namespace": "common_tabs"
+            }
+        },
+        "food_tab": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "top_tab",
+                "namespace": "furnace"
+            }
+        },
+        "blocks_tab": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "top_tab",
+                "namespace": "furnace"
+            }
+        },
+        "items_tab": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "top_tab",
+                "namespace": "furnace"
+            }
+        },
+        "search_tab": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "top_tab",
+                "namespace": "furnace"
+            }
+        },
+        "tab_navigation_panel_layout": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "navigation_tabs"
+            ]
+        },
+        "tab_navigation_panel_layout/navigation_tabs": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "content"
+            ]
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "food_tab_holder",
+                "items_tab_holder",
+                "blocks_tab_holder",
+                "fill_panel_0",
+                "search_tab_holder"
+            ]
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/food_tab_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "food_tab_control"
+            ]
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/food_tab_holder/food_tab_control": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "food_tab",
+                "namespace": "furnace"
+            }
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/items_tab_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "items_tab_leftmost",
+                "items_tab_normal"
+            ]
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/items_tab_holder/items_tab_leftmost": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "items_tab",
+                "namespace": "furnace"
+            }
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/items_tab_holder/items_tab_normal": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "items_tab",
+                "namespace": "furnace"
+            }
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/blocks_tab_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "blocks_tab_leftmost",
+                "blocks_tab_normal"
+            ]
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/blocks_tab_holder/blocks_tab_leftmost": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "blocks_tab",
+                "namespace": "furnace"
+            }
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/blocks_tab_holder/blocks_tab_normal": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "blocks_tab",
+                "namespace": "furnace"
+            }
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/fill_panel_0": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/search_tab_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "search_tab"
+            ]
+        },
+        "tab_navigation_panel_layout/navigation_tabs/content/search_tab_holder/search_tab": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "search_tab",
+                "namespace": "furnace"
+            }
+        },
+        "filter_toggle": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "switch_toggle",
+                "namespace": "common_toggles"
+            }
+        },
+        "filter_toggle_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "filter_toggle"
+            ]
+        },
+        "filter_toggle_holder/filter_toggle": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "filter_toggle",
+                "namespace": "furnace"
+            }
+        },
+        "tab_content_padding": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_label": {
+            "file": "ui/furnace_screen.json",
+            "type": "label"
+        },
+        "tab_content": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "tab_content_search_bar_panel",
+                "nodrop_zone"
+            ]
+        },
+        "tab_content/tab_content_search_bar_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "vertical_padding_1",
+                "pocket_vertical_padding_1",
+                "tab_label_holder",
+                "vertical_padding_2",
+                "pocket_vertical_padding_2",
+                "pocket_vertical_padding_3",
+                "search_and_filter_panel",
+                "vertical_padding_3",
+                "vertical_padding_3_1",
+                "items_panel"
+            ]
+        },
+        "tab_content/tab_content_search_bar_panel/vertical_padding_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "tab_content_padding",
+                "namespace": "furnace"
+            }
+        },
+        "tab_content/tab_content_search_bar_panel/pocket_vertical_padding_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/tab_label_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "padding_1",
+                "tab_label",
+                "filter_toggle_holder",
+                "pocket_horizontal_padding_1"
+            ]
+        },
+        "tab_content/tab_content_search_bar_panel/tab_label_holder/padding_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/tab_label_holder/tab_label": {
+            "file": "ui/furnace_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "tab_label",
+                "namespace": "furnace"
+            }
+        },
+        "tab_content/tab_content_search_bar_panel/tab_label_holder/filter_toggle_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "filter_toggle_holder",
+                "namespace": "furnace"
+            }
+        },
+        "tab_content/tab_content_search_bar_panel/tab_label_holder/pocket_horizontal_padding_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/vertical_padding_2": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "tab_content_padding",
+                "namespace": "furnace"
+            }
+        },
+        "tab_content/tab_content_search_bar_panel/pocket_vertical_padding_2": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/pocket_vertical_padding_3": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/search_and_filter_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "text_edit_control",
+                "padding_1",
+                "filter_toggle_holder",
+                "pocket_horizontal_padding_1"
+            ]
+        },
+        "tab_content/tab_content_search_bar_panel/search_and_filter_panel/text_edit_control": {
+            "file": "ui/furnace_screen.json",
+            "type": "edit_box",
+            "extend": {
+                "name": "text_edit_control",
+                "namespace": "common"
+            }
+        },
+        "tab_content/tab_content_search_bar_panel/search_and_filter_panel/padding_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/search_and_filter_panel/filter_toggle_holder": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "filter_toggle_holder",
+                "namespace": "furnace"
+            }
+        },
+        "tab_content/tab_content_search_bar_panel/search_and_filter_panel/pocket_horizontal_padding_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/vertical_padding_3": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/vertical_padding_3_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/tab_content_search_bar_panel/items_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "scroll_pane",
+                "shadow_stack"
+            ]
+        },
+        "tab_content/tab_content_search_bar_panel/items_panel/scroll_pane": {
+            "file": "ui/furnace_screen.json",
+            "type": "unknown"
+        },
+        "tab_content/tab_content_search_bar_panel/items_panel/shadow_stack": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "shadow_container",
+                "shadow_cutter"
+            ]
+        },
+        "tab_content/tab_content_search_bar_panel/items_panel/shadow_stack/shadow_container": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "top_shadow",
+                "top_overlay"
+            ]
+        },
+        "tab_content/tab_content_search_bar_panel/items_panel/shadow_stack/shadow_container/top_shadow": {
+            "file": "ui/furnace_screen.json",
+            "type": "image"
+        },
+        "tab_content/tab_content_search_bar_panel/items_panel/shadow_stack/shadow_container/top_overlay": {
+            "file": "ui/furnace_screen.json",
+            "type": "image"
+        },
+        "tab_content/tab_content_search_bar_panel/items_panel/shadow_stack/shadow_cutter": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "tab_content/nodrop_zone": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "root_panel",
+                "namespace": "common"
+            }
+        },
+        "cell_image": {
+            "file": "ui/furnace_screen.json",
+            "type": "image"
+        },
+        "cell_image_classic": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image",
+                "namespace": "furnace"
+            }
+        },
+        "cell_image_normal": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image",
+                "namespace": "furnace"
+            }
+        },
+        "cell_image_invert": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image",
+                "namespace": "furnace"
+            }
+        },
+        "cell_image_red": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image",
+                "namespace": "furnace"
+            }
+        },
+        "cell_image_selected": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image",
+                "namespace": "common"
+            }
+        },
+        "cell_image_darkgrey": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image",
+                "namespace": "furnace"
+            }
+        },
+        "inventory_container_slot_button": {
+            "file": "ui/furnace_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "container_slot_button_prototype",
+                "namespace": "common"
+            }
+        },
+        "no_coalesce_container_slot_button": {
+            "file": "ui/furnace_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "inventory_container_slot_button",
+                "namespace": "furnace"
+            }
+        },
+        "creative_no_coalesce_container_slot_button": {
+            "file": "ui/furnace_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "no_coalesce_container_slot_button",
+                "namespace": "furnace"
+            }
+        },
+        "container_cell_images": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "cell_classic",
+                "cell_normal",
+                "cell_invert",
+                "cell_red",
+                "cell_selected",
+                "cell_darkgrey"
+            ]
+        },
+        "container_cell_images/cell_classic": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image_classic",
+                "namespace": "furnace"
+            }
+        },
+        "container_cell_images/cell_normal": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image_normal",
+                "namespace": "furnace"
+            }
+        },
+        "container_cell_images/cell_invert": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image_invert",
+                "namespace": "furnace"
+            }
+        },
+        "container_cell_images/cell_red": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image_red",
+                "namespace": "furnace"
+            }
+        },
+        "container_cell_images/cell_selected": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image_selected",
+                "namespace": "furnace"
+            }
+        },
+        "container_cell_images/cell_darkgrey": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "cell_image_darkgrey",
+                "namespace": "furnace"
+            }
+        },
+        "inventory_container_item": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "container_item",
+                "namespace": "common"
+            },
+            "children": [
+                "item_cell",
+                "item_selected_image",
+                "item_button_ref",
+                "container_item_lock_overlay",
+                "item_lock_cell_image",
+                "bundle_slot_panel"
+            ]
+        },
+        "inventory_container_item/item_cell": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "item"
+            ]
+        },
+        "inventory_container_item/item_cell/item": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "inventory_container_item/item_selected_image": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "slot_selected",
+                "namespace": "common"
+            }
+        },
+        "inventory_container_item/item_button_ref": {
+            "file": "ui/furnace_screen.json",
+            "type": "unknown"
+        },
+        "inventory_container_item/container_item_lock_overlay": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "container_item_lock_overlay",
+                "namespace": "common"
+            }
+        },
+        "inventory_container_item/item_lock_cell_image": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "item_lock_cell_image",
+                "namespace": "common"
+            }
+        },
+        "inventory_container_item/bundle_slot_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "bundle_slot_panel",
+                "namespace": "gameplay"
+            }
+        },
+        "recipe_container_cell_images": {
+            "file": "ui/furnace_screen.json",
+            "type": "image"
+        },
+        "grid_item_for_recipe_book": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "inventory_container_item",
+                "namespace": "furnace"
+            }
+        },
+        "scroll_grid": {
+            "file": "ui/furnace_screen.json",
+            "type": "grid"
+        },
+        "scroll_grid_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "root_panel",
+                "namespace": "common"
+            },
+            "children": [
+                "grid"
+            ]
+        },
+        "scroll_grid_panel/grid": {
+            "file": "ui/furnace_screen.json",
+            "type": "grid",
+            "extend": {
+                "name": "scroll_grid",
+                "namespace": "furnace"
+            }
+        },
+        "scroll_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "container_scroll_panel",
+                "namespace": "common"
+            }
+        },
+        "recipe_book_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "root_panel",
+                "namespace": "common"
+            },
+            "children": [
+                "gamepad_helper_bumpers",
+                "tab_navigation_panel",
+                "bg",
+                "tab_content_panel"
+            ]
+        },
+        "recipe_book_panel/gamepad_helper_bumpers": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "gamepad_helper_bumpers",
+                "namespace": "common"
+            }
+        },
+        "recipe_book_panel/tab_navigation_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "tab_navigation_panel_layout",
+                "namespace": "furnace"
+            }
+        },
+        "recipe_book_panel/bg": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "common_panel",
+                "namespace": "common"
+            }
+        },
+        "recipe_book_panel/tab_content_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "tab_content",
+                "namespace": "furnace"
+            }
         },
         "furnace_label": {
             "file": "ui/furnace_screen.json",
@@ -32586,42 +33803,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "furnace"
             }
         },
-        "furnace_panel": {
-            "file": "ui/furnace_screen.json",
-            "type": "panel",
-            "children": [
-                "container_gamepad_helpers",
-                "selected_item_details_factory",
-                "item_lock_notification_factory",
-                "root_panel",
-                "flying_item_renderer"
-            ]
-        },
-        "furnace_panel/container_gamepad_helpers": {
-            "file": "ui/furnace_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "container_gamepad_helpers",
-                "namespace": "common"
-            }
-        },
-        "furnace_panel/selected_item_details_factory": {
-            "file": "ui/furnace_screen.json",
-            "type": "factory",
-            "extend": {
-                "name": "selected_item_details_factory",
-                "namespace": "common"
-            }
-        },
-        "furnace_panel/item_lock_notification_factory": {
-            "file": "ui/furnace_screen.json",
-            "type": "factory",
-            "extend": {
-                "name": "item_lock_notification_factory",
-                "namespace": "common"
-            }
-        },
-        "furnace_panel/root_panel": {
+        "right_panel": {
             "file": "ui/furnace_screen.json",
             "type": "input_panel",
             "extend": {
@@ -32635,7 +33817,7 @@ export const vanilladefs: VanillaDefs = {
                 "gamepad_cursor"
             ]
         },
-        "furnace_panel/root_panel/common_panel": {
+        "right_panel/common_panel": {
             "file": "ui/furnace_screen.json",
             "type": "panel",
             "extend": {
@@ -32643,7 +33825,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "furnace_panel/root_panel/furnace_screen_inventory": {
+        "right_panel/furnace_screen_inventory": {
             "file": "ui/furnace_screen.json",
             "type": "panel",
             "children": [
@@ -32653,7 +33835,7 @@ export const vanilladefs: VanillaDefs = {
                 "inventory_take_progress_icon_button"
             ]
         },
-        "furnace_panel/root_panel/furnace_screen_inventory/furnace_panel_top_half": {
+        "right_panel/furnace_screen_inventory/furnace_panel_top_half": {
             "file": "ui/furnace_screen.json",
             "type": "panel",
             "extend": {
@@ -32661,7 +33843,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "furnace"
             }
         },
-        "furnace_panel/root_panel/furnace_screen_inventory/inventory_panel_bottom_half_with_label": {
+        "right_panel/furnace_screen_inventory/inventory_panel_bottom_half_with_label": {
             "file": "ui/furnace_screen.json",
             "type": "panel",
             "extend": {
@@ -32669,7 +33851,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "furnace_panel/root_panel/furnace_screen_inventory/hotbar_grid": {
+        "right_panel/furnace_screen_inventory/hotbar_grid": {
             "file": "ui/furnace_screen.json",
             "type": "grid",
             "extend": {
@@ -32677,7 +33859,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "furnace_panel/root_panel/furnace_screen_inventory/inventory_take_progress_icon_button": {
+        "right_panel/furnace_screen_inventory/inventory_take_progress_icon_button": {
             "file": "ui/furnace_screen.json",
             "type": "button",
             "extend": {
@@ -32685,7 +33867,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "furnace_panel/root_panel/inventory_selected_icon_button": {
+        "right_panel/inventory_selected_icon_button": {
             "file": "ui/furnace_screen.json",
             "type": "button",
             "extend": {
@@ -32693,11 +33875,305 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "furnace_panel/root_panel/gamepad_cursor": {
+        "right_panel/gamepad_cursor": {
             "file": "ui/furnace_screen.json",
             "type": "button",
             "extend": {
                 "name": "gamepad_cursor_button",
+                "namespace": "common"
+            }
+        },
+        "recipe_book_layout_toggle": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "recipe_book_layout_toggle",
+                "namespace": "common"
+            }
+        },
+        "survival_layout_toggle": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "survival_layout_toggle",
+                "namespace": "common"
+            }
+        },
+        "toolbar_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "crafting_root_input_panel",
+                "namespace": "common"
+            },
+            "children": [
+                "toolbar_background"
+            ]
+        },
+        "toolbar_panel/toolbar_background": {
+            "file": "ui/furnace_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "toolbar_background_image",
+                "namespace": "common"
+            },
+            "children": [
+                "toolbar_stack_panel"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "left_trigger_anchor",
+                "padding_0",
+                "default_layout_toggle_panel",
+                "padding_1",
+                "only_inventory_layout_toggle_panel",
+                "padding_2",
+                "help_button_panel",
+                "close_button_panel",
+                "padding_3",
+                "right_trigger_anchor"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/left_trigger_anchor": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "gamepad_helper_left_trigger"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/left_trigger_anchor/gamepad_helper_left_trigger": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_left_trigger",
+                "namespace": "common"
+            }
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/padding_0": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/default_layout_toggle_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "default_layout_toggle"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/default_layout_toggle_panel/default_layout_toggle": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "recipe_book_layout_toggle",
+                "namespace": "furnace"
+            }
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/padding_1": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/only_inventory_layout_toggle_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "only_inventory_layout_toggle"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/only_inventory_layout_toggle_panel/only_inventory_layout_toggle": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "survival_layout_toggle",
+                "namespace": "furnace"
+            }
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/padding_2": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/help_button_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "help_button"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/help_button_panel/help_button": {
+            "file": "ui/furnace_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "help_button",
+                "namespace": "common"
+            }
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/close_button_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "close_button"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/close_button_panel/close_button": {
+            "file": "ui/furnace_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_close_button",
+                "namespace": "common"
+            }
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/padding_3": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel"
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/right_trigger_anchor": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "gamepad_helper_right_trigger"
+            ]
+        },
+        "toolbar_panel/toolbar_background/toolbar_stack_panel/right_trigger_anchor/gamepad_helper_right_trigger": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_right_trigger",
+                "namespace": "common"
+            }
+        },
+        "toolbar_anchor": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "toolbar_panel"
+            ]
+        },
+        "toolbar_anchor/toolbar_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "toolbar_panel",
+                "namespace": "furnace"
+            }
+        },
+        "screen_stack_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "recipe_book_panel",
+                "center_fold",
+                "right_panel",
+                "toolbar_anchor"
+            ]
+        },
+        "screen_stack_panel/recipe_book_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "recipe_book_panel",
+                "namespace": "furnace"
+            }
+        },
+        "screen_stack_panel/center_fold": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "center_fold",
+                "namespace": "common"
+            }
+        },
+        "screen_stack_panel/right_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "right_panel",
+                "namespace": "furnace"
+            }
+        },
+        "screen_stack_panel/toolbar_anchor": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "toolbar_anchor",
+                "namespace": "furnace"
+            }
+        },
+        "furnace_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "panel",
+            "children": [
+                "screen_stack_panel",
+                "selected_item_details_factory",
+                "controller_gamepad_helpers_stack_panel",
+                "item_lock_notification_factory",
+                "inventory_selected_icon_button",
+                "inventory_take_progress_icon_button",
+                "flying_item_renderer"
+            ]
+        },
+        "furnace_panel/screen_stack_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "screen_stack_panel",
+                "namespace": "furnace"
+            }
+        },
+        "furnace_panel/selected_item_details_factory": {
+            "file": "ui/furnace_screen.json",
+            "type": "factory",
+            "extend": {
+                "name": "selected_item_details_factory",
+                "namespace": "common"
+            }
+        },
+        "furnace_panel/controller_gamepad_helpers_stack_panel": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "container_gamepad_helpers_second_row",
+                "container_gamepad_helpers"
+            ]
+        },
+        "furnace_panel/controller_gamepad_helpers_stack_panel/container_gamepad_helpers_second_row": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "container_gamepad_helpers_second_row",
+                "namespace": "furnace"
+            }
+        },
+        "furnace_panel/controller_gamepad_helpers_stack_panel/container_gamepad_helpers": {
+            "file": "ui/furnace_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "container_gamepad_helpers",
+                "namespace": "common"
+            }
+        },
+        "furnace_panel/item_lock_notification_factory": {
+            "file": "ui/furnace_screen.json",
+            "type": "factory",
+            "extend": {
+                "name": "item_lock_notification_factory",
+                "namespace": "common"
+            }
+        },
+        "furnace_panel/inventory_selected_icon_button": {
+            "file": "ui/furnace_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "inventory_selected_icon_button",
+                "namespace": "common"
+            }
+        },
+        "furnace_panel/inventory_take_progress_icon_button": {
+            "file": "ui/furnace_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "inventory_take_progress_icon_button",
                 "namespace": "common"
             }
         },
@@ -32719,9 +34195,25 @@ export const vanilladefs: VanillaDefs = {
         }
     },
     "furnace_pocket": {
-        "generic_label": {
+        "item_renderer": {
             "file": "ui/furnace_screen_pocket.json",
-            "type": "label"
+            "type": "custom"
+        },
+        "furnace_icon": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "custom",
+            "extend": {
+                "name": "item_renderer",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_icon": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "custom",
+            "extend": {
+                "name": "item_renderer",
+                "namespace": "furnace_pocket"
+            }
         },
         "background_image": {
             "file": "ui/furnace_screen_pocket.json",
@@ -32783,14 +34275,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "furnace_pocket"
             }
         },
-        "result_name_label": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "label",
-            "extend": {
-                "name": "generic_label",
-                "namespace": "furnace_pocket"
-            }
-        },
         "furnace_content": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
@@ -32824,7 +34308,7 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/furnace_screen_pocket.json",
             "type": "input_panel",
             "extend": {
-                "name": "pocket_ui_large_container_item",
+                "name": "pocket_ui_container_item",
                 "namespace": "common"
             }
         },
@@ -32864,7 +34348,7 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/furnace_screen_pocket.json",
             "type": "input_panel",
             "extend": {
-                "name": "pocket_ui_large_container_item",
+                "name": "pocket_ui_container_item",
                 "namespace": "common"
             }
         },
@@ -32889,7 +34373,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "children": [
                 "result_label",
-                "result_name_label",
                 "output_item"
             ]
         },
@@ -32897,15 +34380,7 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/furnace_screen_pocket.json",
             "type": "label",
             "extend": {
-                "name": "result_label",
-                "namespace": "furnace_pocket"
-            }
-        },
-        "furnace_content/output_panel/result_name_label": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "label",
-            "extend": {
-                "name": "result_name_label",
+                "name": "generic_label",
                 "namespace": "furnace_pocket"
             }
         },
@@ -32917,45 +34392,289 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "inventory_grid": {
+        "left_tab": {
             "file": "ui/furnace_screen_pocket.json",
-            "type": "grid"
+            "type": "panel",
+            "extend": {
+                "name": "pocket_left_tab_v2",
+                "namespace": "common_tabs"
+            }
+        },
+        "right_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "pocket_right_tab_v2",
+                "namespace": "common_tabs"
+            }
+        },
+        "furnace_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "right_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "search_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "left_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "food_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "left_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "blocks_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "left_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "items_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "left_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "left_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "left_tab_navigation_panel_pocket": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "content"
+            ]
+        },
+        "left_tab_navigation_panel_pocket/content": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "children": [
+                "search_tab_panel",
+                "food_tab_panel",
+                "items_tab_panel",
+                "blocks_tab_panel",
+                "fill",
+                "inventory_tab"
+            ]
+        },
+        "left_tab_navigation_panel_pocket/content/search_tab_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "search_tab"
+            ]
+        },
+        "left_tab_navigation_panel_pocket/content/search_tab_panel/search_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "search_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "left_tab_navigation_panel_pocket/content/food_tab_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "food_tab"
+            ]
+        },
+        "left_tab_navigation_panel_pocket/content/food_tab_panel/food_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "food_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "left_tab_navigation_panel_pocket/content/items_tab_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "items_tab_topmost",
+                "items_tab_normal"
+            ]
+        },
+        "left_tab_navigation_panel_pocket/content/items_tab_panel/items_tab_topmost": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "items_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "left_tab_navigation_panel_pocket/content/items_tab_panel/items_tab_normal": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "items_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "left_tab_navigation_panel_pocket/content/blocks_tab_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "blocks_tab_topmost",
+                "blocks_tab_normal"
+            ]
+        },
+        "left_tab_navigation_panel_pocket/content/blocks_tab_panel/blocks_tab_topmost": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "blocks_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "left_tab_navigation_panel_pocket/content/blocks_tab_panel/blocks_tab_normal": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "blocks_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "left_tab_navigation_panel_pocket/content/fill": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel"
+        },
+        "left_tab_navigation_panel_pocket/content/inventory_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "right_tab_navigation_panel_pocket": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "content"
+            ]
+        },
+        "right_tab_navigation_panel_pocket/content": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "children": [
+                "close",
+                "fill",
+                "furnace_tab"
+            ]
+        },
+        "right_tab_navigation_panel_pocket/content/close": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "image",
+            "children": [
+                "nodrop_zone",
+                "close_button"
+            ]
+        },
+        "right_tab_navigation_panel_pocket/content/close/nodrop_zone": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "root_panel",
+                "namespace": "common"
+            }
+        },
+        "right_tab_navigation_panel_pocket/content/close/close_button": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "button",
+            "extend": {
+                "name": "light_close_button",
+                "namespace": "common"
+            }
+        },
+        "right_tab_navigation_panel_pocket/content/fill": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel"
+        },
+        "right_tab_navigation_panel_pocket/content/furnace_tab": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "furnace_tab",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "generic_label": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "label"
+        },
+        "scroll_panel_pocket": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "scroll_panel",
+                "namespace": "furnace"
+            }
+        },
+        "recipes_scrolling_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "tab_content",
+                "namespace": "furnace"
+            }
+        },
+        "inventory_scrolling_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "tab_content",
+                "namespace": "furnace"
+            }
         },
         "inventory_content": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "children": [
-                "scrolling_panel"
+                "recipes_scrolling_panel",
+                "inventory_scrolling_panel"
             ]
         },
-        "inventory_content/scrolling_panel": {
+        "inventory_content/recipes_scrolling_panel": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
+                "name": "recipes_scrolling_panel",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_content/inventory_scrolling_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_scrolling_panel",
+                "namespace": "furnace_pocket"
             }
         },
         "header": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "children": [
-                "header_background",
-                "close_button",
                 "panel"
             ]
-        },
-        "header/header_background": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "image"
-        },
-        "header/close_button": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "button",
-            "extend": {
-                "name": "legacy_pocket_close_button",
-                "namespace": "common"
-            }
         },
         "header/panel": {
             "file": "ui/furnace_screen_pocket.json",
@@ -32972,22 +34691,27 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "furnace_pocket"
             }
         },
-        "inventory_and_furnace_panel": {
+        "inventory_half_screen": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
+            "extend": {
+                "name": "inventory_half_screen",
+                "namespace": "furnace_pocket"
+            },
             "children": [
-                "inventory_half_screen",
-                "furnace_half_screen"
-            ]
-        },
-        "inventory_and_furnace_panel/inventory_half_screen": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "panel",
-            "children": [
+                "bg",
                 "inventory_content"
             ]
         },
-        "inventory_and_furnace_panel/inventory_half_screen/inventory_content": {
+        "inventory_half_screen/bg": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "image",
+            "extend": {
+                "name": "background_image",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_half_screen/inventory_content": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "extend": {
@@ -32995,30 +34719,24 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "furnace_pocket"
             }
         },
-        "inventory_and_furnace_panel/furnace_half_screen": {
+        "furnace_half_screen": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "children": [
+                "bg",
+                "header",
                 "furnace_content"
             ]
         },
-        "inventory_and_furnace_panel/furnace_half_screen/furnace_content": {
+        "furnace_half_screen/bg": {
             "file": "ui/furnace_screen_pocket.json",
-            "type": "panel",
+            "type": "image",
             "extend": {
-                "name": "furnace_content",
+                "name": "background_image",
                 "namespace": "furnace_pocket"
             }
         },
-        "header_and_content_stack_panel": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "stack_panel",
-            "children": [
-                "header",
-                "inventory_and_furnace_panel"
-            ]
-        },
-        "header_and_content_stack_panel/header": {
+        "furnace_half_screen/header": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "extend": {
@@ -33026,36 +34744,161 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "furnace_pocket"
             }
         },
-        "header_and_content_stack_panel/inventory_and_furnace_panel": {
+        "furnace_half_screen/furnace_content": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "extend": {
+                "name": "furnace_content",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_and_furnace_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "children": [
+                "left_tab_navigation_panel_pocket",
+                "inventory_half_screen",
+                "offset_panel",
+                "furnace_half_screen",
+                "right_tab_navigation_panel_pocket"
+            ]
+        },
+        "inventory_and_furnace_panel/left_tab_navigation_panel_pocket": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "left_tab_navigation_panel_pocket",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_and_furnace_panel/inventory_half_screen": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_half_screen",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_and_furnace_panel/offset_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "center_bg"
+            ]
+        },
+        "inventory_and_furnace_panel/offset_panel/center_bg": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "image"
+        },
+        "inventory_and_furnace_panel/furnace_half_screen": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "furnace_half_screen",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "inventory_and_furnace_panel/right_tab_navigation_panel_pocket": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "right_tab_navigation_panel_pocket",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "gamepad_helper_border": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "children": [
+                "left_gamepad_panel",
+                "both_panels"
+            ]
+        },
+        "gamepad_helper_border/left_gamepad_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel",
+            "children": [
+                "gamepad_helper_left_bumper",
+                "gamepad_helper_left_trigger"
+            ]
+        },
+        "gamepad_helper_border/left_gamepad_panel/gamepad_helper_left_bumper": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_left_bumper",
+                "namespace": "common"
+            }
+        },
+        "gamepad_helper_border/left_gamepad_panel/gamepad_helper_left_trigger": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_left_trigger",
+                "namespace": "common"
+            }
+        },
+        "gamepad_helper_border/both_panels": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "extend": {
                 "name": "inventory_and_furnace_panel",
                 "namespace": "furnace_pocket"
+            }
+        },
+        "hotbar_and_panels": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "children": [
+                "padding_1",
+                "gamepad_helper_border",
+                "hotbar_section_panel"
+            ]
+        },
+        "hotbar_and_panels/padding_1": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "panel"
+        },
+        "hotbar_and_panels/gamepad_helper_border": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper_border",
+                "namespace": "furnace_pocket"
+            }
+        },
+        "hotbar_and_panels/hotbar_section_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "drop_item_panel",
+                "namespace": "common"
+            },
+            "children": [
+                "hotbar"
+            ]
+        },
+        "hotbar_and_panels/hotbar_section_panel/hotbar": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "pocket_hotbar_panel",
+                "namespace": "common"
             }
         },
         "furnace_panel": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "panel",
             "children": [
-                "bg",
                 "root_panel",
-                "header_and_content_stack_panel",
-                "container_gamepad_helpers",
+                "container_gamepad_helpers_pocket",
                 "inventory_selected_icon_button",
                 "hold_icon",
+                "hotbar_and_panels_stack_panel",
                 "selected_item_details_factory",
                 "item_lock_notification_factory",
                 "flying_item_renderer"
             ]
-        },
-        "furnace_panel/bg": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "image",
-            "extend": {
-                "name": "background_image",
-                "namespace": "furnace_pocket"
-            }
         },
         "furnace_panel/root_panel": {
             "file": "ui/furnace_screen_pocket.json",
@@ -33065,19 +34908,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "furnace_panel/header_and_content_stack_panel": {
+        "furnace_panel/container_gamepad_helpers_pocket": {
             "file": "ui/furnace_screen_pocket.json",
             "type": "stack_panel",
             "extend": {
-                "name": "header_and_content_stack_panel",
-                "namespace": "furnace_pocket"
-            }
-        },
-        "furnace_panel/container_gamepad_helpers": {
-            "file": "ui/furnace_screen_pocket.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "container_gamepad_helpers",
+                "name": "container_gamepad_helpers_pocket",
                 "namespace": "common"
             }
         },
@@ -33095,6 +34930,14 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "inventory_take_progress_icon_button",
                 "namespace": "common"
+            }
+        },
+        "furnace_panel/hotbar_and_panels_stack_panel": {
+            "file": "ui/furnace_screen_pocket.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "hotbar_and_panels",
+                "namespace": "furnace_pocket"
             }
         },
         "furnace_panel/selected_item_details_factory": {
@@ -33697,41 +35540,50 @@ export const vanilladefs: VanillaDefs = {
         },
         "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack": {
             "file": "ui/gameplay_common.json",
-            "type": "stack_panel",
+            "type": "panel",
             "children": [
-                "left_padding",
                 "body_stack"
             ]
-        },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/left_padding": {
-            "file": "ui/gameplay_common.json",
-            "type": "panel"
         },
         "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack": {
             "file": "ui/gameplay_common.json",
             "type": "stack_panel",
             "children": [
                 "item_grid",
-                "info_message",
-                "footer_panel"
+                "lower_wrap"
             ]
         },
         "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/item_grid": {
             "file": "ui/gameplay_common.json",
             "type": "grid"
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/info_message": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap": {
+            "file": "ui/gameplay_common.json",
+            "type": "panel",
+            "children": [
+                "lower_stack"
+            ]
+        },
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack": {
+            "file": "ui/gameplay_common.json",
+            "type": "stack_panel",
+            "children": [
+                "info_message",
+                "footer_panel"
+            ]
+        },
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/info_message": {
             "file": "ui/gameplay_common.json",
             "type": "label"
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/footer_panel": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/footer_panel": {
             "file": "ui/gameplay_common.json",
             "type": "panel",
             "children": [
                 "weight_bar"
             ]
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/footer_panel/weight_bar": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/footer_panel/weight_bar": {
             "file": "ui/gameplay_common.json",
             "type": "panel",
             "children": [
@@ -33741,26 +35593,26 @@ export const vanilladefs: VanillaDefs = {
                 "weight_bar_border"
             ]
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/footer_panel/weight_bar/empty_message": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/footer_panel/weight_bar/empty_message": {
             "file": "ui/gameplay_common.json",
             "type": "label"
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/footer_panel/weight_bar/weight_bar_fill": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/footer_panel/weight_bar/weight_bar_fill": {
             "file": "ui/gameplay_common.json",
             "type": "image"
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/footer_panel/weight_bar/weight_bar_full": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/footer_panel/weight_bar/weight_bar_full": {
             "file": "ui/gameplay_common.json",
             "type": "image",
             "children": [
                 "full_label"
             ]
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/footer_panel/weight_bar/weight_bar_full/full_label": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/footer_panel/weight_bar/weight_bar_full/full_label": {
             "file": "ui/gameplay_common.json",
             "type": "label"
         },
-        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/footer_panel/weight_bar/weight_bar_border": {
+        "bundle_tooltip/wrapper/vertical_layout_stack/horisontal_layout_stack/body_stack/lower_wrap/lower_stack/footer_panel/weight_bar/weight_bar_border": {
             "file": "ui/gameplay_common.json",
             "type": "image"
         },
@@ -33800,419 +35652,6 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "bundle_tooltip",
                 "namespace": "gameplay"
-            }
-        }
-    },
-    "gathering_info": {
-        "gathering_info_screen": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "base_screen",
-                "namespace": "common"
-            }
-        },
-        "info_content": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "children": [
-                "header",
-                "left_panel",
-                "section_divider",
-                "right_panel"
-            ]
-        },
-        "info_content/header": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "fullscreen_header",
-                "namespace": "common"
-            }
-        },
-        "info_content/left_panel": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "children": [
-                "stack"
-            ]
-        },
-        "info_content/left_panel/stack": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "event_image",
-                "pad_2",
-                "button_and_caption",
-                "pad_3",
-                "info_button",
-                "pad_4",
-                "gamepad_helper_panel",
-                "pad_fill",
-                "gathering_id_label",
-                "pad_5"
-            ]
-        },
-        "info_content/left_panel/stack/event_image": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image"
-        },
-        "info_content/left_panel/stack/pad_2": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "info_content/left_panel/stack/button_and_caption": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "children": [
-                "caption",
-                "action_button"
-            ]
-        },
-        "info_content/left_panel/stack/button_and_caption/caption": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "gathering_caption",
-                "namespace": "start"
-            }
-        },
-        "info_content/left_panel/stack/button_and_caption/action_button": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "info_content/left_panel/stack/pad_3": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "info_content/left_panel/stack/info_button": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "info_content/left_panel/stack/pad_4": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "info_content/left_panel/stack/gamepad_helper_panel": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "children": [
-                "gamepad_helpers"
-            ]
-        },
-        "info_content/left_panel/stack/gamepad_helper_panel/gamepad_helpers": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "gamepad_helpers",
-                "namespace": "gathering_info"
-            }
-        },
-        "info_content/left_panel/stack/pad_fill": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "info_content/left_panel/stack/gathering_id_label": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "label"
-        },
-        "info_content/left_panel/stack/pad_5": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "info_content/section_divider": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "gathering_info"
-            }
-        },
-        "info_content/right_panel": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "children": [
-                "scroll"
-            ]
-        },
-        "info_content/right_panel/scroll": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "right_panel_content": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "pad",
-                "sign_in_panel",
-                "sign_in_pad",
-                "qr_panel",
-                "qr_pad",
-                "title",
-                "pad_1",
-                "body",
-                "pad_2",
-                "body_image",
-                "footer"
-            ]
-        },
-        "right_panel_content/pad": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel"
-        },
-        "right_panel_content/sign_in_panel": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "sign_in_image",
-                "horizontal_pad",
-                "text_stack"
-            ]
-        },
-        "right_panel_content/sign_in_panel/sign_in_image": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image"
-        },
-        "right_panel_content/sign_in_panel/horizontal_pad": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel"
-        },
-        "right_panel_content/sign_in_panel/text_stack": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "sign_in_title",
-                "text_pad",
-                "sign_in_body"
-            ]
-        },
-        "right_panel_content/sign_in_panel/text_stack/sign_in_title": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_title",
-                "namespace": "gathering_info"
-            }
-        },
-        "right_panel_content/sign_in_panel/text_stack/text_pad": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel"
-        },
-        "right_panel_content/sign_in_panel/text_stack/sign_in_body": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label",
-                "namespace": "gathering_info"
-            }
-        },
-        "right_panel_content/sign_in_pad": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "right_panel_content/qr_panel": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "qr_background",
-                "horizontal_pad",
-                "text_stack"
-            ]
-        },
-        "right_panel_content/qr_panel/qr_background": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image",
-            "children": [
-                "qr_image"
-            ]
-        },
-        "right_panel_content/qr_panel/qr_background/qr_image": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image"
-        },
-        "right_panel_content/qr_panel/horizontal_pad": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel"
-        },
-        "right_panel_content/qr_panel/text_stack": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "qr_title",
-                "text_pad",
-                "qr_body"
-            ]
-        },
-        "right_panel_content/qr_panel/text_stack/qr_title": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_title",
-                "namespace": "gathering_info"
-            }
-        },
-        "right_panel_content/qr_panel/text_stack/text_pad": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel"
-        },
-        "right_panel_content/qr_panel/text_stack/qr_body": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label",
-                "namespace": "gathering_info"
-            }
-        },
-        "right_panel_content/qr_pad": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "right_panel_content/title": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_title",
-                "namespace": "gathering_info"
-            }
-        },
-        "right_panel_content/pad_1": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "right_panel_content/body": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label",
-                "namespace": "gathering_info"
-            }
-        },
-        "right_panel_content/pad_2": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "right_panel_content/body_image": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image"
-        },
-        "right_panel_content/footer": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "input_panel"
-        },
-        "tts_label": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "tts_label_title": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "sign_in_title": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "label"
-        },
-        "sign_in_body": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "label"
-        },
-        "qr_title": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "label"
-        },
-        "qr_body": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "label"
-        },
-        "title_panel": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "label"
-        },
-        "body_panel": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "label"
-        },
-        "section_divider": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "image"
-        },
-        "gamepad_helpers": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "gamepad_helper_a",
-                "gamepad_helper_b"
-            ]
-        },
-        "gamepad_helpers/gamepad_helper_a": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "gamepad_helper_a",
-                "namespace": "common"
-            }
-        },
-        "gamepad_helpers/gamepad_helper_b": {
-            "file": "ui/gathering_info_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "gamepad_helper_b",
-                "namespace": "common"
             }
         }
     },
@@ -39843,6 +41282,34 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "hud"
             }
         },
+        "hotbar_slots_renderer": {
+            "file": "ui/hud_screen.json",
+            "type": "custom"
+        },
+        "hotbar_grid_frame": {
+            "file": "ui/hud_screen.json",
+            "type": "panel",
+            "children": [
+                "hotbar_slots",
+                "hotbar_grid"
+            ]
+        },
+        "hotbar_grid_frame/hotbar_slots": {
+            "file": "ui/hud_screen.json",
+            "type": "custom",
+            "extend": {
+                "name": "hotbar_slots_renderer",
+                "namespace": "hud"
+            }
+        },
+        "hotbar_grid_frame/hotbar_grid": {
+            "file": "ui/hud_screen.json",
+            "type": "grid",
+            "extend": {
+                "name": "hotbar_grid",
+                "namespace": "hud"
+            }
+        },
         "cooldown_renderer": {
             "file": "ui/hud_screen.json",
             "type": "custom"
@@ -40507,6 +41974,21 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/hud_screen.json",
             "type": "stack_panel"
         },
+        "subtitle_container_content": {
+            "file": "ui/hud_screen.json",
+            "type": "panel",
+            "children": [
+                "subtitle_panel"
+            ]
+        },
+        "subtitle_container_content/subtitle_panel": {
+            "file": "ui/hud_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "subtitle_panel",
+                "namespace": "hud"
+            }
+        },
         "item_durability": {
             "file": "ui/hud_screen.json",
             "type": "custom",
@@ -40544,7 +42026,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "children": [
                 "hotbar_slot_selected_image",
-                "hotbar_renderer",
                 "hotbar_parent",
                 "cooldown_renderer",
                 "hotbar_slot_button"
@@ -40555,14 +42036,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "image",
             "extend": {
                 "name": "hotbar_slot_selected_image",
-                "namespace": "hud"
-            }
-        },
-        "gui_hotbar_grid_item/hotbar_renderer": {
-            "file": "ui/hud_screen.json",
-            "type": "custom",
-            "extend": {
-                "name": "hotbar_renderer",
                 "namespace": "hud"
             }
         },
@@ -41084,7 +42557,7 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "hotbar_start_cap",
                 "hotbar_elipses_panel_left",
-                "hotbar_grid",
+                "hotbar_grid_frame",
                 "hotbar_elipses_panel_right",
                 "hotbar_end_cap"
             ]
@@ -41105,11 +42578,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "hud"
             }
         },
-        "hotbar_panel/hotbar_grid": {
+        "hotbar_panel/hotbar_grid_frame": {
             "file": "ui/hud_screen.json",
-            "type": "grid",
+            "type": "panel",
             "extend": {
-                "name": "hotbar_grid",
+                "name": "hotbar_grid_frame",
                 "namespace": "hud"
             }
         },
@@ -41213,6 +42686,22 @@ export const vanilladefs: VanillaDefs = {
             "type": "grid"
         },
         "edu_hotbar_grid": {
+            "file": "ui/hud_screen.json",
+            "type": "panel",
+            "children": [
+                "hotbar_slots",
+                "hotbar_grid"
+            ]
+        },
+        "edu_hotbar_grid/hotbar_slots": {
+            "file": "ui/hud_screen.json",
+            "type": "custom",
+            "extend": {
+                "name": "hotbar_slots_renderer",
+                "namespace": "hud"
+            }
+        },
+        "edu_hotbar_grid/hotbar_grid": {
             "file": "ui/hud_screen.json",
             "type": "grid"
         },
@@ -41815,7 +43304,7 @@ export const vanilladefs: VanillaDefs = {
                 "layout_customization_hint_saved",
                 "left_helpers",
                 "right_helpers",
-                "subtitle_stack",
+                "subtitle_container_host",
                 "emote_expediate_helpers",
                 "centered_gui_elements",
                 "centered_gui_elements_at_bottom_middle",
@@ -41829,7 +43318,6 @@ export const vanilladefs: VanillaDefs = {
                 "hud_title_text_area",
                 "mob_effects_renderer",
                 "vignette_rend",
-                "curor_rend",
                 "game_tip",
                 "sidebar",
                 "progress_rend",
@@ -41929,25 +43417,9 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "hud"
             }
         },
-        "root_panel/subtitle_stack": {
-            "file": "ui/hud_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "subtitle_padding",
-                "subtitle_panel"
-            ]
-        },
-        "root_panel/subtitle_stack/subtitle_padding": {
+        "root_panel/subtitle_container_host": {
             "file": "ui/hud_screen.json",
             "type": "panel"
-        },
-        "root_panel/subtitle_stack/subtitle_panel": {
-            "file": "ui/hud_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "subtitle_panel",
-                "namespace": "hud"
-            }
         },
         "root_panel/emote_expediate_helpers": {
             "file": "ui/hud_screen.json",
@@ -42034,14 +43506,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "custom",
             "extend": {
                 "name": "vignette_renderer",
-                "namespace": "hud"
-            }
-        },
-        "root_panel/curor_rend": {
-            "file": "ui/hud_screen.json",
-            "type": "custom",
-            "extend": {
-                "name": "cursor_renderer",
                 "namespace": "hud"
             }
         },
@@ -42431,6 +43895,27 @@ export const vanilladefs: VanillaDefs = {
         "layout_customization_sub_panel/background/sub_panel_content": {
             "file": "ui/hud_screen.json",
             "type": "grid"
+        }
+    },
+    "hud_crosshair": {
+        "cursor_renderer": {
+            "file": "ui/hud_crosshair_overlay.json",
+            "type": "custom"
+        },
+        "hud_crosshair_screen": {
+            "file": "ui/hud_crosshair_overlay.json",
+            "type": "screen",
+            "children": [
+                "cursor"
+            ]
+        },
+        "hud_crosshair_screen/cursor": {
+            "file": "ui/hud_crosshair_overlay.json",
+            "type": "custom",
+            "extend": {
+                "name": "cursor_renderer",
+                "namespace": "hud_crosshair"
+            }
         }
     },
     "host_options": {
@@ -43434,45 +44919,61 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/inventory_screen.json",
             "type": "panel",
             "children": [
-                "construction_tab_factory"
+                "construction_tab"
             ]
         },
-        "tab_navigation_panel_layout/navigation_tabs/content/construction_tab_panel/construction_tab_factory": {
+        "tab_navigation_panel_layout/navigation_tabs/content/construction_tab_panel/construction_tab": {
             "file": "ui/inventory_screen.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "construction_tab",
+                "namespace": "crafting"
+            }
         },
         "tab_navigation_panel_layout/navigation_tabs/content/equipment_tab_panel": {
             "file": "ui/inventory_screen.json",
             "type": "panel",
             "children": [
-                "equipment_tab_factory"
+                "equipment_tab"
             ]
         },
-        "tab_navigation_panel_layout/navigation_tabs/content/equipment_tab_panel/equipment_tab_factory": {
+        "tab_navigation_panel_layout/navigation_tabs/content/equipment_tab_panel/equipment_tab": {
             "file": "ui/inventory_screen.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "equipment_tab",
+                "namespace": "crafting"
+            }
         },
         "tab_navigation_panel_layout/navigation_tabs/content/items_tab_panel": {
             "file": "ui/inventory_screen.json",
             "type": "panel",
             "children": [
-                "items_tab_factory"
+                "items_tab"
             ]
         },
-        "tab_navigation_panel_layout/navigation_tabs/content/items_tab_panel/items_tab_factory": {
+        "tab_navigation_panel_layout/navigation_tabs/content/items_tab_panel/items_tab": {
             "file": "ui/inventory_screen.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "items_tab",
+                "namespace": "crafting"
+            }
         },
         "tab_navigation_panel_layout/navigation_tabs/content/nature_tab_panel": {
             "file": "ui/inventory_screen.json",
             "type": "panel",
             "children": [
-                "nature_tab_factory"
+                "nature_tab"
             ]
         },
-        "tab_navigation_panel_layout/navigation_tabs/content/nature_tab_panel/nature_tab_factory": {
+        "tab_navigation_panel_layout/navigation_tabs/content/nature_tab_panel/nature_tab": {
             "file": "ui/inventory_screen.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "nature_tab",
+                "namespace": "crafting"
+            }
         },
         "tab_navigation_panel_layout/navigation_tabs/content/fill_panel_0": {
             "file": "ui/inventory_screen.json",
@@ -43631,7 +45132,7 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/inventory_screen.json",
             "type": "edit_box",
             "extend": {
-                "name": "text_edit_box",
+                "name": "text_edit_control",
                 "namespace": "common"
             }
         },
@@ -44696,6 +46197,30 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
+        "creative_layout_toggle": {
+            "file": "ui/inventory_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "layout_toggle",
+                "namespace": "common"
+            }
+        },
+        "recipe_book_layout_toggle": {
+            "file": "ui/inventory_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "recipe_book_layout_toggle",
+                "namespace": "common"
+            }
+        },
+        "survival_layout_toggle": {
+            "file": "ui/inventory_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "survival_layout_toggle",
+                "namespace": "common"
+            }
+        },
         "toolbar_panel": {
             "file": "ui/inventory_screen.json",
             "type": "input_panel",
@@ -44767,7 +46292,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "extend": {
                 "name": "creative_layout_toggle",
-                "namespace": "common"
+                "namespace": "crafting"
             }
         },
         "toolbar_panel/toolbar_background/toolbar_stack_panel/padding_1": {
@@ -44786,7 +46311,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "extend": {
                 "name": "recipe_book_layout_toggle",
-                "namespace": "common"
+                "namespace": "crafting"
             }
         },
         "toolbar_panel/toolbar_background/toolbar_stack_panel/padding_2": {
@@ -44805,7 +46330,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "extend": {
                 "name": "survival_layout_toggle",
-                "namespace": "common"
+                "namespace": "crafting"
             }
         },
         "toolbar_panel/toolbar_background/toolbar_stack_panel/padding_3": {
@@ -45194,45 +46719,61 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel",
             "children": [
-                "construction_tab_factory"
+                "construction_tab"
             ]
         },
-        "left_tab_navigation_panel_pocket/content/construction_tab_panel/construction_tab_factory": {
+        "left_tab_navigation_panel_pocket/content/construction_tab_panel/construction_tab": {
             "file": "ui/inventory_screen_pocket.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "construction_tab",
+                "namespace": "crafting_pocket"
+            }
         },
         "left_tab_navigation_panel_pocket/content/equipment_tab_panel": {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel",
             "children": [
-                "equipment_tab_factory"
+                "equipment_tab"
             ]
         },
-        "left_tab_navigation_panel_pocket/content/equipment_tab_panel/equipment_tab_factory": {
+        "left_tab_navigation_panel_pocket/content/equipment_tab_panel/equipment_tab": {
             "file": "ui/inventory_screen_pocket.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "equipment_tab",
+                "namespace": "crafting_pocket"
+            }
         },
         "left_tab_navigation_panel_pocket/content/items_tab_panel": {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel",
             "children": [
-                "items_tab_factory"
+                "items_tab"
             ]
         },
-        "left_tab_navigation_panel_pocket/content/items_tab_panel/items_tab_factory": {
+        "left_tab_navigation_panel_pocket/content/items_tab_panel/items_tab": {
             "file": "ui/inventory_screen_pocket.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "items_tab",
+                "namespace": "crafting_pocket"
+            }
         },
         "left_tab_navigation_panel_pocket/content/nature_tab_panel": {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel",
             "children": [
-                "nature_tab_factory"
+                "nature_tab"
             ]
         },
-        "left_tab_navigation_panel_pocket/content/nature_tab_panel/nature_tab_factory": {
+        "left_tab_navigation_panel_pocket/content/nature_tab_panel/nature_tab": {
             "file": "ui/inventory_screen_pocket.json",
-            "type": "factory"
+            "type": "panel",
+            "extend": {
+                "name": "nature_tab",
+                "namespace": "crafting_pocket"
+            }
         },
         "left_tab_navigation_panel_pocket/content/fill": {
             "file": "ui/inventory_screen_pocket.json",
@@ -45259,9 +46800,7 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "close",
                 "fill",
-                "full_screen_tab",
-                "crafting_tab",
-                "armor_tab"
+                "bottom_right_tabs"
             ]
         },
         "right_tab_navigation_panel_pocket/content/close": {
@@ -45292,7 +46831,17 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel"
         },
-        "right_tab_navigation_panel_pocket/content/full_screen_tab": {
+        "right_tab_navigation_panel_pocket/content/bottom_right_tabs": {
+            "file": "ui/inventory_screen_pocket.json",
+            "type": "stack_panel",
+            "children": [
+                "full_screen_tab",
+                "full_screen_spacer",
+                "crafting_tab",
+                "armor_tab"
+            ]
+        },
+        "right_tab_navigation_panel_pocket/content/bottom_right_tabs/full_screen_tab": {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel",
             "extend": {
@@ -45300,7 +46849,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "crafting_pocket"
             }
         },
-        "right_tab_navigation_panel_pocket/content/crafting_tab": {
+        "right_tab_navigation_panel_pocket/content/bottom_right_tabs/full_screen_spacer": {
+            "file": "ui/inventory_screen_pocket.json",
+            "type": "panel"
+        },
+        "right_tab_navigation_panel_pocket/content/bottom_right_tabs/crafting_tab": {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel",
             "extend": {
@@ -45308,7 +46861,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "crafting_pocket"
             }
         },
-        "right_tab_navigation_panel_pocket/content/armor_tab": {
+        "right_tab_navigation_panel_pocket/content/bottom_right_tabs/armor_tab": {
             "file": "ui/inventory_screen_pocket.json",
             "type": "panel",
             "extend": {
@@ -49884,8 +51437,8 @@ export const vanilladefs: VanillaDefs = {
             },
             "children": [
                 "bg",
-                "inventory_scroll_panel",
-                "pattern_scroll_panel"
+                "inventory_panel",
+                "patterns_panel"
             ]
         },
         "left_panel/content/bg": {
@@ -49896,20 +51449,20 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "left_panel/content/inventory_scroll_panel": {
+        "left_panel/content/inventory_panel": {
             "file": "ui/loom_screen_pocket.json",
-            "type": "panel",
+            "type": "stack_panel",
             "extend": {
-                "name": "inventory_scroll_panel",
-                "namespace": "loom_pocket"
+                "name": "pocket_inventory_panel",
+                "namespace": "pocket_containers"
             }
         },
-        "left_panel/content/pattern_scroll_panel": {
+        "left_panel/content/patterns_panel": {
             "file": "ui/loom_screen_pocket.json",
-            "type": "panel",
+            "type": "stack_panel",
             "extend": {
-                "name": "pattern_scroll_panel",
-                "namespace": "loom_pocket"
+                "name": "pocket_inventory_panel",
+                "namespace": "pocket_containers"
             }
         },
         "left_tab_patterns": {
@@ -50032,519 +51585,6 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "flying_item_renderer",
                 "namespace": "common"
-            }
-        }
-    },
-    "manage_feed": {
-        "manage_feed_item_scrolling_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "manage_feed_item_scrolling_panel_content"
-            ]
-        },
-        "manage_feed_item_scrolling_panel/manage_feed_item_scrolling_panel_content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "manage_feed_item_scrolling_panel_content",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_item_scrolling_panel_content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "grid_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "top_spacing_gap",
-                "manage_feed_loading_grid_item",
-                "manage_feed_grid",
-                "spacing_gap2",
-                "pagination_panel"
-            ]
-        },
-        "grid_panel/top_spacing_gap": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "spacing_gap",
-                "namespace": "feed_common"
-            }
-        },
-        "grid_panel/manage_feed_loading_grid_item": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "manage_feed_loading_grid_item",
-                "namespace": "manage_feed"
-            }
-        },
-        "grid_panel/manage_feed_grid": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "grid",
-            "extend": {
-                "name": "manage_feed_grid",
-                "namespace": "manage_feed"
-            }
-        },
-        "grid_panel/spacing_gap2": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "spacing_gap",
-                "namespace": "feed_common"
-            }
-        },
-        "grid_panel/pagination_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "pagination_panel",
-                "namespace": "manage_feed"
-            }
-        },
-        "pagination_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "pagination_panel",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_grid": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "grid"
-        },
-        "manage_feed_grid_item": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "image_panel_instance",
-                "manage_feed_buttons_panel",
-                "manage_feed_text_instance",
-                "feed_timesince_instance",
-                "nr_of_reports",
-                "manage_player_pic_panel",
-                "manage_feed_gamertag_instance"
-            ]
-        },
-        "manage_feed_grid_item/image_panel_instance": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_panel",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_grid_item/manage_feed_buttons_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "manage_feed_buttons_panel",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_grid_item/manage_feed_text_instance": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "item_label",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_grid_item/feed_timesince_instance": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "item_label",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_grid_item/nr_of_reports": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "item_label",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_grid_item/manage_player_pic_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "manage_player_pic_panel",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_grid_item/manage_feed_gamertag_instance": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "item_label",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_buttons_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "ignore_button",
-                "delete_button"
-            ]
-        },
-        "manage_feed_buttons_panel/ignore_button": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "ignore_button",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_buttons_panel/delete_button": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "delete_button",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_loading_grid_item": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "loading_image_panel"
-            ]
-        },
-        "manage_feed_loading_grid_item/loading_image_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "loading_image_panel",
-                "namespace": "manage_feed"
-            }
-        },
-        "feed_buttons_panel_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "like_button_loading",
-                "spacing_gap1",
-                "comment_button_loading",
-                "spacing_gap2",
-                "options_button_loading"
-            ]
-        },
-        "feed_buttons_panel_loading/like_button_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "unknown",
-            "extend": {
-                "name": "like_button_loading",
-                "namespace": "feed"
-            }
-        },
-        "feed_buttons_panel_loading/spacing_gap1": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel"
-        },
-        "feed_buttons_panel_loading/comment_button_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "unknown",
-            "extend": {
-                "name": "comment_button_loading",
-                "namespace": "feed"
-            }
-        },
-        "feed_buttons_panel_loading/spacing_gap2": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel"
-        },
-        "feed_buttons_panel_loading/options_button_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "unknown",
-            "extend": {
-                "name": "options_button_loading",
-                "namespace": "feed"
-            }
-        },
-        "like_button_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image"
-        },
-        "comment_button_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image"
-        },
-        "options_button_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image"
-        },
-        "player_pic_panel_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "player_gamer_pic_loading"
-            ]
-        },
-        "player_pic_panel_loading/player_gamer_pic_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "unknown",
-            "extend": {
-                "name": "player_gamer_pic_loading",
-                "namespace": "feed"
-            }
-        },
-        "player_gamer_pic_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image"
-        },
-        "loading_image_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "progress_loading_bars",
-                "manage_feed_image_loading",
-                "no_feed_item_content"
-            ]
-        },
-        "loading_image_panel/progress_loading_bars": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "progress_loading_bars",
-                "namespace": "feed_common"
-            }
-        },
-        "loading_image_panel/manage_feed_image_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "manage_feed_image_loading",
-                "namespace": "manage_feed"
-            }
-        },
-        "loading_image_panel/no_feed_item_content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "no_feed_item_content",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_image_loading": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image"
-        },
-        "ignore_button": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "transparent_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "ignore_content_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "ignore_label"
-            ]
-        },
-        "ignore_content_panel/ignore_label": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "smooth_label",
-                "namespace": "feed_common"
-            }
-        },
-        "delete_button": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "transparent_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "delete_content_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "delete_label"
-            ]
-        },
-        "delete_content_panel/delete_label": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "smooth_label",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_image": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image"
-        },
-        "manage_feed_image_content_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "manage_feed_image",
-                "textpost_content"
-            ]
-        },
-        "manage_feed_image_content_panel/manage_feed_image": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "manage_feed_image",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_image_content_panel/textpost_content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "textpost_content",
-                "namespace": "manage_feed"
-            }
-        },
-        "textpost_content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label"
-        },
-        "image_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "manage_feed_image_content_panel"
-            ]
-        },
-        "image_panel/manage_feed_image_content_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "manage_feed_image_content_panel",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_player_pic_panel": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "manage_player_gamer_pic"
-            ]
-        },
-        "manage_player_pic_panel/manage_player_gamer_pic": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "custom",
-            "extend": {
-                "name": "manage_player_gamer_pic",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_player_gamer_pic": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "custom"
-        },
-        "content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "top_bar_gradient",
-                "gamepad_helpers",
-                "return_button",
-                "reported_items_label",
-                "manage_feed_item_scrolling_panel_instance"
-            ]
-        },
-        "content/top_bar_gradient": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "custom",
-            "extend": {
-                "name": "top_bar_gradient",
-                "namespace": "feed_common"
-            }
-        },
-        "content/gamepad_helpers": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "gamepad_helpers",
-                "namespace": "feed_common"
-            }
-        },
-        "content/return_button": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "return_button",
-                "namespace": "feed_common"
-            }
-        },
-        "content/reported_items_label": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "title_label",
-                "namespace": "feed_common"
-            }
-        },
-        "content/manage_feed_item_scrolling_panel_instance": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "manage_feed_item_scrolling_panel",
-                "namespace": "manage_feed"
-            }
-        },
-        "manage_feed_screen": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "base_screen",
-                "namespace": "common"
-            }
-        },
-        "manage_feed_screen_content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "common_panel",
-                "namespace": "common"
-            },
-            "children": [
-                "transparent_background",
-                "container"
-            ]
-        },
-        "manage_feed_screen_content/transparent_background": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "transparent_background",
-                "namespace": "feed_common"
-            }
-        },
-        "manage_feed_screen_content/container": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "children": [
-                "content"
-            ]
-        },
-        "manage_feed_screen_content/container/content": {
-            "file": "ui/manage_feed_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "content",
-                "namespace": "manage_feed"
             }
         }
     },
@@ -52311,6 +53351,10 @@ export const vanilladefs: VanillaDefs = {
         "skins_grid": {
             "file": "ui/npc_interact_screen.json",
             "type": "grid"
+        },
+        "chevron_image": {
+            "file": "ui/npc_interact_screen.json",
+            "type": "image"
         },
         "cycle_pack_button": {
             "file": "ui/npc_interact_screen.json",
@@ -55354,7 +56398,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "children": [
                 "button",
-                "tooltip_trigger"
+                "tooltip_trigger_hub"
             ]
         },
         "realms_stories_button_small_with_tooltip/button": {
@@ -55365,7 +56409,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "pause"
             }
         },
-        "realms_stories_button_small_with_tooltip/tooltip_trigger": {
+        "realms_stories_button_small_with_tooltip/tooltip_trigger_hub": {
             "file": "ui/pause_screen.json",
             "type": "button",
             "extend": {
@@ -55470,6 +56514,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "children": [
                 "friendsdrawer_button",
+                "friendsdrawer_button_badge",
                 "friends_drawer_ftue_popup_wrapper"
             ]
         },
@@ -55477,7 +56522,15 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/pause_screen.json",
             "type": "button",
             "extend": {
-                "name": "button",
+                "name": "button_base",
+                "namespace": "friendsbutton"
+            }
+        },
+        "friendsdrawer_button_panel/friendsdrawer_button_badge": {
+            "file": "ui/pause_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "social_notification_icon_panel",
                 "namespace": "friendsbutton"
             }
         },
@@ -55729,18 +56782,27 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "children": [
                 "friendsdrawer_button",
-                "friends_drawer__ftue_popup"
+                "friendsdrawer_button_badge",
+                "friends_drawer_ftue_popup"
             ]
         },
         "social_buttons_panel/friendsbutton_panel/friendsdrawer_button": {
             "file": "ui/pause_screen.json",
             "type": "button",
             "extend": {
-                "name": "button",
+                "name": "button_base",
                 "namespace": "friendsbutton"
             }
         },
-        "social_buttons_panel/friendsbutton_panel/friends_drawer__ftue_popup": {
+        "social_buttons_panel/friendsbutton_panel/friendsdrawer_button_badge": {
+            "file": "ui/pause_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "social_notification_icon_panel",
+                "namespace": "friendsbutton"
+            }
+        },
+        "social_buttons_panel/friendsbutton_panel/friends_drawer_ftue_popup": {
             "file": "ui/pause_screen.json",
             "type": "button",
             "extend": {
@@ -57137,10 +58199,21 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
+                "top_csb_action_button_icon_panel",
                 "purchase_buttons_panel",
                 "interact_filling_button",
+                "bottom_csb_action_icon_button_panel",
+                "interact_filling_button_gold",
                 "interact_exit_world_filling_button"
             ]
+        },
+        "smooth_buttons_panel/top_csb_action_button_icon_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "csb_action_icon_button_panel_divider",
+                "namespace": "pdp"
+            }
         },
         "smooth_buttons_panel/purchase_buttons_panel": {
             "file": "ui/pdp_screen.json",
@@ -57156,6 +58229,29 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "light_text_button",
                 "namespace": "common_buttons"
+            }
+        },
+        "smooth_buttons_panel/bottom_csb_action_icon_button_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "bottom_csb_action_icon_button"
+            ]
+        },
+        "smooth_buttons_panel/bottom_csb_action_icon_button_panel/bottom_csb_action_icon_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "csb_action_icon_button",
+                "namespace": "pdp"
+            }
+        },
+        "smooth_buttons_panel/interact_filling_button_gold": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "csb_gold_text_button",
+                "namespace": "common_csb"
             }
         },
         "smooth_buttons_panel/interact_exit_world_filling_button": {
@@ -57321,7 +58417,9 @@ export const vanilladefs: VanillaDefs = {
                 "pad_0",
                 "share_button",
                 "pad_1",
-                "save_button"
+                "save_button",
+                "pad_2",
+                "gift_button"
             ]
         },
         "smooth_save_share_button_panel/pad_0": {
@@ -57341,6 +58439,18 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel"
         },
         "smooth_save_share_button_panel/save_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "smooth_save_share_button_panel/pad_2": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "smooth_save_share_button_panel/gift_button": {
             "file": "ui/pdp_screen.json",
             "type": "button",
             "extend": {
@@ -57653,6 +58763,24 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
+        "feedback_label": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "feedback_image_offset_panel"
+            ]
+        },
+        "feedback_label/feedback_image_offset_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "feedback_icon"
+            ]
+        },
+        "feedback_label/feedback_image_offset_panel/feedback_icon": {
+            "file": "ui/pdp_screen.json",
+            "type": "image"
+        },
         "share_icon": {
             "file": "ui/pdp_screen.json",
             "type": "image"
@@ -57725,6 +58853,63 @@ export const vanilladefs: VanillaDefs = {
         "save_label/save_image_offset_panel/empty_heart": {
             "file": "ui/pdp_screen.json",
             "type": "image"
+        },
+        "gift_label_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "gift_image"
+            ]
+        },
+        "gift_label_panel/gift_image": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "gift_label",
+                "namespace": "pdp"
+            }
+        },
+        "gift_label": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "gift_center_row"
+            ]
+        },
+        "gift_label/gift_center_row": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "gift_image_offset_panel"
+            ]
+        },
+        "gift_label/gift_center_row/gift_image_offset_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "full_gift",
+                "fill_padding_1",
+                "gift_text_panel"
+            ]
+        },
+        "gift_label/gift_center_row/gift_image_offset_panel/full_gift": {
+            "file": "ui/pdp_screen.json",
+            "type": "image"
+        },
+        "gift_label/gift_center_row/gift_image_offset_panel/fill_padding_1": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "gift_label/gift_center_row/gift_image_offset_panel/gift_text_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "gift_text"
+            ]
+        },
+        "gift_label/gift_center_row/gift_image_offset_panel/gift_text_panel/gift_text": {
+            "file": "ui/pdp_screen.json",
+            "type": "label"
         },
         "large_button_coin_purchase_label": {
             "file": "ui/pdp_screen.json",
@@ -57983,6 +59168,352 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "horizontal_divider",
                 "namespace": "common"
+            }
+        },
+        "creator_factory_object": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "creator_content",
+                "navigation_tab_section"
+            ]
+        },
+        "creator_factory_object/creator_content": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "creator_content_panel",
+                "namespace": "pdp"
+            }
+        },
+        "creator_factory_object/navigation_tab_section": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "nav_button_grid_panel",
+                "namespace": "store_layout"
+            }
+        },
+        "creator_content_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "pad_top",
+                "creator_content_whole_stack",
+                "pad",
+                "divider"
+            ]
+        },
+        "creator_content_panel/pad_top": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_padding_4px",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_panel/creator_content_whole_stack": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "creator_content_whole_stack_panel",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_panel/pad": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_padding_2px",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_panel/divider": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "horizontal_divider",
+                "namespace": "common"
+            }
+        },
+        "creator_content_whole_stack_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "left_side",
+                "divider_panel",
+                "right_side"
+            ]
+        },
+        "creator_content_whole_stack_panel/left_side": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "creator_content_left_side",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_whole_stack_panel/divider_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_divider",
+                "namespace": "common"
+            }
+        },
+        "creator_content_whole_stack_panel/right_side": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "creator_content_right_side",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_left_side": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "pad_left",
+                "full_content"
+            ]
+        },
+        "creator_content_left_side/pad_left": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "horizontal_padding_4px",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_left_side/full_content": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "top",
+                "bottom"
+            ]
+        },
+        "creator_content_left_side/full_content/top": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "image",
+                "divider",
+                "info"
+            ]
+        },
+        "creator_content_left_side/full_content/top/image": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "key_image"
+            ]
+        },
+        "creator_content_left_side/full_content/top/image/key_image": {
+            "file": "ui/pdp_screen.json",
+            "type": "image",
+            "children": [
+                "border"
+            ]
+        },
+        "creator_content_left_side/full_content/top/image/key_image/border": {
+            "file": "ui/pdp_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "focus_border_white",
+                "namespace": "common"
+            }
+        },
+        "creator_content_left_side/full_content/top/divider": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "creator_content_left_side/full_content/top/info": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "creator_label"
+            ]
+        },
+        "creator_content_left_side/full_content/top/info/creator_label": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "creator_label_panel",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_left_side/full_content/bottom": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "creator_label_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "creator_name"
+            ]
+        },
+        "creator_label_panel/creator_name": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "single_line_label",
+                "namespace": "common"
+            }
+        },
+        "creator_content_right_side": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "pad_middle",
+                "text"
+            ]
+        },
+        "creator_content_right_side/pad_middle": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "horizontal_padding_2px",
+                "namespace": "pdp"
+            }
+        },
+        "creator_content_right_side/text": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "creator_text_panel",
+                "namespace": "pdp"
+            }
+        },
+        "creator_text_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "follow_share_button_panel",
+                "pad_2"
+            ]
+        },
+        "creator_text_panel/follow_share_button_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "creator_buttons_panel",
+                "namespace": "pdp"
+            }
+        },
+        "creator_text_panel/pad_2": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "creator_buttons_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "pad_0",
+                "creator_follow_button",
+                "pad_1",
+                "creator_feedback_button",
+                "pad_2",
+                "creator_share_button"
+            ]
+        },
+        "creator_buttons_panel/pad_0": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "creator_buttons_panel/creator_follow_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "creator_buttons_panel/pad_1": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "creator_buttons_panel/creator_feedback_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "creator_buttons_panel/pad_2": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "creator_buttons_panel/creator_share_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "follow_button_content_offset_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "follow_content"
+            ]
+        },
+        "follow_button_content_offset_panel/follow_content": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "follow_button_content",
+                "namespace": "pdp"
+            }
+        },
+        "follow_button_content": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "pad_left",
+                "pad_centerer",
+                "follow_label_panel"
+            ]
+        },
+        "follow_button_content/pad_left": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "follow_button_content/pad_centerer": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "follow_button_content/follow_label_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "pad_replacer",
+                "check_icon",
+                "pad_mid",
+                "follow_label"
+            ]
+        },
+        "follow_button_content/follow_label_panel/pad_replacer": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "follow_button_content/follow_label_panel/check_icon": {
+            "file": "ui/pdp_screen.json",
+            "type": "image"
+        },
+        "follow_button_content/follow_label_panel/pad_mid": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "follow_button_content/follow_label_panel/follow_label": {
+            "file": "ui/pdp_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "new_ui_binding_button_label",
+                "namespace": "common_buttons"
             }
         },
         "summary_factory_object": {
@@ -58777,14 +60308,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "panorama"
             }
         },
-        "skins": {
-            "file": "ui/pdp_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "skins_panel",
-                "namespace": "skin_pack_purchase"
-            }
-        },
         "skin_pack_content_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
@@ -58827,17 +60350,22 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
+                "buffer_panel_top",
                 "left_header",
                 "left_text",
                 "buffer_panel_bottom"
             ]
         },
+        "image_row_left_text_content/text_section/buffer_panel_top": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
         "image_row_left_text_content/text_section/left_header": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "extend": {
-                "name": "section_header",
-                "namespace": "pdp"
+                "name": "sdl_header_component_panel",
+                "namespace": "sdl_text_row"
             }
         },
         "image_row_left_text_content/text_section/left_text": {
@@ -58899,17 +60427,22 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
+                "buffer_panel_top",
                 "right_header",
                 "right_text",
                 "buffer_panel_bottom"
             ]
         },
+        "image_row_right_text_content/text_section/buffer_panel_top": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
         "image_row_right_text_content/text_section/right_header": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "extend": {
-                "name": "section_header",
-                "namespace": "pdp"
+                "name": "sdl_header_component_panel",
+                "namespace": "sdl_text_row"
             }
         },
         "image_row_right_text_content/text_section/right_text": {
@@ -59535,13 +61068,23 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "pdp"
             }
         },
+        "glyph_section_audio": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "glyph_icon_with_count",
+                "namespace": "pdp"
+            }
+        },
         "summary_text_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
+                "top_csb_button_icon_panel",
                 "top_interact_button_stack",
                 "apply_to_realm_panel",
                 "in_csb_panel",
+                "bottom_csb_icon_button_panel",
                 "progress_loading_anim_panel",
                 "pad_0",
                 "disclaimer_panel",
@@ -59549,6 +61092,14 @@ export const vanilladefs: VanillaDefs = {
                 "save_share_button_panel",
                 "pad_2"
             ]
+        },
+        "summary_text_panel/top_csb_button_icon_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "in_csb_icon_button_panel_divider",
+                "namespace": "pdp"
+            }
         },
         "summary_text_panel/top_interact_button_stack": {
             "file": "ui/pdp_screen.json",
@@ -59592,6 +61143,14 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "in_csb_button",
+                "namespace": "pdp"
+            }
+        },
+        "summary_text_panel/bottom_csb_icon_button_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "in_csb_icon_button_panel",
                 "namespace": "pdp"
             }
         },
@@ -59734,6 +61293,121 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "csb_gold_text_button",
                 "namespace": "common_csb"
+            }
+        },
+        "in_csb_icon_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "csb_gold_icon_button",
+                "namespace": "common_csb"
+            }
+        },
+        "in_csb_icon_button_panel_divider": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "top_icon_panel",
+                "upper_csb_divider_padding",
+                "csb_divider",
+                "lower_csb_divider_padding"
+            ]
+        },
+        "in_csb_icon_button_panel_divider/top_icon_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "in_csb_icon_button_panel",
+                "namespace": "pdp"
+            }
+        },
+        "in_csb_icon_button_panel_divider/upper_csb_divider_padding": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_padding_4px",
+                "namespace": "pdp"
+            }
+        },
+        "in_csb_icon_button_panel_divider/csb_divider": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "horizontal_divider",
+                "namespace": "common"
+            }
+        },
+        "in_csb_icon_button_panel_divider/lower_csb_divider_padding": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_padding_4px",
+                "namespace": "pdp"
+            }
+        },
+        "in_csb_icon_button_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "children": [
+                "in_csb_icon_button"
+            ]
+        },
+        "in_csb_icon_button_panel/in_csb_icon_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "in_csb_icon_button",
+                "namespace": "pdp"
+            }
+        },
+        "csb_action_icon_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "csb_gold_icon_button",
+                "namespace": "common_csb"
+            }
+        },
+        "csb_action_icon_button_panel_divider": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "top_icon_button",
+                "upper_csb_divider_padding",
+                "csb_divider",
+                "lower_csb_divider_padding"
+            ]
+        },
+        "csb_action_icon_button_panel_divider/top_icon_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "csb_action_icon_button",
+                "namespace": "pdp"
+            }
+        },
+        "csb_action_icon_button_panel_divider/upper_csb_divider_padding": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_padding_4px",
+                "namespace": "pdp"
+            }
+        },
+        "csb_action_icon_button_panel_divider/csb_divider": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "horizontal_divider",
+                "namespace": "common"
+            }
+        },
+        "csb_action_icon_button_panel_divider/lower_csb_divider_padding": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "vertical_padding_4px",
+                "namespace": "pdp"
             }
         },
         "read_more_button": {
@@ -60154,15 +61828,7 @@ export const vanilladefs: VanillaDefs = {
                 "title_stack_panel",
                 "description_text_panel_full",
                 "description_text_panel_collapsed",
-                "pad_1",
-                "divider_panel",
-                "pad_2",
-                "tags_panel",
-                "genre_panel",
-                "players_panel",
-                "languages_panel",
-                "pad_3",
-                "show_less_button_panel"
+                "attributes_panel"
             ]
         },
         "description_inner_panel/description_stack_panel/pad_0": {
@@ -60299,18 +61965,33 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "pdp"
             }
         },
-        "description_inner_panel/description_stack_panel/pad_1": {
+        "description_inner_panel/description_stack_panel/attributes_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "pad_1",
+                "divider_panel",
+                "pad_2",
+                "tags_panel",
+                "genre_panel",
+                "players_panel",
+                "languages_panel",
+                "pad_3",
+                "show_less_button_panel"
+            ]
+        },
+        "description_inner_panel/description_stack_panel/attributes_panel/pad_1": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/divider_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/divider_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "children": [
                 "divider"
             ]
         },
-        "description_inner_panel/description_stack_panel/divider_panel/divider": {
+        "description_inner_panel/description_stack_panel/attributes_panel/divider_panel/divider": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "extend": {
@@ -60318,11 +61999,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "description_inner_panel/description_stack_panel/pad_2": {
+        "description_inner_panel/description_stack_panel/attributes_panel/pad_2": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/tags_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/tags_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
@@ -60331,14 +62012,14 @@ export const vanilladefs: VanillaDefs = {
                 "tag_factory_panel"
             ]
         },
-        "description_inner_panel/description_stack_panel/tags_panel/label_text_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/tags_panel/label_text_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "children": [
                 "label_text"
             ]
         },
-        "description_inner_panel/description_stack_panel/tags_panel/label_text_panel/label_text": {
+        "description_inner_panel/description_stack_panel/attributes_panel/tags_panel/label_text_panel/label_text": {
             "file": "ui/pdp_screen.json",
             "type": "label",
             "extend": {
@@ -60346,11 +62027,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "description_inner_panel/description_stack_panel/tags_panel/pad": {
+        "description_inner_panel/description_stack_panel/attributes_panel/tags_panel/pad": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/tags_panel/tag_factory_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/tags_panel/tag_factory_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "children": [
@@ -60358,11 +62039,11 @@ export const vanilladefs: VanillaDefs = {
                 "tags_factory"
             ]
         },
-        "description_inner_panel/description_stack_panel/tags_panel/tag_factory_panel/tags_factory_with_rows": {
+        "description_inner_panel/description_stack_panel/attributes_panel/tags_panel/tag_factory_panel/tags_factory_with_rows": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel"
         },
-        "description_inner_panel/description_stack_panel/tags_panel/tag_factory_panel/tags_factory": {
+        "description_inner_panel/description_stack_panel/attributes_panel/tags_panel/tag_factory_panel/tags_factory": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "extend": {
@@ -60370,7 +62051,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "pdp"
             }
         },
-        "description_inner_panel/description_stack_panel/genre_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
@@ -60379,7 +62060,7 @@ export const vanilladefs: VanillaDefs = {
                 "text_panel"
             ]
         },
-        "description_inner_panel/description_stack_panel/genre_panel/label_text": {
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/label_text": {
             "file": "ui/pdp_screen.json",
             "type": "label",
             "extend": {
@@ -60387,44 +62068,51 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "description_inner_panel/description_stack_panel/genre_panel/pad": {
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/pad": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/genre_panel/text_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/text_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "children": [
                 "text_stack_panel"
             ]
         },
-        "description_inner_panel/description_stack_panel/genre_panel/text_panel/text_stack_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/text_panel/text_stack_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
                 "genre_button",
                 "pad_0",
+                "subgenre_panel"
+            ]
+        },
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/text_panel/text_stack_panel/genre_button": {
+            "file": "ui/pdp_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "underline_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/text_panel/text_stack_panel/pad_0": {
+            "file": "ui/pdp_screen.json",
+            "type": "panel"
+        },
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/text_panel/text_stack_panel/subgenre_panel": {
+            "file": "ui/pdp_screen.json",
+            "type": "stack_panel",
+            "children": [
                 "slash_divider",
                 "subgenre_button"
             ]
         },
-        "description_inner_panel/description_stack_panel/genre_panel/text_panel/text_stack_panel/genre_button": {
-            "file": "ui/pdp_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "underline_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "description_inner_panel/description_stack_panel/genre_panel/text_panel/text_stack_panel/pad_0": {
-            "file": "ui/pdp_screen.json",
-            "type": "panel"
-        },
-        "description_inner_panel/description_stack_panel/genre_panel/text_panel/text_stack_panel/slash_divider": {
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/text_panel/text_stack_panel/subgenre_panel/slash_divider": {
             "file": "ui/pdp_screen.json",
             "type": "label"
         },
-        "description_inner_panel/description_stack_panel/genre_panel/text_panel/text_stack_panel/subgenre_button": {
+        "description_inner_panel/description_stack_panel/attributes_panel/genre_panel/text_panel/text_stack_panel/subgenre_panel/subgenre_button": {
             "file": "ui/pdp_screen.json",
             "type": "button",
             "extend": {
@@ -60432,7 +62120,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "description_inner_panel/description_stack_panel/players_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
@@ -60441,7 +62129,7 @@ export const vanilladefs: VanillaDefs = {
                 "text_panel"
             ]
         },
-        "description_inner_panel/description_stack_panel/players_panel/label_text": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/label_text": {
             "file": "ui/pdp_screen.json",
             "type": "label",
             "extend": {
@@ -60449,18 +62137,18 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "description_inner_panel/description_stack_panel/players_panel/pad": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/pad": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "children": [
                 "text_stack_panel"
             ]
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel/text_stack_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel/text_stack_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
@@ -60468,7 +62156,7 @@ export const vanilladefs: VanillaDefs = {
                 "note_text"
             ]
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
@@ -60477,7 +62165,7 @@ export const vanilladefs: VanillaDefs = {
                 "player_count_range_panel"
             ]
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/player_count_button_factory": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/player_count_button_factory": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "extend": {
@@ -60485,26 +62173,26 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "pdp"
             }
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/pad": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/pad": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/player_count_range_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/player_count_range_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "children": [
                 "player_count_range_text"
             ]
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/player_count_range_panel/player_count_range_text": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel/text_stack_panel/player_count_button_panel/player_count_range_panel/player_count_range_text": {
             "file": "ui/pdp_screen.json",
             "type": "label"
         },
-        "description_inner_panel/description_stack_panel/players_panel/text_panel/text_stack_panel/note_text": {
+        "description_inner_panel/description_stack_panel/attributes_panel/players_panel/text_panel/text_stack_panel/note_text": {
             "file": "ui/pdp_screen.json",
             "type": "label"
         },
-        "description_inner_panel/description_stack_panel/languages_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/languages_panel": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel",
             "children": [
@@ -60513,14 +62201,14 @@ export const vanilladefs: VanillaDefs = {
                 "languages_factory"
             ]
         },
-        "description_inner_panel/description_stack_panel/languages_panel/label_text_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/languages_panel/label_text_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "children": [
                 "label_text"
             ]
         },
-        "description_inner_panel/description_stack_panel/languages_panel/label_text_panel/label_text": {
+        "description_inner_panel/description_stack_panel/attributes_panel/languages_panel/label_text_panel/label_text": {
             "file": "ui/pdp_screen.json",
             "type": "label",
             "extend": {
@@ -60528,19 +62216,19 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "description_inner_panel/description_stack_panel/languages_panel/pad": {
+        "description_inner_panel/description_stack_panel/attributes_panel/languages_panel/pad": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/languages_panel/languages_factory": {
+        "description_inner_panel/description_stack_panel/attributes_panel/languages_panel/languages_factory": {
             "file": "ui/pdp_screen.json",
             "type": "stack_panel"
         },
-        "description_inner_panel/description_stack_panel/pad_3": {
+        "description_inner_panel/description_stack_panel/attributes_panel/pad_3": {
             "file": "ui/pdp_screen.json",
             "type": "panel"
         },
-        "description_inner_panel/description_stack_panel/show_less_button_panel": {
+        "description_inner_panel/description_stack_panel/attributes_panel/show_less_button_panel": {
             "file": "ui/pdp_screen.json",
             "type": "panel",
             "extend": {
@@ -63203,23 +64891,23 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/persona_common.json",
             "type": "stack_panel",
             "extend": {
-                "name": "gamepad_helper_y",
+                "name": "gamepad_helper_face_up",
                 "namespace": "common"
             }
         },
         "gamepad_hotkey_helpers/quick_select_gamepad_helpers/gamepad_b": {
             "file": "ui/persona_common.json",
-            "type": "unknown",
+            "type": "stack_panel",
             "extend": {
-                "name": "$gamepad_face_right_helper",
+                "name": "gamepad_helper_face_right",
                 "namespace": "common"
             }
         },
         "gamepad_hotkey_helpers/quick_select_gamepad_helpers/gamepad_a": {
             "file": "ui/persona_common.json",
-            "type": "unknown",
+            "type": "stack_panel",
             "extend": {
-                "name": "$gamepad_face_down_helper",
+                "name": "gamepad_helper_face_down",
                 "namespace": "common"
             }
         },
@@ -63227,7 +64915,7 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/persona_common.json",
             "type": "stack_panel",
             "extend": {
-                "name": "gamepad_helper_x",
+                "name": "gamepad_helper_face_left",
                 "namespace": "common"
             }
         },
@@ -64252,6 +65940,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "persona_popups"
             }
         },
+        "popup_dialog__custom_skin_file_error": {
+            "file": "ui/persona_popups.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "popup_dialog__invalid_custom_skin",
+                "namespace": "persona_popups"
+            }
+        },
         "popup_dialog_invalid_custom_skin_content": {
             "file": "ui/persona_popups.json",
             "type": "panel",
@@ -65032,6 +66728,93 @@ export const vanilladefs: VanillaDefs = {
         }
     },
     "undefined": {},
+    "playfab_sign_in_conflict_help_qr": {
+        "playfab_sign_in_conflict_help_qr": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "screen",
+            "extend": {
+                "name": "base_screen",
+                "namespace": "common"
+            }
+        },
+        "background": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "image",
+            "extend": {
+                "name": "screen_background",
+                "namespace": "common"
+            }
+        },
+        "playfab_sign_in_conflict_help_qr_screen_content": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "panel",
+            "children": [
+                "dialog"
+            ]
+        },
+        "playfab_sign_in_conflict_help_qr_screen_content/dialog": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "panel",
+            "extend": {
+                "name": "playfab_sign_in_conflict_help_qr_popup",
+                "namespace": "playfab_sign_in_conflict_help_qr"
+            }
+        },
+        "playfab_sign_in_conflict_help_qr_popup": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "panel",
+            "extend": {
+                "name": "main_panel_one_button",
+                "namespace": "common_dialogs"
+            }
+        },
+        "close_button": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "button",
+            "extend": {
+                "name": "light_text_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "main_panel_qr": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "stack_panel",
+            "children": [
+                "qr_panel",
+                "url_label_top_padding",
+                "url_label",
+                "url_label_bottom_padding"
+            ]
+        },
+        "main_panel_qr/qr_panel": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "panel",
+            "children": [
+                "qr_border",
+                "qr_code"
+            ]
+        },
+        "main_panel_qr/qr_panel/qr_border": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "image"
+        },
+        "main_panel_qr/qr_panel/qr_code": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "custom"
+        },
+        "main_panel_qr/url_label_top_padding": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "panel"
+        },
+        "main_panel_qr/url_label": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "label"
+        },
+        "main_panel_qr/url_label_bottom_padding": {
+            "file": "ui/playfab_sign_in_conflict_help_qr.json",
+            "type": "panel"
+        }
+    },
     "play": {
         "label_background": {
             "file": "ui/play_screen.json",
@@ -67444,18 +69227,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "realms_plus_banner": {
             "file": "ui/play_screen.json",
-            "type": "panel",
-            "children": [
-                "realms_banner"
-            ]
-        },
-        "realms_plus_banner/realms_banner": {
-            "file": "ui/play_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "markdown_background",
-                "namespace": "realmsPlus"
-            }
+            "type": "panel"
         },
         "local_world_text_panel": {
             "file": "ui/play_screen.json",
@@ -67509,24 +69281,10 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/play_screen.json",
             "type": "stack_panel",
             "children": [
-                "realms_plus_icon",
-                "pad",
                 "local_world_game_mode",
                 "local_world_connected_storage",
                 "local_world_filesize"
             ]
-        },
-        "local_world_text_panel/text_indent/bottom_side/realms_plus_icon": {
-            "file": "ui/play_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "realms_plus_banner",
-                "namespace": "play"
-            }
-        },
-        "local_world_text_panel/text_indent/bottom_side/pad": {
-            "file": "ui/play_screen.json",
-            "type": "panel"
         },
         "local_world_text_panel/text_indent/bottom_side/local_world_game_mode": {
             "file": "ui/play_screen.json",
@@ -70952,11 +72710,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "header_area/container_header": {
             "file": "ui/pocket_containers.json",
-            "type": "panel",
-            "extend": {
-                "name": "header_panel",
-                "namespace": "pocket_containers"
-            }
+            "type": "unknown"
         },
         "dark_bg": {
             "file": "ui/pocket_containers.json",
@@ -71172,6 +72926,130 @@ export const vanilladefs: VanillaDefs = {
                 "name": "small_chest_panel",
                 "namespace": "pocket_containers"
             }
+        },
+        "data_driven_container_header": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel",
+            "extend": {
+                "name": "header_panel",
+                "namespace": "pocket_containers"
+            },
+            "children": [
+                "header_background",
+                "title_label"
+            ]
+        },
+        "data_driven_container_header/header_background": {
+            "file": "ui/pocket_containers.json",
+            "type": "image"
+        },
+        "data_driven_container_header/title_label": {
+            "file": "ui/pocket_containers.json",
+            "type": "label",
+            "extend": {
+                "name": "generic_label",
+                "namespace": "pocket_containers"
+            }
+        },
+        "data_driven_container_panel": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel",
+            "extend": {
+                "name": "panel",
+                "namespace": "pocket_containers"
+            }
+        },
+        "pocket_inventory_panel": {
+            "file": "ui/pocket_containers.json",
+            "type": "stack_panel",
+            "children": [
+                "header",
+                "items_panel"
+            ]
+        },
+        "pocket_inventory_panel/header": {
+            "file": "ui/pocket_containers.json",
+            "type": "stack_panel",
+            "children": [
+                "top_padding_1",
+                "top_padding_2",
+                "label_row",
+                "bottom_padding_1",
+                "bottom_padding_2",
+                "bottom_padding_3"
+            ]
+        },
+        "pocket_inventory_panel/header/top_padding_1": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel"
+        },
+        "pocket_inventory_panel/header/top_padding_2": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel"
+        },
+        "pocket_inventory_panel/header/label_row": {
+            "file": "ui/pocket_containers.json",
+            "type": "stack_panel",
+            "children": [
+                "left_padding",
+                "label"
+            ]
+        },
+        "pocket_inventory_panel/header/label_row/left_padding": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel"
+        },
+        "pocket_inventory_panel/header/label_row/label": {
+            "file": "ui/pocket_containers.json",
+            "type": "label"
+        },
+        "pocket_inventory_panel/header/bottom_padding_1": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel"
+        },
+        "pocket_inventory_panel/header/bottom_padding_2": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel"
+        },
+        "pocket_inventory_panel/header/bottom_padding_3": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel"
+        },
+        "pocket_inventory_panel/items_panel": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel",
+            "children": [
+                "scroll_pane",
+                "shadow"
+            ]
+        },
+        "pocket_inventory_panel/items_panel/scroll_pane": {
+            "file": "ui/pocket_containers.json",
+            "type": "unknown"
+        },
+        "pocket_inventory_panel/items_panel/shadow": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_scroll_shadow",
+                "namespace": "pocket_containers"
+            }
+        },
+        "inventory_scroll_shadow": {
+            "file": "ui/pocket_containers.json",
+            "type": "panel",
+            "children": [
+                "top_shadow",
+                "top_overlay"
+            ]
+        },
+        "inventory_scroll_shadow/top_shadow": {
+            "file": "ui/pocket_containers.json",
+            "type": "image"
+        },
+        "inventory_scroll_shadow/top_overlay": {
+            "file": "ui/pocket_containers.json",
+            "type": "image"
         }
     },
     "popup_dialog": {
@@ -71627,7 +73505,26 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/popup_dialog.json",
             "type": "unknown"
         },
+        "hollow_1_bottom_buttons_panel": {
+            "file": "ui/popup_dialog.json",
+            "type": "panel",
+            "children": [
+                "lower_button_controls"
+            ]
+        },
+        "hollow_1_bottom_buttons_panel/lower_button_controls": {
+            "file": "ui/popup_dialog.json",
+            "type": "unknown"
+        },
         "form_fit_screen_with_title_and_close_and_bottom_buttons": {
+            "file": "ui/popup_dialog.json",
+            "type": "panel",
+            "extend": {
+                "name": "form_fit_screen_with_title_and_close",
+                "namespace": "popup_dialog"
+            }
+        },
+        "form_fit_screen_with_title_and_close_and_two_bottom_buttons": {
             "file": "ui/popup_dialog.json",
             "type": "panel",
             "extend": {
@@ -73950,6 +75847,14 @@ export const vanilladefs: VanillaDefs = {
             "type": "screen",
             "extend": {
                 "name": "progress_screen",
+                "namespace": "progress"
+            }
+        },
+        "experience_world_loading_progress_screen": {
+            "file": "ui/progress_screen.json",
+            "type": "screen",
+            "extend": {
+                "name": "world_loading_progress_screen",
                 "namespace": "progress"
             }
         },
@@ -76614,567 +78519,6 @@ export const vanilladefs: VanillaDefs = {
             }
         }
     },
-    "realms_slots": {
-        "vertical_padding": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel"
-        },
-        "horizontal_padding": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel"
-        },
-        "horizontal_padding_sibling_height": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel"
-        },
-        "realms_background": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "gradient",
-                "particle_1",
-                "particle_2"
-            ]
-        },
-        "realms_background/gradient": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "realms_background/particle_1": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "realms_background/particle_2": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "plus": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "check": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_thumbnail": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "realms_stories_icon_glyph": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image",
-            "children": [
-                "realms_stories_icon"
-            ]
-        },
-        "realms_stories_icon_glyph/realms_stories_icon": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "realms_stories_icon",
-                "namespace": "play"
-            }
-        },
-        "play_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "dark_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "edit_realm_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "realms_feed_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_glyph_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "unread_story_count_text": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "label"
-        },
-        "unread_story_count_text_background": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "unread_story_count_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "text"
-            ]
-        },
-        "unread_story_count_panel/text": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "unread_story_count_text",
-                "namespace": "realms_slots"
-            },
-            "children": [
-                "background"
-            ]
-        },
-        "unread_story_count_panel/text/background": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "unread_story_count_text_background",
-                "namespace": "realms_slots"
-            }
-        },
-        "edit_world_button_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "edit_world_button",
-                "padding",
-                "activate_world_button"
-            ]
-        },
-        "edit_world_button_panel/edit_world_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "edit_world_button_panel/padding": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel"
-        },
-        "edit_world_button_panel/activate_world_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "world_slot_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "dark_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "world_slot_button_content": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "world_slot_top",
-                "world_slot_bottom"
-            ]
-        },
-        "world_slot_button_content/world_slot_top": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "background",
-                "add_world_image_panel",
-                "world_thumbnail_image_panel",
-                "edit_world_button_panel",
-                "foreground",
-                "check_image"
-            ]
-        },
-        "world_slot_button_content/world_slot_top/background": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_top/add_world_image_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "plus_image"
-            ]
-        },
-        "world_slot_button_content/world_slot_top/add_world_image_panel/plus_image": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "plus",
-                "namespace": "realms_slots"
-            }
-        },
-        "world_slot_button_content/world_slot_top/world_thumbnail_image_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "world_thumbnail"
-            ]
-        },
-        "world_slot_button_content/world_slot_top/world_thumbnail_image_panel/world_thumbnail": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "world_thumbnail",
-                "namespace": "realms_slots"
-            }
-        },
-        "world_slot_button_content/world_slot_top/edit_world_button_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "edit_world_button_panel",
-                "namespace": "realms_slots"
-            }
-        },
-        "world_slot_button_content/world_slot_top/foreground": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_top/check_image": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "check",
-                "namespace": "realms_slots"
-            }
-        },
-        "world_slot_button_content/world_slot_bottom": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "divider_line_black",
-                "divider_line_white",
-                "add_world_text_panel",
-                "world_info_panel"
-            ]
-        },
-        "world_slot_button_content/world_slot_bottom/divider_line_black": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_bottom/divider_line_white": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_bottom/add_world_text_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "background_grey",
-                "background_green",
-                "add_world_text"
-            ]
-        },
-        "world_slot_button_content/world_slot_bottom/add_world_text_panel/background_grey": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_bottom/add_world_text_panel/background_green": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_bottom/add_world_text_panel/add_world_text": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "label"
-        },
-        "world_slot_button_content/world_slot_bottom/world_info_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "background",
-                "background_green",
-                "world_info_stack_panel"
-            ]
-        },
-        "world_slot_button_content/world_slot_bottom/world_info_panel/background": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_bottom/world_info_panel/background_green": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "image"
-        },
-        "world_slot_button_content/world_slot_bottom/world_info_panel/world_info_stack_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "world_info_stack_panel",
-                "namespace": "realms_slots"
-            }
-        },
-        "world_info_stack_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "world_name_panel",
-                "world_type_panel",
-                "bottom_padding"
-            ]
-        },
-        "world_info_stack_panel/world_name_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "world_name"
-            ]
-        },
-        "world_info_stack_panel/world_name_panel/world_name": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "label"
-        },
-        "world_info_stack_panel/world_type_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "world_type"
-            ]
-        },
-        "world_info_stack_panel/world_type_panel/world_type": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "label"
-        },
-        "world_info_stack_panel/bottom_padding": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel"
-        },
-        "main_stack_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding_0",
-                "button_panel",
-                "padding_1",
-                "text_panel_0",
-                "padding_2",
-                "worlds_panel",
-                "padding_3",
-                "text_panel_1"
-            ]
-        },
-        "main_stack_panel/padding_0": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_padding",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/button_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "play_button",
-                "left_padding",
-                "edit_realm_button",
-                "right_padding",
-                "feed_panel_with_unread_count"
-            ]
-        },
-        "main_stack_panel/button_panel/play_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "play_button",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/button_panel/left_padding": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "horizontal_padding",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/button_panel/edit_realm_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "edit_realm_button",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/button_panel/right_padding": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "horizontal_padding",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/button_panel/feed_panel_with_unread_count": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "feed_panel",
-                "unread_story_count"
-            ]
-        },
-        "main_stack_panel/button_panel/feed_panel_with_unread_count/feed_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "realms_feed_button"
-            ]
-        },
-        "main_stack_panel/button_panel/feed_panel_with_unread_count/feed_panel/realms_feed_button": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "realms_feed_button",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/button_panel/feed_panel_with_unread_count/unread_story_count": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "unread_story_count_panel",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/padding_1": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_padding",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/text_panel_0": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "text"
-            ]
-        },
-        "main_stack_panel/text_panel_0/text": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "label"
-        },
-        "main_stack_panel/padding_2": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_padding",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/worlds_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "world_slot_1",
-                "padding_0",
-                "world_slot_2",
-                "padding_1",
-                "world_slot_3"
-            ]
-        },
-        "main_stack_panel/worlds_panel/world_slot_1": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "world_slot_button",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/worlds_panel/padding_0": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "horizontal_padding_sibling_height",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/worlds_panel/world_slot_2": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "world_slot_button",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/worlds_panel/padding_1": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "horizontal_padding_sibling_height",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/worlds_panel/world_slot_3": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "world_slot_button",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/padding_3": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_padding",
-                "namespace": "realms_slots"
-            }
-        },
-        "main_stack_panel/text_panel_1": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "text"
-            ]
-        },
-        "main_stack_panel/text_panel_1/text": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "label"
-        },
-        "realms_slots_screen": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "base_screen",
-                "namespace": "common"
-            }
-        },
-        "realms_slots_screen_content": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "background"
-            ]
-        },
-        "realms_slots_screen_content/background": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "fullscreen_header",
-                "namespace": "common"
-            }
-        },
-        "realms_slots_screen_content_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "children": [
-                "main_scroll_panel"
-            ]
-        },
-        "realms_slots_screen_content_panel/main_scroll_panel": {
-            "file": "ui/realms_slots_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        }
-    },
     "realms_settings": {
         "settings_screen": {
             "file": "ui/realms_settings_screen.json",
@@ -77690,1239 +79034,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "saves_section": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding_saves_section_top",
-                "loaded_view",
-                "loading_indicator",
-                "loading_failed_panel"
-            ]
-        },
-        "saves_section/padding_saves_section_top": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_section/loaded_view": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "storage_bar_header_panel",
-                "padding3",
-                "save_active_world_button",
-                "padding4",
-                "active_world_info",
-                "padding5",
-                "storage_warning",
-                "padding6",
-                "save_list_container",
-                "padding_loaded_view_bottom",
-                "restore_info",
-                "saves_help_panel"
-            ]
-        },
-        "saves_section/loaded_view/storage_bar_header_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "storage_bar_with_header",
-                "focus_border"
-            ]
-        },
-        "saves_section/loaded_view/storage_bar_header_panel/storage_bar_with_header": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "storage_bar_panel_with_header",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loaded_view/storage_bar_header_panel/focus_border": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "tts_focus_border",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loaded_view/padding3": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_section/loaded_view/save_active_world_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
-                "namespace": "settings_common"
-            }
-        },
-        "saves_section/loaded_view/padding4": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_section/loaded_view/active_world_info": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "active_world_info_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loaded_view/padding5": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_section/loaded_view/storage_warning": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "warning_text_panel",
-                "focus_border"
-            ]
-        },
-        "saves_section/loaded_view/storage_warning/warning_text_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "warning_text_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loaded_view/storage_warning/focus_border": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "tts_focus_border",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loaded_view/padding6": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_section/loaded_view/save_list_container": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "tab_buttons",
-                "tab_content_panel"
-            ]
-        },
-        "saves_section/loaded_view/save_list_container/tab_buttons": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "button_tabs_container",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loaded_view/save_list_container/tab_content_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "tab_content_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loaded_view/padding_loaded_view_bottom": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_section/loaded_view/restore_info": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_info_label",
-                "namespace": "settings_common"
-            }
-        },
-        "saves_section/loaded_view/saves_help_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "saves_help_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loading_indicator": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "restore_info",
-                "loading_text_panel",
-                "loading_bars"
-            ]
-        },
-        "saves_section/loading_indicator/restore_info": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_info_label",
-                "namespace": "settings_common"
-            }
-        },
-        "saves_section/loading_indicator/loading_text_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "loading_text",
-                "loading_text_padding"
-            ]
-        },
-        "saves_section/loading_indicator/loading_text_panel/loading_text": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "saves_section/loading_indicator/loading_text_panel/loading_text_padding": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_section/loading_indicator/loading_bars": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "progress_loading_bars"
-            ]
-        },
-        "saves_section/loading_indicator/loading_bars/progress_loading_bars": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "progress_loading_bars",
-                "namespace": "feed_common"
-            }
-        },
-        "saves_section/loading_failed_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "restore_info",
-                "saves_help_panel",
-                "loading_failed_message"
-            ]
-        },
-        "saves_section/loading_failed_panel/restore_info": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_info_label",
-                "namespace": "settings_common"
-            }
-        },
-        "saves_section/loading_failed_panel/saves_help_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "saves_help_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_section/loading_failed_panel/loading_failed_message": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_info_label",
-                "namespace": "settings_common"
-            }
-        },
-        "saves_help_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding_help_button_top",
-                "saves_help_button",
-                "padding_help_button_bottom"
-            ]
-        },
-        "saves_help_panel/padding_help_button_top": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_help_panel/saves_help_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "saves_help_panel/padding_help_button_bottom": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "saves_help_button_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "external_link_icon",
-                "spacing_gap_1",
-                "help_text"
-            ]
-        },
-        "saves_help_button_content/external_link_icon": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image"
-        },
-        "saves_help_button_content/spacing_gap_1": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel"
-        },
-        "saves_help_button_content/help_text": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "label_text",
-                "namespace": "realms_settings"
-            }
-        },
-        "storage_bar_label_stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "text_left",
-                "padding",
-                "text_right"
-            ]
-        },
-        "storage_bar_label_stack_panel/text_left": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "storage_bar_label_stack_panel/padding": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "storage_bar_label_stack_panel/text_right": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "storage_bar_panel_with_header": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "label_panel",
-                "padding2",
-                "storage_bar_panel"
-            ]
-        },
-        "storage_bar_panel_with_header/label_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "heading_label"
-            ]
-        },
-        "storage_bar_panel_with_header/label_panel/heading_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "storage_bar_panel_with_header/padding2": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "storage_bar_panel_with_header/storage_bar_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "storage_bar_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "realm_storage_heading_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "storage_bar_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "storage_bar_label",
-                "padding",
-                "storage_bar"
-            ]
-        },
-        "storage_bar_panel/storage_bar_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "storage_bar_label_stack_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "storage_bar_panel/padding": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "storage_bar_panel/storage_bar": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "storage_bar",
-                "namespace": "realms_settings"
-            }
-        },
-        "storage_bar_panel_with_tts_focus_border": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "storage_bar_panel",
-                "focus_border"
-            ]
-        },
-        "storage_bar_panel_with_tts_focus_border/storage_bar_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "storage_bar_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "storage_bar_panel_with_tts_focus_border/focus_border": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "tts_focus_border",
-                "namespace": "realms_settings"
-            }
-        },
-        "storage_bar": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "empty_progress_bar_beveled",
-                "storage_fill",
-                "storage_bar_beveled_overlay"
-            ]
-        },
-        "storage_bar/empty_progress_bar_beveled": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "empty_progress_bar_beveled",
-                "namespace": "common"
-            }
-        },
-        "storage_bar/storage_fill": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image"
-        },
-        "storage_bar/storage_bar_beveled_overlay": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "progress_bar_beveled_overlay",
-                "namespace": "common"
-            }
-        },
-        "active_world_info_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "active_world_info_label_stack_panel",
-                "focus_border"
-            ]
-        },
-        "active_world_info_panel/active_world_info_label_stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "active_world_name_label",
-                "active_world_size_label"
-            ]
-        },
-        "active_world_info_panel/active_world_info_label_stack_panel/active_world_name_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "active_world_info_panel/active_world_info_label_stack_panel/active_world_size_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "active_world_info_panel/focus_border": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "tts_focus_border",
-                "namespace": "realms_settings"
-            }
-        },
-        "warning_text_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "warning_panel",
-                "padding1",
-                "text_label"
-            ]
-        },
-        "warning_text_panel/warning_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding1",
-                "warning_image",
-                "padding2"
-            ]
-        },
-        "warning_text_panel/warning_panel/padding1": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "warning_text_panel/warning_panel/warning_image": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image"
-        },
-        "warning_text_panel/warning_panel/padding2": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "warning_text_panel/padding1": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "warning_text_panel/text_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "popup_dialog_background": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image"
-        },
-        "popup_dialog_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "delete_selected_saves_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "cancel_popup_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "free_up_space_popup_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "common_panel",
-                "title_label",
-                "panel_indent",
-                "button_panel"
-            ]
-        },
-        "free_up_space_popup_content/common_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "common_panel",
-                "namespace": "common"
-            }
-        },
-        "free_up_space_popup_content/title_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "title_label",
-                "namespace": "common_dialogs"
-            }
-        },
-        "free_up_space_popup_content/panel_indent": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "inside_header_panel"
-            ]
-        },
-        "free_up_space_popup_content/panel_indent/inside_header_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "free_up_space_popup_content/button_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "left_button_panel",
-                "pad",
-                "right_button_panel"
-            ]
-        },
-        "free_up_space_popup_content/button_panel/left_button_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "cancel_popup_button",
-                "namespace": "realms_settings"
-            }
-        },
-        "free_up_space_popup_content/button_panel/pad": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel"
-        },
-        "free_up_space_popup_content/button_panel/right_button_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "delete_selected_saves_button",
-                "namespace": "realms_settings"
-            }
-        },
-        "free_up_space_popup_scrolling_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "free_up_space_text_description": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "free_up_space_popup_content_stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "free_up_space_description_label",
-                "padding1",
-                "free_up_space_storage_bar_panel",
-                "padding2",
-                "free_up_space_manual_save_list_stack_panel"
-            ]
-        },
-        "free_up_space_popup_content_stack_panel/free_up_space_description_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "free_up_space_popup_content_stack_panel/padding1": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "free_up_space_popup_content_stack_panel/free_up_space_storage_bar_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "storage_bar_panel_with_tts_focus_border",
-                "namespace": "realms_settings"
-            }
-        },
-        "free_up_space_popup_content_stack_panel/padding2": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "free_up_space_popup_content_stack_panel/free_up_space_manual_save_list_stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "manual_save_list_stack_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "popup_dialog__free_up_space": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "popup_dialog",
-                "namespace": "popup_dialog"
-            },
-            "children": [
-                "free_up_space_popup_background",
-                "free_up_space_popup_content"
-            ]
-        },
-        "popup_dialog__free_up_space/free_up_space_popup_background": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "popup_dialog_background",
-                "namespace": "realms_settings"
-            }
-        },
-        "popup_dialog__free_up_space/free_up_space_popup_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "free_up_space_popup_content",
-                "namespace": "realms_settings"
-            }
-        },
-        "top_tab": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tab_top",
-                "namespace": "common_tabs"
-            }
-        },
-        "tab_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "text"
-            ]
-        },
-        "tab_content/text": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "common_button_text",
-                "namespace": "play"
-            }
-        },
-        "manual_navigation_tab": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "top_tab",
-                "namespace": "realms_settings"
-            }
-        },
-        "automatic_navigation_tab": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "top_tab",
-                "namespace": "realms_settings"
-            }
-        },
-        "tab_navigation_panel_layout": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "content"
-            ]
-        },
-        "tab_navigation_panel_layout/content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "button_tabs_container": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "manual_navigation_tab",
-                "automatic_navigation_tab"
-            ]
-        },
-        "button_tabs_container/manual_navigation_tab": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "manual_navigation_tab",
-                "namespace": "realms_settings"
-            }
-        },
-        "button_tabs_container/automatic_navigation_tab": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "automatic_navigation_tab",
-                "namespace": "realms_settings"
-            }
-        },
-        "tab_content_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "dialog_background_hollow_4",
-                "namespace": "common"
-            },
-            "children": [
-                "background"
-            ]
-        },
-        "tab_content_panel/background": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "children": [
-                "manual_save_list",
-                "automatic_save_list"
-            ]
-        },
-        "tab_content_panel/background/manual_save_list": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "manual_save_list_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "tab_content_panel/background/automatic_save_list": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "automatic_save_list_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "save_list_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "save_list"
-            ]
-        },
-        "save_list_panel/save_list": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "manual_save_list_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "save_list_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "manual_tab_info_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "info_label"
-            ]
-        },
-        "manual_tab_info_panel/info_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "manual_save_list_stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding1",
-                "save_tab_info_label",
-                "padding2",
-                "stack_panel",
-                "padding3"
-            ]
-        },
-        "manual_save_list_stack_panel/padding1": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "manual_save_list_stack_panel/save_tab_info_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "manual_save_list_stack_panel/padding2": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "manual_save_list_stack_panel/stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel"
-        },
-        "manual_save_list_stack_panel/padding3": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "automatic_save_list_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "save_list_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "automatic_tab_info_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "info_label"
-            ]
-        },
-        "automatic_tab_info_panel/info_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "automatic_save_list_stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding1",
-                "save_tab_info_label",
-                "padding2",
-                "stack_panel",
-                "padding3"
-            ]
-        },
-        "automatic_save_list_stack_panel/padding1": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "automatic_save_list_stack_panel/save_tab_info_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "automatic_save_list_stack_panel/padding2": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "automatic_save_list_stack_panel/stack_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel"
-        },
-        "automatic_save_list_stack_panel/padding3": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "options_icon": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image"
-        },
-        "saves_info_accordian": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "main_content_panel",
-                "sub_content_panel"
-            ]
-        },
-        "saves_info_accordian/main_content_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "checkbox_button",
-                "main_item_toggle",
-                "options_button"
-            ]
-        },
-        "saves_info_accordian/main_content_panel/checkbox_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "dark_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "saves_info_accordian/main_content_panel/main_item_toggle": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "dark_ui_toggle",
-                "namespace": "common_toggles"
-            }
-        },
-        "saves_info_accordian/main_content_panel/options_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "dark_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "saves_info_accordian/sub_content_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "saves_content"
-            ]
-        },
-        "saves_info_accordian/sub_content_panel/saves_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_saves_info_label",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_info_accordion_checkbox": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "unchecked_control",
-                "checked_control",
-                "unchecked_hover_control",
-                "checked__hover_control"
-            ]
-        },
-        "saves_info_accordion_checkbox/unchecked_control": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "saves_info_accordion_checkbox/checked_control": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "saves_info_accordion_checkbox/unchecked_hover_control": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "saves_info_accordion_checkbox/checked__hover_control": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "unknown"
-        },
-        "main_item_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "date_and_name",
-                "time_and_size",
-                "padding_left_down_icon",
-                "down_icon",
-                "padding_right_down_icon"
-            ]
-        },
-        "main_item_content/date_and_name": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "date_saved_label",
-                "world_name_label"
-            ]
-        },
-        "main_item_content/date_and_name/date_saved_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "main_item_content/date_and_name/world_name_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "main_item_content/time_and_size": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "save_data_time_label",
-                "save_data_size_label"
-            ]
-        },
-        "main_item_content/time_and_size/save_data_time_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "main_item_content/time_and_size/save_data_size_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "main_item_content/padding_left_down_icon": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "main_item_content/down_icon": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "options_icon"
-            ]
-        },
-        "main_item_content/down_icon/options_icon": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image"
-        },
-        "main_item_content/padding_right_down_icon": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "option_saves_info_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "saves_info_container": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "image",
-            "children": [
-                "saves_info_content"
-            ]
-        },
-        "saves_info_container/saves_info_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "saves_info_content",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_info_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "version_panel",
-                "pack_header_panel",
-                "world_packs_label"
-            ]
-        },
-        "saves_info_content/version_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "version_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_info_content/pack_header_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_header_panel",
-                "namespace": "realms_settings"
-            }
-        },
-        "saves_info_content/world_packs_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "version_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "left_content"
-            ]
-        },
-        "version_panel/left_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "save_version_label"
-            ]
-        },
-        "version_panel/left_content/save_version_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
-        "pack_header_panel": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "children": [
-                "left_content"
-            ]
-        },
-        "pack_header_panel/left_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "packs_label"
-            ]
-        },
-        "pack_header_panel/left_content/packs_label": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "label"
-        },
         "label_text": {
             "file": "ui/realms_settings_screen.json",
             "type": "label"
@@ -79207,7 +79318,6 @@ export const vanilladefs: VanillaDefs = {
                 "selector_group_label",
                 "world_button",
                 "members_button",
-                "saves_button",
                 "subscription_button",
                 "dev_options_button",
                 "invite_links_button",
@@ -79266,14 +79376,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "selector_panel/saves_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "section_toggle_base",
-                "namespace": "settings_common"
-            }
-        },
         "selector_panel/subscription_button": {
             "file": "ui/realms_settings_screen.json",
             "type": "panel",
@@ -79315,8 +79417,7 @@ export const vanilladefs: VanillaDefs = {
                 "subscription_section",
                 "invite_links_section",
                 "advanced_section",
-                "dev_options_section",
-                "saves_section"
+                "dev_options_section"
             ]
         },
         "section_content_panels/world_section": {
@@ -79365,93 +79466,6 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "generic_section_wrapper",
                 "namespace": "realms_settings"
-            }
-        },
-        "section_content_panels/saves_section": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "generic_section_wrapper",
-                "namespace": "realms_settings"
-            }
-        },
-        "popup_dialog__save_options": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "form_fit_modal_dialog_popup",
-                "namespace": "popup_dialog"
-            }
-        },
-        "save_options_popup_content": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "restore_button",
-                "spacing_1",
-                "download_button",
-                "spacing_2",
-                "save_button_container",
-                "delete_button_container"
-            ]
-        },
-        "save_options_popup_content/restore_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "save_options_popup_content/spacing_1": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel"
-        },
-        "save_options_popup_content/download_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "save_options_popup_content/spacing_2": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel"
-        },
-        "save_options_popup_content/save_button_container": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "save_button",
-                "spacing_3"
-            ]
-        },
-        "save_options_popup_content/save_button_container/save_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "save_options_popup_content/save_button_container/spacing_3": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "panel"
-        },
-        "save_options_popup_content/delete_button_container": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "delete_button"
-            ]
-        },
-        "save_options_popup_content/delete_button_container/delete_button": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
             }
         },
         "standalone_dialog_title": {
@@ -79538,14 +79552,6 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "screen_realm_hub_invite_links": {
-            "file": "ui/realms_settings_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "realms_settings_screen_base_no_selector_area",
-                "namespace": "realms_settings"
-            }
-        },
-        "screen_realm_hub_saves": {
             "file": "ui/realms_settings_screen.json",
             "type": "screen",
             "extend": {
@@ -81342,2775 +81348,6 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "generic_section_wrapper",
                 "namespace": "realms_invite_link_settings"
-            }
-        }
-    },
-    "realms_plus_ended": {
-        "subscription_ended_screen": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "base_screen",
-                "namespace": "common"
-            }
-        },
-        "subscription_ended_screen_content": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "children": [
-                "root_panel"
-            ]
-        },
-        "subscription_ended_screen_content/root_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "children": [
-                "gamepad_helpers",
-                "main_panel"
-            ]
-        },
-        "subscription_ended_screen_content/root_panel/gamepad_helpers": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "gamepad_helpers",
-                "namespace": "realms_plus_ended"
-            }
-        },
-        "subscription_ended_screen_content/root_panel/main_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "main_panel",
-                "namespace": "realms_plus_ended"
-            }
-        },
-        "main_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "input_panel",
-            "children": [
-                "dialog"
-            ]
-        },
-        "main_panel/dialog": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "main_panel_no_buttons",
-                "namespace": "common_dialogs"
-            }
-        },
-        "gamepad_helpers": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "children": [
-                "gamepad_helper_a"
-            ]
-        },
-        "gamepad_helpers/gamepad_helper_a": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "gamepad_helper_a",
-                "namespace": "common"
-            }
-        },
-        "content_stack_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "pad_0",
-                "main_content",
-                "pad_1",
-                "button_center_panel",
-                "pad_2"
-            ]
-        },
-        "content_stack_panel/pad_0": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel"
-        },
-        "content_stack_panel/main_content": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "main_content_panel",
-                "namespace": "realms_plus_ended"
-            }
-        },
-        "content_stack_panel/pad_1": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel"
-        },
-        "content_stack_panel/button_center_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "children": [
-                "buttons"
-            ]
-        },
-        "content_stack_panel/button_center_panel/buttons": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "buttons_panel",
-                "namespace": "realms_plus_ended"
-            }
-        },
-        "content_stack_panel/pad_2": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel"
-        },
-        "main_content_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "children": [
-                "main_content_stack_panel"
-            ]
-        },
-        "main_content_panel/main_content_stack_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "image_panel",
-                "pad",
-                "text_panel"
-            ]
-        },
-        "main_content_panel/main_content_stack_panel/image_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "service_repo_image_panel",
-                "namespace": "common"
-            }
-        },
-        "main_content_panel/main_content_stack_panel/pad": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel"
-        },
-        "main_content_panel/main_content_stack_panel/text_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel",
-            "children": [
-                "text"
-            ]
-        },
-        "main_content_panel/main_content_stack_panel/text_panel/text": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "label"
-        },
-        "buttons_panel": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "more_info_button",
-                "pad",
-                "renew_subscription_button"
-            ]
-        },
-        "buttons_panel/more_info_button": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "buttons_panel/pad": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "panel"
-        },
-        "buttons_panel/renew_subscription_button": {
-            "file": "ui/realms_plus_ended_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        }
-    },
-    "realmsPlus": {
-        "realms_plus_pdp_screen": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "base_screen",
-                "namespace": "common"
-            }
-        },
-        "realms_plus_upgrade_notice_screen": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "base_screen",
-                "namespace": "common"
-            }
-        },
-        "purple_background": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image",
-            "children": [
-                "bottom_left_particles",
-                "top_right_particles"
-            ]
-        },
-        "purple_background/bottom_left_particles": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "purple_background/top_right_particles": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "main_background": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "dark_blue",
-                "grey_gradient"
-            ]
-        },
-        "main_background/dark_blue": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "dark_blue_background",
-                "namespace": "realmsPlus"
-            }
-        },
-        "main_background/grey_gradient": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "csb_background",
-                "namespace": "csb"
-            }
-        },
-        "dark_blue_background": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "gradient_image_stack": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "solid_pink",
-                "gradient"
-            ]
-        },
-        "gradient_image_stack/solid_pink": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "gradient_image_stack/gradient": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "gradient_content_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "gradient",
-                "content_panel"
-            ]
-        },
-        "gradient_content_panel/gradient": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "gradient_image_stack",
-                "namespace": "realmsPlus"
-            }
-        },
-        "gradient_content_panel/content_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "unknown"
-        },
-        "realmsPlus_screen_main_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "sidebar_view",
-                "namespace": "sidebar_navigation"
-            }
-        },
-        "realmsPlus_main_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "root_panel",
-                "popup_dialog_factory"
-            ]
-        },
-        "realmsPlus_main_panel/root_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "main_panel"
-            ]
-        },
-        "realmsPlus_main_panel/root_panel/main_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "store_header_with_coins",
-                "namespace": "common_store"
-            }
-        },
-        "realmsPlus_main_panel/popup_dialog_factory": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "factory"
-        },
-        "dialog_content": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "selector_area",
-                "content_area",
-                "left_right_pane_divider"
-            ]
-        },
-        "dialog_content/selector_area": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "selector_area",
-                "namespace": "realmsPlus"
-            }
-        },
-        "dialog_content/content_area": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "content_area",
-                "namespace": "realmsPlus"
-            }
-        },
-        "dialog_content/left_right_pane_divider": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "left_right_pane_divider",
-                "namespace": "realmsPlus"
-            }
-        },
-        "selector_area": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "scrolling_panel"
-            ]
-        },
-        "selector_area/scrolling_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "scrollable_selector_area_content": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "realmsPlus_toggle",
-                "content_toggle",
-                "faq_toggle",
-                "toggle_section_divider",
-                "buy_now_toggle",
-                "xbl_btn_panel",
-                "focus_reset_input_panel"
-            ]
-        },
-        "scrollable_selector_area_content/realmsPlus_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "realmsPlus_toggle",
-                "namespace": "realmsPlus"
-            }
-        },
-        "scrollable_selector_area_content/content_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "content_toggle",
-                "namespace": "realmsPlus"
-            }
-        },
-        "scrollable_selector_area_content/faq_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_toggle",
-                "namespace": "realmsPlus"
-            }
-        },
-        "scrollable_selector_area_content/toggle_section_divider": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "common"
-            }
-        },
-        "scrollable_selector_area_content/buy_now_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "buy_now_toggle",
-                "namespace": "realmsPlus"
-            }
-        },
-        "scrollable_selector_area_content/xbl_btn_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "xbl_btn"
-            ]
-        },
-        "scrollable_selector_area_content/xbl_btn_panel/xbl_btn": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "dark_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "scrollable_selector_area_content/focus_reset_input_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "input_panel"
-        },
-        "section_toggle_base": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "light_text_toggle_collection",
-                "namespace": "common_toggles"
-            }
-        },
-        "tab_button_text": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        },
-        "toggle_base": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "toggle",
-                "padding"
-            ]
-        },
-        "toggle_base/toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "section_toggle_base",
-                "namespace": "realmsPlus"
-            }
-        },
-        "toggle_base/padding": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel"
-        },
-        "realmsPlus_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "toggle_base",
-                "namespace": "realmsPlus"
-            }
-        },
-        "content_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "toggle_base",
-                "namespace": "realmsPlus"
-            }
-        },
-        "faq_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "toggle_base",
-                "namespace": "realmsPlus"
-            }
-        },
-        "buy_now_toggle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "toggle_base",
-                "namespace": "realmsPlus"
-            }
-        },
-        "left_right_pane_divider": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "content_area": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "control"
-            ]
-        },
-        "content_area/control": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "scrolling_panel"
-            ]
-        },
-        "content_area/control/scrolling_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "section_content_panels": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel"
-        },
-        "content_section_top_padding": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel"
-        },
-        "section_base": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel"
-        },
-        "buy_now_content_section": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_base",
-                "namespace": "realmsPlus"
-            },
-            "children": [
-                "content_section_top_padding",
-                "content"
-            ]
-        },
-        "buy_now_content_section/content_section_top_padding": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "content_section_top_padding",
-                "namespace": "realmsPlus"
-            }
-        },
-        "buy_now_content_section/content": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "buy_now_content",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "markdown_background_animated": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "realms_banner",
-                "realms_plus_normal",
-                "realms_plus_hover"
-            ]
-        },
-        "markdown_background_animated/realms_banner": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "markdown_background",
-                "namespace": "realmsPlus"
-            }
-        },
-        "markdown_background_animated/realms_plus_normal": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "markdown_background_animated/realms_plus_hover": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image"
-        },
-        "markdown_background": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "banner_panel",
-                "triangle_panel"
-            ]
-        },
-        "markdown_background/banner_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "banner"
-            ]
-        },
-        "markdown_background/banner_panel/banner": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "markdown_banner",
-                "namespace": "common_store"
-            },
-            "children": [
-                "banner_stack_panel"
-            ]
-        },
-        "markdown_background/banner_panel/banner/banner_stack_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0"
-            ]
-        },
-        "markdown_background/banner_panel/banner/banner_stack_panel/0": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "unknown"
-        },
-        "markdown_background/triangle_panel": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel",
-            "children": [
-                "triangle"
-            ]
-        },
-        "markdown_background/triangle_panel/triangle": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "markdown_triangle",
-                "namespace": "common_store"
-            }
-        },
-        "empty_label": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "panel"
-        },
-        "full_width_section_divider": {
-            "file": "ui/realmsPlus_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "common"
-            }
-        }
-    },
-    "realmsPlus_content": {
-        "realmsPlus_content_section": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_base",
-                "namespace": "realmsPlus"
-            },
-            "children": [
-                "content_section_top_padding",
-                "content_sections",
-                "content_section_bottom_padding"
-            ]
-        },
-        "realmsPlus_content_section/content_section_top_padding": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "content_section_top_padding",
-                "namespace": "realmsPlus"
-            }
-        },
-        "realmsPlus_content_section/content_sections": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel"
-        },
-        "realmsPlus_content_section/content_section_bottom_padding": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "content_section_top_padding",
-                "namespace": "realmsPlus"
-            }
-        },
-        "content_pack_types_section": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "includes_marketplace_pass_wrapper",
-                "padding_contentSub",
-                "pack_types_wrapper"
-            ]
-        },
-        "content_pack_types_section/includes_marketplace_pass_wrapper": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "content_pack_types_section/padding_contentSub": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "content_pack_types_section/pack_types_wrapper": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "content_packs_included_section": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "popular_packs",
-                "section_divider"
-            ]
-        },
-        "content_packs_included_section/popular_packs": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "popular_packs",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "content_packs_included_section/section_divider": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "full_width_section_divider",
-                "namespace": "realmsPlus"
-            }
-        },
-        "persona_row": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_type_row_panel",
-                "namespace": "realmsPlus_content"
-            },
-            "children": [
-                "persona"
-            ]
-        },
-        "persona_row/persona": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "pack_type_description",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "worlds_row": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "pack_type_description",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "pack_types": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "middle_row",
-                "bottom_row",
-                "bottom_contentSub"
-            ]
-        },
-        "pack_types/middle_row": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_type_row_panel",
-                "namespace": "realmsPlus_content"
-            },
-            "children": [
-                "worlds_contentSub",
-                "textures"
-            ]
-        },
-        "pack_types/middle_row/worlds_contentSub": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "worlds_row",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "pack_types/middle_row/textures": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "pack_type_description",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "pack_types/bottom_row": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_type_row_panel",
-                "namespace": "realmsPlus_content"
-            },
-            "children": [
-                "skins_persona_contentSub",
-                "mashups"
-            ]
-        },
-        "pack_types/bottom_row/skins_persona_contentSub": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "skins",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "pack_types/bottom_row/mashups": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "pack_type_description",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "pack_types/bottom_contentSub": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "persona_row",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "skins": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "pack_type_description",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "friends_get_access": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "label"
-        },
-        "pack_type_row_panel": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel"
-        },
-        "pack_type_description": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "image_nesting_panel",
-                "padding_0",
-                "description_nesting_panel"
-            ]
-        },
-        "pack_type_description/image_nesting_panel": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "children": [
-                "texture"
-            ]
-        },
-        "pack_type_description/image_nesting_panel/texture": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "unknown"
-        },
-        "pack_type_description/padding_0": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "pack_type_description/description_nesting_panel": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "children": [
-                "description_label"
-            ]
-        },
-        "pack_type_description/description_nesting_panel/description_label": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "label"
-        },
-        "popular_packs": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "padding_0",
-                "pack_grid",
-                "view_all_packs_panel",
-                "padding_1",
-                "view_character_creator_items_button",
-                "padding_2"
-            ]
-        },
-        "popular_packs/padding_0": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "popular_packs/pack_grid": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "packs_collection",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "popular_packs/view_all_packs_panel": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "children": [
-                "view_all_packs_button"
-            ]
-        },
-        "popular_packs/view_all_packs_panel/view_all_packs_button": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "popular_packs/padding_1": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "popular_packs/view_character_creator_items_button": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "popular_packs/padding_2": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "popular_packs_label": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "label"
-        },
-        "includes_marketplace_pass": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "gradient_content_panel",
-                "namespace": "csb"
-            }
-        },
-        "includes_marketplace_pass_label": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "label"
-        },
-        "packs_collection": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "row_1",
-                "padding_1",
-                "row_2",
-                "padding_2"
-            ]
-        },
-        "packs_collection/row_1": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "pack_image_grid_item_0",
-                "padding",
-                "pack_image_grid_item_1"
-            ]
-        },
-        "packs_collection/row_1/pack_image_grid_item_0": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_image_grid_item",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "packs_collection/row_1/padding": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel"
-        },
-        "packs_collection/row_1/pack_image_grid_item_1": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_image_grid_item",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "packs_collection/padding_1": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel"
-        },
-        "packs_collection/row_2": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "stack_panel",
-            "children": [
-                "pack_image_grid_item_0",
-                "padding",
-                "pack_image_grid_item_1"
-            ]
-        },
-        "packs_collection/row_2/pack_image_grid_item_0": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_image_grid_item",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "packs_collection/row_2/padding": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel"
-        },
-        "packs_collection/row_2/pack_image_grid_item_1": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_image_grid_item",
-                "namespace": "realmsPlus_content"
-            }
-        },
-        "packs_collection/padding_2": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel"
-        },
-        "pack_image_grid_item": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "children": [
-                "bg",
-                "offer_button"
-            ]
-        },
-        "pack_image_grid_item/bg": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "image",
-            "extend": {
-                "name": "banner_fill",
-                "namespace": "common_store"
-            },
-            "children": [
-                "featured_key_art",
-                "progress_loading"
-            ]
-        },
-        "pack_image_grid_item/bg/featured_key_art": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "image"
-        },
-        "pack_image_grid_item/bg/progress_loading": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
-            }
-        },
-        "pack_image_grid_item/offer_button": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "button",
-            "extend": {
-                "name": "button",
-                "namespace": "common"
-            },
-            "children": [
-                "default",
-                "hover",
-                "pressed"
-            ]
-        },
-        "pack_image_grid_item/offer_button/default": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "image",
-            "extend": {
-                "name": "square_image_border_white",
-                "namespace": "common"
-            }
-        },
-        "pack_image_grid_item/offer_button/hover": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "image",
-            "extend": {
-                "name": "square_image_border_white",
-                "namespace": "common"
-            }
-        },
-        "pack_image_grid_item/offer_button/pressed": {
-            "file": "ui/realmsPlus_sections/content_section.json",
-            "type": "image",
-            "extend": {
-                "name": "square_image_border_white",
-                "namespace": "common"
-            }
-        }
-    },
-    "realmsPlus_faq": {
-        "faq_image_section": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "service_repo_image_panel",
-                "namespace": "common"
-            }
-        },
-        "faq_image_local": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "image"
-        },
-        "faq_image_type": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "children": [
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0"
-            ]
-        },
-        "faq_image_type/0": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "unknown"
-        },
-        "faq_text_section_body": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel"
-        },
-        "faq_text_question": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "label"
-        },
-        "faq_text_section": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_text_section_body",
-                "namespace": "realmsPlus_faq"
-            },
-            "children": [
-                "faq_text_question",
-                "faq_text_answer"
-            ]
-        },
-        "faq_text_section/faq_text_question": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "label",
-            "extend": {
-                "name": "faq_text_question",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_text_section/faq_text_answer": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "label"
-        },
-        "faq_price_bound_text_section": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_text_section_body",
-                "namespace": "realmsPlus_faq"
-            },
-            "children": [
-                "faq_text_question",
-                "faq_text_answer"
-            ]
-        },
-        "faq_price_bound_text_section/faq_text_question": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "label",
-            "extend": {
-                "name": "faq_text_question",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_price_bound_text_section/faq_text_answer": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "label"
-        },
-        "faq_question_body": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_question_body_stack",
-                "namespace": "realmsPlus_faq"
-            },
-            "children": [
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0"
-            ]
-        },
-        "faq_question_body/0": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "unknown"
-        },
-        "faq_question_body_stack": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel"
-        },
-        "faq_question_body_horz_padding": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel"
-        },
-        "image_left_faq_question_body": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "text_body_focus_border_for_controller_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "image_right_faq_question_body": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "text_body_focus_border_for_controller_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "image_left_faq_question_body_flip": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "children": [
-                "faq_question_left"
-            ]
-        },
-        "image_left_faq_question_body_flip/faq_question_left": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "image_left_faq_question_body",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "image_right_faq_question_body_flip": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "children": [
-                "faq_question_right"
-            ]
-        },
-        "image_right_faq_question_body_flip/faq_question_right": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "image_right_faq_question_body",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "image_left_faq_price_bound": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "text_body_focus_border_for_controller_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "faq_section_header_space": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel"
-        },
-        "faq_section_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "common"
-            }
-        },
-        "faq_content_section": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_base",
-                "namespace": "realmsPlus"
-            },
-            "children": [
-                "content_section_top_padding_1",
-                "faq_header",
-                "content_section_top_padding_2",
-                "faq_question_1",
-                "faq_question_1_divider",
-                "faq_question_2",
-                "faq_question_2_divider",
-                "faq_question_3",
-                "faq_question_3_divider",
-                "faq_question_4",
-                "faq_question_4_divider",
-                "faq_question_5",
-                "faq_question_5_divider",
-                "faq_question_6",
-                "faq_question_6_divider",
-                "faq_question_7",
-                "faq_question_7_divider",
-                "faq_question_8",
-                "faq_question_8_divider",
-                "faq_question_9",
-                "faq_question_9_divider",
-                "faq_question_10",
-                "faq_question_10_divider",
-                "faq_question_11",
-                "content_section_top_padding_3"
-            ]
-        },
-        "faq_content_section/content_section_top_padding_1": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "content_section_top_padding",
-                "namespace": "realmsPlus"
-            }
-        },
-        "faq_content_section/faq_header": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "label"
-        },
-        "faq_content_section/content_section_top_padding_2": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "faq_section_header_space",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_1": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "image_left_faq_question_body",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_1_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_2": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "image_right_faq_question_body",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_2_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_3": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "image_left_faq_price_bound",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_3_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_4": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "button",
-            "extend": {
-                "name": "image_right_faq_question_body",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_4_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_5": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_left_faq_question_body_flip",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_5_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_6": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_right_faq_question_body_flip",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_6_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_7": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_left_faq_question_body_flip",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_7_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_8": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_right_faq_question_body_flip",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_8_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_9": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_left_faq_question_body_flip",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_9_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_10": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_right_faq_question_body_flip",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_10_divider": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "faq_section_divider",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/faq_question_11": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "image_left_faq_question_body_flip",
-                "namespace": "realmsPlus_faq"
-            }
-        },
-        "faq_content_section/content_section_top_padding_3": {
-            "file": "ui/realmsPlus_sections/faq_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "content_section_top_padding",
-                "namespace": "realmsPlus"
-            }
-        }
-    },
-    "realmsPlus_landing": {
-        "landing_content_section": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_base",
-                "namespace": "realmsPlus"
-            },
-            "children": [
-                "landing_content"
-            ]
-        },
-        "landing_content_section/landing_content": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "children": [
-                "title_stack",
-                "vertical_small_spacer_0",
-                "divider_panel",
-                "vertical_small_spacer_1",
-                "info_stack",
-                "vertical_small_spacer_2"
-            ]
-        },
-        "landing_content_section/landing_content/title_stack": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "title_stack",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "landing_content_section/landing_content/vertical_small_spacer_0": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "landing_content_section/landing_content/divider_panel": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "section_divider"
-            ]
-        },
-        "landing_content_section/landing_content/divider_panel/section_divider": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "common"
-            }
-        },
-        "landing_content_section/landing_content/vertical_small_spacer_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "landing_content_section/landing_content/info_stack": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_stack",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "landing_content_section/landing_content/vertical_small_spacer_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "horizontal_small_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel"
-        },
-        "vertical_small_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel"
-        },
-        "vertical_med_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel"
-        },
-        "vertical_large_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel"
-        },
-        "title_stack": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "children": [
-                "title_image_panel",
-                "gradient_panel",
-                "vertical_space",
-                "action_button",
-                "sign_in_button",
-                "vertical_space2"
-            ]
-        },
-        "title_stack/title_image_panel": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "title_image_panel",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "title_stack/gradient_panel": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "label_with_gradient_wrapper"
-            ]
-        },
-        "title_stack/gradient_panel/label_with_gradient_wrapper": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "title_stack/vertical_space": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "title_stack/action_button": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "buy_button_panel",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "title_stack/sign_in_button": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "buy_button_panel",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "title_stack/vertical_space2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "label_with_gradient": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "gradient_content_panel",
-                "namespace": "realmsPlus"
-            }
-        },
-        "free_trial_text": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "label"
-        },
-        "title_image_panel": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "title_image_container",
-                "title_image_pre_release_container"
-            ]
-        },
-        "title_image_panel/title_image_container": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "children": [
-                "title_image",
-                "title_art_image"
-            ]
-        },
-        "title_image_panel/title_image_container/title_image": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "image"
-        },
-        "title_image_panel/title_image_container/title_art_image": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "image"
-        },
-        "title_image_panel/title_image_pre_release_container": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "title_image_pre_release"
-            ]
-        },
-        "title_image_panel/title_image_pre_release_container/title_image_pre_release": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "image"
-        },
-        "info_stack": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "children": [
-                "info_stack"
-            ]
-        },
-        "info_stack/info_stack": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "info_description_stack_retail",
-                "info_description_stack_preview"
-            ]
-        },
-        "info_stack/info_stack/info_description_stack_retail": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_description_stack_retail",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_stack/info_stack/info_description_stack_preview": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "info_description_stack_prerelease",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "children": [
-                "info_section_stack_1",
-                "vertical_med_spacer0",
-                "divider_centering_panel",
-                "vertical_med_spacer1",
-                "info_section_stack_recently_added",
-                "vertical_med_spacer2",
-                "divider_centering_panel2",
-                "vertical_med_spacer3",
-                "info_section_stack_2"
-            ]
-        },
-        "info_description_stack_retail/info_section_stack_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_stack",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "horizontal_small_spacer",
-                "info_section_text_1_wrapper"
-            ]
-        },
-        "info_description_stack_retail/info_section_stack_1/horizontal_small_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "horizontal_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail/info_section_stack_1/info_section_text_1_wrapper": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "info_description_stack_retail/vertical_med_spacer0": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_med_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail/divider_centering_panel": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "divider"
-            ]
-        },
-        "info_description_stack_retail/divider_centering_panel/divider": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "common"
-            }
-        },
-        "info_description_stack_retail/vertical_med_spacer1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_med_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail/info_section_stack_recently_added": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_stack",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "horizontal_small_spacer",
-                "info_section_text_recently_added_wrapper"
-            ]
-        },
-        "info_description_stack_retail/info_section_stack_recently_added/horizontal_small_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "horizontal_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail/info_section_stack_recently_added/info_section_text_recently_added_wrapper": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "info_description_stack_retail/vertical_med_spacer2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_med_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail/divider_centering_panel2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "divider2"
-            ]
-        },
-        "info_description_stack_retail/divider_centering_panel2/divider2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "common"
-            }
-        },
-        "info_description_stack_retail/vertical_med_spacer3": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_med_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail/info_section_stack_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_stack",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "horizontal_small_spacer",
-                "info_section_text_2_wrapper"
-            ]
-        },
-        "info_description_stack_retail/info_section_stack_2/horizontal_small_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "horizontal_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_description_stack_retail/info_section_stack_2/info_section_text_2_wrapper": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "info_description_stack_prerelease": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "info_section_stack"
-            ]
-        },
-        "info_description_stack_prerelease/info_section_stack": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_stack",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "horizontal_large_spacer",
-                "info_section_text_3_wrapper"
-            ]
-        },
-        "info_description_stack_prerelease/info_section_stack/horizontal_large_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel"
-        },
-        "info_description_stack_prerelease/info_section_stack/info_section_text_3_wrapper": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "info_section_stack": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel"
-        },
-        "info_section_text_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_text",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "info_text_bullet_1",
-                "vertical_small_spacer_0",
-                "info_text_bullet_2",
-                "vertical_small_spacer_1",
-                "info_text_bullet_3"
-            ]
-        },
-        "info_section_text_1/info_text_bullet_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_1/vertical_small_spacer_0": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_1/info_text_bullet_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_1/vertical_small_spacer_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_1/info_text_bullet_3": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_recently_added": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_text",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "recently_added_header",
-                "info_text_bullet_contentSub",
-                "vertical_small_spacer_1",
-                "info_text_bullet_1",
-                "vertical_small_spacer_2",
-                "info_text_bullet_2"
-            ]
-        },
-        "info_section_text_recently_added/recently_added_header": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "label"
-        },
-        "info_section_text_recently_added/info_text_bullet_contentSub": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_text",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "vertical_small_spacer_0",
-                "info_text_bullet_0"
-            ]
-        },
-        "info_section_text_recently_added/info_text_bullet_contentSub/vertical_small_spacer_0": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_recently_added/info_text_bullet_contentSub/info_text_bullet_0": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_recently_added/vertical_small_spacer_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_recently_added/info_text_bullet_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_recently_added/vertical_small_spacer_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_recently_added/info_text_bullet_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_text",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "info_text_bullet_2",
-                "vertical_small_spacer_0",
-                "info_text_bullet_3",
-                "vertical_small_spacer_1",
-                "info_text_bullet_4",
-                "info_text_bullet_notFreeTrial"
-            ]
-        },
-        "info_section_text_2/info_text_bullet_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_2/vertical_small_spacer_0": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_2/info_text_bullet_3": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_2/vertical_small_spacer_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_2/info_text_bullet_4": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_2/info_text_bullet_notFreeTrial": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_text",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "vertical_small_spacer",
-                "info_text_bullet_4"
-            ]
-        },
-        "info_section_text_2/info_text_bullet_notFreeTrial/vertical_small_spacer": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_small_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_2/info_text_bullet_notFreeTrial/info_text_bullet_4": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_text_bullet",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_3": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "info_section_text",
-                "namespace": "realmsPlus_landing"
-            },
-            "children": [
-                "info_text_unbulletted_1",
-                "vertical_large_spacer_0",
-                "info_text_unbulletted_2",
-                "vertical_large_spacer_1",
-                "info_text_unbulletted_3",
-                "vertical_large_spacer_2",
-                "info_text_unbulletted_4"
-            ]
-        },
-        "info_section_text_3/info_text_unbulletted_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "info_text_unbulletted",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_3/vertical_large_spacer_0": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_large_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_3/info_text_unbulletted_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "info_text_unbulletted",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_3/vertical_large_spacer_1": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_large_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_3/info_text_unbulletted_3": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "info_text_unbulletted",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_3/vertical_large_spacer_2": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "vertical_large_spacer",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text_3/info_text_unbulletted_4": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "info_text_unbulletted",
-                "namespace": "realmsPlus_landing"
-            }
-        },
-        "info_section_text": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel"
-        },
-        "info_text_bullet": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "stack_panel",
-            "children": [
-                "info_text_bullet_bullet",
-                "info_text_bullet_body"
-            ]
-        },
-        "info_text_bullet/info_text_bullet_bullet": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "label"
-        },
-        "info_text_bullet/info_text_bullet_body": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "label"
-        },
-        "info_text_unbulletted": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "panel",
-            "children": [
-                "info_text_bullet_body"
-            ]
-        },
-        "info_text_unbulletted/info_text_bullet_body": {
-            "file": "ui/realmsPlus_sections/landing_section.json",
-            "type": "label"
-        }
-    },
-    "realmsPlus_buy": {
-        "buy_now_content": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "description_stack",
-                "realm_name",
-                "terms_and_conditions",
-                "padding_2",
-                "buy_button",
-                "padding_3",
-                "platform_terms_factory"
-            ]
-        },
-        "buy_now_content/description_stack": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "description_stack",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "buy_now_content/realm_name": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "realm_name_stack",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "buy_now_content/terms_and_conditions": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "terms_and_conditions",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "buy_now_content/padding_2": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel"
-        },
-        "buy_now_content/buy_button": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "buy_button_panel",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "buy_now_content/padding_3": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel"
-        },
-        "buy_now_content/platform_terms_factory": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel"
-        },
-        "content_text_section": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "text_description_wrapper",
-                "padding"
-            ]
-        },
-        "content_text_section/text_description_wrapper": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "content_text_section/padding": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel"
-        },
-        "content_description": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "children": [
-                "content_description_label"
-            ]
-        },
-        "content_description/content_description_label": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "label"
-        },
-        "trial_image_and_description": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "realms_image",
-                "padding",
-                "description_text_wrapper"
-            ]
-        },
-        "trial_image_and_description/realms_image": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "image"
-        },
-        "trial_image_and_description/padding": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel"
-        },
-        "trial_image_and_description/description_text_wrapper": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "description_text": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "label"
-        },
-        "title_text": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "label"
-        },
-        "title_with_gradient": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "gradient_content_panel",
-                "namespace": "realmsPlus"
-            }
-        },
-        "description_stack": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "title_with_gradient_wrapper",
-                "padding",
-                "image_and_description"
-            ]
-        },
-        "description_stack/title_with_gradient_wrapper": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "tts_label_focus_wrapper",
-                "namespace": "common"
-            }
-        },
-        "description_stack/padding": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel"
-        },
-        "description_stack/image_and_description": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "trial_image_and_description",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "realm_name_stack": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "realm_name_label",
-                "padding_0",
-                "realm_name_text_box"
-            ]
-        },
-        "realm_name_stack/realm_name_label": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        },
-        "realm_name_stack/padding_0": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel"
-        },
-        "realm_name_stack/realm_name_text_box": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "edit_box",
-            "extend": {
-                "name": "text_edit_box",
-                "namespace": "common"
-            }
-        },
-        "terms_and_conditions": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "children": [
-                "terms_panel"
-            ]
-        },
-        "terms_and_conditions/terms_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "terms_and_conditions_panel",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "terms_and_conditions_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "children": [
-                "name_label",
-                "terms_string_panel"
-            ]
-        },
-        "terms_and_conditions_panel/name_label": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        },
-        "terms_and_conditions_panel/terms_string_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "children": [
-                "banner_fill",
-                "buttons_stack_panel"
-            ]
-        },
-        "terms_and_conditions_panel/terms_string_panel/banner_fill": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "image"
-        },
-        "terms_and_conditions_panel/terms_string_panel/buttons_stack_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "agree_panel",
-                "view_terms_button",
-                "privacy_policy_button"
-            ]
-        },
-        "terms_and_conditions_panel/terms_string_panel/buttons_stack_panel/agree_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "children": [
-                "checkbox_control"
-            ]
-        },
-        "terms_and_conditions_panel/terms_string_panel/buttons_stack_panel/agree_panel/checkbox_control": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "toggle",
-            "extend": {
-                "name": "checkbox_with_highlight_and_label",
-                "namespace": "settings_common"
-            }
-        },
-        "terms_and_conditions_panel/terms_string_panel/buttons_stack_panel/view_terms_button": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "view_terms_button",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "terms_and_conditions_panel/terms_string_panel/buttons_stack_panel/privacy_policy_button": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "privacy_policy_button",
-                "namespace": "realmsPlus_buy"
-            }
-        },
-        "button_text": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        },
-        "view_terms_button": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "privacy_policy_button": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "buy_button_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "children": [
-                "buy_button"
-            ]
-        },
-        "buy_button_panel/buy_button": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "buy_button_content": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "children": [
-                "button_chevron_panel",
-                "button_text"
-            ]
-        },
-        "buy_button_content/button_chevron_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "buy_button_chevron"
-            ]
-        },
-        "buy_button_content/button_chevron_panel/buy_button_chevron": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "markdown_background_animated",
-                "namespace": "realmsPlus"
-            }
-        },
-        "buy_button_content/button_text": {
-            "file": "ui/realmsPlus_sections/realmsPlus_buy_now_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        }
-    },
-    "realmsPlus_packs": {
-        "view_all_packs_screen": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "store_base_screen",
-                "namespace": "common_store"
-            }
-        },
-        "view_packs_screen_content": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "panel",
-            "children": [
-                "main_panel"
-            ]
-        },
-        "view_packs_screen_content/main_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "store_header_with_coins",
-                "namespace": "common_store"
-            }
-        },
-        "realmsPlus_view_packs_screen_main_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "sidebar_view",
-                "namespace": "sidebar_navigation"
-            }
-        },
-        "main_panel": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "input_panel",
-            "children": [
-                "offers",
-                "progress_loading"
-            ]
-        },
-        "main_panel/offers": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "main_panel/progress_loading": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
-            }
-        },
-        "scrolling_content_stack": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding_0",
-                "store_factory"
-            ]
-        },
-        "scrolling_content_stack/padding_0": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "panel"
-        },
-        "scrolling_content_stack/store_factory": {
-            "file": "ui/realmsPlus_sections/realmsPlus_view_packs_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "store_section_factory",
-                "namespace": "common_store"
             }
         }
     },
@@ -89173,9 +86410,7 @@ export const vanilladefs: VanillaDefs = {
             },
             "children": [
                 "padding_top",
-                "text_box",
-                "padding_middle",
-                "text_box2"
+                "text_box"
             ]
         },
         "copy_local_world_panel/padding_top": {
@@ -89190,18 +86425,6 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/select_world_screen.json",
             "type": "label"
         },
-        "copy_local_world_panel/padding_middle": {
-            "file": "ui/select_world_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "copy_local_world_panel/text_box2": {
-            "file": "ui/select_world_screen.json",
-            "type": "label"
-        },
         "copy_realms_world_panel": {
             "file": "ui/select_world_screen.json",
             "type": "stack_panel",
@@ -89211,9 +86434,7 @@ export const vanilladefs: VanillaDefs = {
             },
             "children": [
                 "padding_top",
-                "text_box",
-                "padding_middle",
-                "text_box2"
+                "text_box"
             ]
         },
         "copy_realms_world_panel/padding_top": {
@@ -89225,18 +86446,6 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "copy_realms_world_panel/text_box": {
-            "file": "ui/select_world_screen.json",
-            "type": "label"
-        },
-        "copy_realms_world_panel/padding_middle": {
-            "file": "ui/select_world_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "copy_realms_world_panel/text_box2": {
             "file": "ui/select_world_screen.json",
             "type": "label"
         },
@@ -89717,6 +86926,67 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "custom_multiselect": {
+            "file": "ui/server_form.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_generic",
+                "namespace": "settings_common"
+            }
+        },
+        "custom_multiselect_control": {
+            "file": "ui/server_form.json",
+            "type": "stack_panel",
+            "children": [
+                "header",
+                "options_panel"
+            ]
+        },
+        "custom_multiselect_control/header": {
+            "file": "ui/server_form.json",
+            "type": "panel",
+            "children": [
+                "toggle"
+            ]
+        },
+        "custom_multiselect_control/header/toggle": {
+            "file": "ui/server_form.json",
+            "type": "toggle",
+            "extend": {
+                "name": "options_dropdown_toggle_control",
+                "namespace": "settings_common"
+            }
+        },
+        "custom_multiselect_control/options_panel": {
+            "file": "ui/server_form.json",
+            "type": "stack_panel",
+            "children": [
+                "checkbox_group"
+            ]
+        },
+        "custom_multiselect_control/options_panel/checkbox_group": {
+            "file": "ui/server_form.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "option_radio_group_control",
+                "namespace": "settings_common"
+            }
+        },
+        "custom_multiselect_checkbox": {
+            "file": "ui/server_form.json",
+            "type": "panel",
+            "children": [
+                "checkbox"
+            ]
+        },
+        "custom_multiselect_checkbox/checkbox": {
+            "file": "ui/server_form.json",
+            "type": "toggle",
+            "extend": {
+                "name": "checkbox_with_highlight_and_label",
+                "namespace": "settings_common"
+            }
+        },
         "custom_input": {
             "file": "ui/server_form.json",
             "type": "panel",
@@ -89831,22 +87101,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings"
             }
         },
-        "screen_realm_settings": {
-            "file": "ui/settings_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "settings_screen_base",
-                "namespace": "settings"
-            }
-        },
-        "screen_world_slot_edit": {
-            "file": "ui/settings_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "settings_screen_base",
-                "namespace": "settings"
-            }
-        },
         "screen_realm_manage": {
             "file": "ui/settings_screen.json",
             "type": "screen",
@@ -89869,6 +87123,8 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "spacer_0",
                 "accessibility_button",
+                "spacer_1",
+                "how_to_play_button",
                 "spacer_01",
                 "world_selector_pane",
                 "realm_selector_pane",
@@ -89887,6 +87143,18 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "extend": {
                 "name": "accessibility_button",
+                "namespace": "general_section"
+            }
+        },
+        "selector_stack_panel/spacer_1": {
+            "file": "ui/settings_screen.json",
+            "type": "panel"
+        },
+        "selector_stack_panel/how_to_play_button": {
+            "file": "ui/settings_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "how_to_play_button",
                 "namespace": "general_section"
             }
         },
@@ -89965,8 +87233,6 @@ export const vanilladefs: VanillaDefs = {
                 "spacer_19",
                 "marketplace_debug_button",
                 "spacer_20",
-                "gatherings_debug_button",
-                "spacer_21",
                 "flighting_debug_button",
                 "spacer_22",
                 "realms_debug_button",
@@ -90278,18 +87544,6 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/settings_screen.json",
             "type": "panel"
         },
-        "selector_stack_panel/controls_and_settings_selector_pane/gatherings_debug_button": {
-            "file": "ui/settings_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "gatherings_debug_button",
-                "namespace": "general_section"
-            }
-        },
-        "selector_stack_panel/controls_and_settings_selector_pane/spacer_21": {
-            "file": "ui/settings_screen.json",
-            "type": "panel"
-        },
         "selector_stack_panel/controls_and_settings_selector_pane/flighting_debug_button": {
             "file": "ui/settings_screen.json",
             "type": "panel",
@@ -90486,11 +87740,11 @@ export const vanilladefs: VanillaDefs = {
                 "ui_debug_section",
                 "edu_debug_section",
                 "marketplace_debug_section",
-                "gatherings_debug_section",
                 "flighting_debug_section",
                 "realms_debug_section",
                 "automation_section",
-                "discovery_debug_section"
+                "discovery_debug_section",
+                "how_to_play_section"
             ]
         },
         "section_content_panels/general_and_controls_sections/accessibility_section": {
@@ -90669,14 +87923,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "general_section"
             }
         },
-        "section_content_panels/general_and_controls_sections/gatherings_debug_section": {
-            "file": "ui/settings_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "gatherings_debug_section",
-                "namespace": "general_section"
-            }
-        },
         "section_content_panels/general_and_controls_sections/flighting_debug_section": {
             "file": "ui/settings_screen.json",
             "type": "stack_panel",
@@ -90706,6 +87952,14 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "extend": {
                 "name": "discovery_debug_section",
+                "namespace": "general_section"
+            }
+        },
+        "section_content_panels/general_and_controls_sections/how_to_play_section": {
+            "file": "ui/settings_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "how_to_play_section",
                 "namespace": "general_section"
             }
         },
@@ -92476,7 +89730,7 @@ export const vanilladefs: VanillaDefs = {
                 "paddingUseRemoteConnect",
                 "remote_connect_toggle",
                 "paddingInfoLabels",
-                "account_info_buttom"
+                "account_info_button"
             ]
         },
         "account_section/use_edu_remember_me": {
@@ -92610,14 +89864,14 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel"
         },
-        "account_section/account_info_buttom": {
+        "account_section/account_info_button": {
             "file": "ui/settings_sections/general_section.json",
             "type": "button",
             "children": [
                 "account_info_label"
             ]
         },
-        "account_section/account_info_buttom/account_info_label": {
+        "account_section/account_info_button/account_info_label": {
             "file": "ui/settings_sections/general_section.json",
             "type": "label"
         },
@@ -93583,6 +90837,59 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "text_filtering_toggles_panel": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "stack_panel",
+            "children": [
+                "section_panel_1",
+                "primary_panel",
+                "debug_text_filtering_delay_slider"
+            ]
+        },
+        "text_filtering_toggles_panel/section_panel_1": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "children": [
+                "section_divider"
+            ]
+        },
+        "text_filtering_toggles_panel/section_panel_1/section_divider": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "image"
+        },
+        "text_filtering_toggles_panel/primary_panel": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "stack_panel",
+            "children": [
+                "heading",
+                "spacer",
+                "debug_text_filtering_delay_use_override_toggle"
+            ]
+        },
+        "text_filtering_toggles_panel/primary_panel/heading": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "label"
+        },
+        "text_filtering_toggles_panel/primary_panel/spacer": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel"
+        },
+        "text_filtering_toggles_panel/primary_panel/debug_text_filtering_delay_use_override_toggle": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_toggle",
+                "namespace": "settings_common"
+            }
+        },
+        "text_filtering_toggles_panel/debug_text_filtering_delay_slider": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_slider",
+                "namespace": "settings_common"
+            }
+        },
         "content_log_gui_level_content": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
@@ -93711,6 +91018,7 @@ export const vanilladefs: VanillaDefs = {
                 "watchdog_toggles_panel",
                 "editor_toggles_panel",
                 "device_info_toggles_panel",
+                "text_filtering_toggles_panel",
                 "content_log_panel"
             ]
         },
@@ -93767,6 +91075,14 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "extend": {
                 "name": "device_info_toggles_panel",
+                "namespace": "general_section"
+            }
+        },
+        "creator_section/text_filtering_toggles_panel": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "text_filtering_toggles_panel",
                 "namespace": "general_section"
             }
         },
@@ -93892,6 +91208,8 @@ export const vanilladefs: VanillaDefs = {
                 "spacer_8",
                 "option_toggle_screen_animations",
                 "spacer_9",
+                "panorama_speed_option_slider",
+                "spacer_9.5",
                 "hud_opacity_slider",
                 "spacer_10",
                 "splitscreen_hud_opacity_slider",
@@ -94180,6 +91498,18 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "video_section/spacer_9": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel"
+        },
+        "video_section/panorama_speed_option_slider": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_slider",
+                "namespace": "settings_common"
+            }
+        },
+        "video_section/spacer_9.5": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel"
         },
@@ -94768,6 +92098,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "subtitle_position_dropdown_content": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_radio_dropdown_group",
+                "namespace": "settings_common"
+            }
+        },
         "file_storage_location_content": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
@@ -94808,106 +92146,31 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "realms_button_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "pad_0",
-                "left_button_panel",
-                "pad_1",
-                "right_button",
-                "pad_2"
-            ]
-        },
-        "realms_button_panel/pad_0": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_button_panel/left_button_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "left_button",
-                "left_button_loading"
-            ]
-        },
-        "realms_button_panel/left_button_panel/left_button": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "realms_button_panel/left_button_panel/left_button_loading": {
+        "view_subscriptions_button": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
+                "name": "section_toggle_base",
+                "namespace": "settings_common"
             }
         },
-        "realms_button_panel/pad_1": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_button_panel/right_button": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "realms_button_panel/pad_2": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "consumable_not_extendable": {
+        "view_subscriptions_prerelease_section": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "children": [
-                "panel_content"
+                "black_background",
+                "renews_text"
             ]
         },
-        "consumable_not_extendable/panel_content": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "padded_icon_0",
-                "limited_status_image",
-                "padded_icon_1",
-                "label_panel"
-            ]
-        },
-        "consumable_not_extendable/panel_content/padded_icon_0": {
+        "view_subscriptions_prerelease_section/black_background": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
+                "name": "background",
+                "namespace": "general_section"
             }
         },
-        "consumable_not_extendable/panel_content/limited_status_image": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "image"
-        },
-        "consumable_not_extendable/panel_content/padded_icon_1": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "consumable_not_extendable/panel_content/label_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "name_label2"
-            ]
-        },
-        "consumable_not_extendable/panel_content/label_panel/name_label2": {
+        "view_subscriptions_prerelease_section/renews_text": {
             "file": "ui/settings_sections/general_section.json",
             "type": "label"
         },
@@ -94959,293 +92222,18 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/settings_sections/general_section.json",
             "type": "label"
         },
-        "realms_subscription_stack": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "image_panel",
-                "pad",
-                "info"
-            ]
-        },
-        "realms_subscription_stack/image_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0",
-                "0"
-            ]
-        },
-        "realms_subscription_stack/image_panel/0": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "unknown"
-        },
-        "realms_subscription_stack/pad": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_subscription_stack/info": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "realm_name",
-                "realms_desc_label",
-                "bottom_pad"
-            ]
-        },
-        "realms_subscription_stack/info/realm_name": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        },
-        "realms_subscription_stack/info/realms_desc_label": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
-        "realms_subscription_stack/info/bottom_pad": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_subscription_main": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "black_background",
-                "realms_plus_subscription_stack"
-            ]
-        },
-        "realms_subscription_main/black_background": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "background",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_main/realms_plus_subscription_stack": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "realms_plus_subscription_top_stack",
-                "realms_plus_bottom_button_stack"
-            ]
-        },
-        "realms_subscription_main/realms_plus_subscription_stack/realms_plus_subscription_top_stack": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "realms_subscription_stack",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_main/realms_plus_subscription_stack/realms_plus_bottom_button_stack": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "top_pad",
-                "realms_plus_bottom_button_panel",
-                "bottom_pad"
-            ]
-        },
-        "realms_subscription_main/realms_plus_subscription_stack/realms_plus_bottom_button_stack/top_pad": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_subscription_main/realms_plus_subscription_stack/realms_plus_bottom_button_stack/realms_plus_bottom_button_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "realms_button_panel",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_main/realms_plus_subscription_stack/realms_plus_bottom_button_stack/bottom_pad": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_subscription_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "top_panel",
-                "pad_1",
-                "middle_panel",
-                "pad_2",
-                "lower_panel",
-                "pad_3",
-                "platform_mismatch_container",
-                "pad_4"
-            ]
-        },
-        "realms_subscription_panel/top_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "realms_subscription_main",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_panel/pad_1": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_subscription_panel/middle_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "black_background",
-                "renews_text"
-            ]
-        },
-        "realms_subscription_panel/middle_panel/black_background": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "background",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_panel/middle_panel/renews_text": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
-        "realms_subscription_panel/pad_2": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_subscription_panel/lower_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "black_background",
-                "consumable_not_extendable"
-            ]
-        },
-        "realms_subscription_panel/lower_panel/black_background": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "background",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_panel/lower_panel/consumable_not_extendable": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "consumable_not_extendable",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_panel/pad_3": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_subscription_panel/platform_mismatch_container": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "black_background",
-                "possible_store_mismatch"
-            ]
-        },
-        "realms_subscription_panel/platform_mismatch_container/black_background": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "background",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_panel/platform_mismatch_container/possible_store_mismatch": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "possible_store_mismatch",
-                "namespace": "general_section"
-            }
-        },
-        "realms_subscription_panel/pad_4": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "realms_plus_subscription_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "realms_subscription_panel",
-                "namespace": "general_section"
-            }
-        },
-        "additional_subscription_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "realms_subscription_panel",
-                "namespace": "general_section"
-            }
-        },
-        "view_subscriptions_button": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "section_toggle_base",
-                "namespace": "settings_common"
-            }
-        },
-        "view_subscriptions_prerelease_section": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "black_background",
-                "renews_text"
-            ]
-        },
-        "view_subscriptions_prerelease_section/black_background": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "background",
-                "namespace": "general_section"
-            }
-        },
-        "view_subscriptions_prerelease_section/renews_text": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
         "view_subscriptions_section": {
             "file": "ui/settings_sections/general_section.json",
             "type": "stack_panel",
             "children": [
                 "sunsetting_label",
-                "failed_loading_subscriptions_label",
-                "loading_subscriptions_label",
                 "no_active_subscriptions_panel",
-                "realms_plus_header_my_subscriptions",
-                "realms_plus_subscriptions_grid",
                 "csb_purchased_with_cancel",
                 "csb_purchased_with_buy",
                 "csb_purchased_padding",
                 "platform_mismatch_container",
                 "csb_expiration_container",
                 "csb_expiration_and_platform_mismatch_padding",
-                "additional_realms_subscriptions_grid",
                 "settings_additional_subscription_offers_section",
                 "pad_3"
             ]
@@ -95257,14 +92245,6 @@ export const vanilladefs: VanillaDefs = {
                 "name": "realm_warning_tip",
                 "namespace": "play"
             }
-        },
-        "view_subscriptions_section/failed_loading_subscriptions_label": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
-        "view_subscriptions_section/loading_subscriptions_label": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
         },
         "view_subscriptions_section/no_active_subscriptions_panel": {
             "file": "ui/settings_sections/general_section.json",
@@ -95292,25 +92272,6 @@ export const vanilladefs: VanillaDefs = {
         "view_subscriptions_section/no_active_subscriptions_panel/background_panel": {
             "file": "ui/settings_sections/general_section.json",
             "type": "image"
-        },
-        "view_subscriptions_section/realms_plus_header_my_subscriptions": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "text"
-            ]
-        },
-        "view_subscriptions_section/realms_plus_header_my_subscriptions/text": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        },
-        "view_subscriptions_section/realms_plus_subscriptions_grid": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel"
         },
         "view_subscriptions_section/csb_purchased_with_cancel": {
             "file": "ui/settings_sections/general_section.json",
@@ -95388,10 +92349,6 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel"
         },
-        "view_subscriptions_section/additional_realms_subscriptions_grid": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel"
-        },
         "view_subscriptions_section/settings_additional_subscription_offers_section": {
             "file": "ui/settings_sections/general_section.json",
             "type": "stack_panel",
@@ -95409,9 +92366,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "children": [
                 "active_available_divider",
-                "realms_plus_header_label",
-                "pad_0",
-                "additional_realms_buy_offer",
                 "pad_8",
                 "csb_buy_panel"
             ]
@@ -95422,26 +92376,6 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "section_divider",
                 "namespace": "common"
-            }
-        },
-        "settings_additional_subscription_offers_section/realms_plus_header_label": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label",
-            "extend": {
-                "name": "minecraftTenLabel",
-                "namespace": "common"
-            }
-        },
-        "settings_additional_subscription_offers_section/pad_0": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "settings_additional_subscription_offers_section/additional_realms_buy_offer": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "realms_subscription_main",
-                "namespace": "general_section"
             }
         },
         "settings_additional_subscription_offers_section/pad_8": {
@@ -95489,7 +92423,10 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "children": [
                 "option_toggle_subtitles",
-                "option_toggle0",
+                "option_toggle_hide_own_subtitles",
+                "option_toggle_hide_ambient_subtitles",
+                "subtitle_position_dropdown",
+                "subtitle_duration_slider",
                 "option_toggle1",
                 "option_toggle2",
                 "option_slider_0",
@@ -95502,6 +92439,7 @@ export const vanilladefs: VanillaDefs = {
                 "enable_dithering_blocks_toggle",
                 "enable_dithering_mobs_toggle",
                 "darkness_slider",
+                "screen_distortion_slider",
                 "glint_strength_slider",
                 "glint_speed_slider",
                 "toast_notification_duration_options_panel",
@@ -95519,11 +92457,35 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "accessibility_section/option_toggle0": {
+        "accessibility_section/option_toggle_hide_own_subtitles": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
                 "name": "option_toggle",
+                "namespace": "settings_common"
+            }
+        },
+        "accessibility_section/option_toggle_hide_ambient_subtitles": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_toggle",
+                "namespace": "settings_common"
+            }
+        },
+        "accessibility_section/subtitle_position_dropdown": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_dropdown",
+                "namespace": "settings_common"
+            }
+        },
+        "accessibility_section/subtitle_duration_slider": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_slider",
                 "namespace": "settings_common"
             }
         },
@@ -95616,6 +92578,14 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "accessibility_section/darkness_slider": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_slider",
+                "namespace": "settings_common"
+            }
+        },
+        "accessibility_section/screen_distortion_slider": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
@@ -96474,10 +93444,15 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/settings_sections/general_section.json",
             "type": "stack_panel",
             "children": [
+                "apply_treatments_warning",
                 "apply_treatments_button",
                 "add_treatments_panel",
                 "treatment_cache_management_panel"
             ]
+        },
+        "debug_override_treatments_panel/override_treatments_panel_background/override_treatment_options_panel/apply_treatments_warning": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "label"
         },
         "debug_override_treatments_panel/override_treatments_panel_background/override_treatment_options_panel/apply_treatments_button": {
             "file": "ui/settings_sections/general_section.json",
@@ -97334,7 +94309,6 @@ export const vanilladefs: VanillaDefs = {
                 "active_service_overrides_label",
                 "spacer_2",
                 "reset_all_endpoint_overrides_button",
-                "discovery_overrides_do_not_save_label",
                 "spacer_3"
             ]
         },
@@ -97414,10 +94388,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "discovery_debug_section/debug_override_discovery_panel/override_discovery_panel_background/override_discovery_options_panel/discovery_overrides_do_not_save_label": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
         "discovery_debug_section/debug_override_discovery_panel/override_discovery_panel_background/override_discovery_options_panel/spacer_3": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel"
@@ -97450,6 +94420,7 @@ export const vanilladefs: VanillaDefs = {
                 "option_dev_show_display_logged_error",
                 "display_logged_error_panel",
                 "option_dev_force_trial_mode",
+                "option_toggle_dev_show_chat_message_attribution",
                 "option_dev_force_trial_mode_spacer",
                 "debug_overlay_pages_label",
                 "debug_overlay_button_panel",
@@ -97466,13 +94437,14 @@ export const vanilladefs: VanillaDefs = {
                 "option_dropdown_0",
                 "option_toggle_extra_debug_hud_info",
                 "option_toggle_show_test_running_text",
+                "option_toggle_load_unit_test_autocomplete",
+                "option_toggle_open_dev_console_on_app_launch",
                 "option_toggle_0_1",
                 "option_toggle_0_2",
                 "option_slider_0",
                 "option_toggle_3",
                 "option_toggle_4",
                 "option_toggle_5",
-                "option_toggle_6",
                 "option_dropdown_server_chunk_map",
                 "option_toggle_9",
                 "option_toggle_disable_render_terrain",
@@ -97520,7 +94492,6 @@ export const vanilladefs: VanillaDefs = {
                 "option_text_edit_2",
                 "option_text_edit_3",
                 "reset_authentication_option",
-                "reset_report_timer_option",
                 "reset_online_safety_option",
                 "reset_show_hardcore_warning_option",
                 "reset_low_ping_warning_option",
@@ -97585,6 +94556,14 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "debug_section/option_dev_force_trial_mode": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_toggle",
+                "namespace": "settings_common"
+            }
+        },
+        "debug_section/option_toggle_dev_show_chat_message_attribution": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
@@ -97712,6 +94691,22 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "debug_section/option_toggle_load_unit_test_autocomplete": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_toggle",
+                "namespace": "settings_common"
+            }
+        },
+        "debug_section/option_toggle_open_dev_console_on_app_launch": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_toggle",
+                "namespace": "settings_common"
+            }
+        },
         "debug_section/option_toggle_0_1": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
@@ -97753,14 +94748,6 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "debug_section/option_toggle_5": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_toggle",
-                "namespace": "settings_common"
-            }
-        },
-        "debug_section/option_toggle_6": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
@@ -98121,14 +95108,6 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "debug_section/reset_authentication_option": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
-                "namespace": "settings_common"
-            }
-        },
-        "debug_section/reset_report_timer_option": {
             "file": "ui/settings_sections/general_section.json",
             "type": "button",
             "extend": {
@@ -98582,160 +95561,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "gatherings_debug_button": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "section_toggle_base",
-                "namespace": "settings_common"
-            }
-        },
-        "gatherings_debug_section": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "refresh_gatherings_button",
-                "spacer_1",
-                "clear_system_service_pack_cache_button",
-                "spacer_2",
-                "active_gathering_label",
-                "spacer_3",
-                "text_edit_filter_gatherings",
-                "spacer_4",
-                "available_gatherings_section"
-            ]
-        },
-        "gatherings_debug_section/refresh_gatherings_button": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
-                "namespace": "settings_common"
-            }
-        },
-        "gatherings_debug_section/spacer_1": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "gatherings_debug_section/clear_system_service_pack_cache_button": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
-                "namespace": "settings_common"
-            }
-        },
-        "gatherings_debug_section/spacer_2": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "gatherings_debug_section/active_gathering_label": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
-        "gatherings_debug_section/spacer_3": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "gatherings_debug_section/text_edit_filter_gatherings": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_text_edit",
-                "namespace": "settings_common"
-            }
-        },
-        "gatherings_debug_section/spacer_4": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "gatherings_debug_section/available_gatherings_section": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "available_gatherings_section",
-                "namespace": "general_section"
-            }
-        },
-        "gathering_grid_item_content": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "gathering_name",
-                "gathering_uuid"
-            ]
-        },
-        "gathering_grid_item_content/gathering_name": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
-        "gathering_grid_item_content/gathering_uuid": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label"
-        },
-        "gathering_item_template": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "children": [
-                "gathering_item_button"
-            ]
-        },
-        "gathering_item_template/gathering_item_button": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "available_gatherings_grid": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "grid"
-        },
-        "available_gatherings_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "available_label",
-                "gatherings_grid",
-                "spacing_gap"
-            ]
-        },
-        "available_gatherings_panel/available_label": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "label",
-            "extend": {
-                "name": "selector_group_label",
-                "namespace": "settings_common"
-            }
-        },
-        "available_gatherings_panel/gatherings_grid": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "grid",
-            "extend": {
-                "name": "available_gatherings_grid",
-                "namespace": "general_section"
-            }
-        },
-        "available_gatherings_panel/spacing_gap": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "available_gatherings_section": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "children": [
-                "available_gatherings_panel"
-            ]
-        },
-        "available_gatherings_section/available_gatherings_panel": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "available_gatherings_panel",
-                "namespace": "general_section"
-            }
-        },
         "ui_debug_button": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
@@ -98785,6 +95610,22 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "new_play_screen_grid_item": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "radio_with_label",
+                "namespace": "settings_common"
+            }
+        },
+        "new_pre_start_screen_grid_item": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "radio_with_label",
+                "namespace": "settings_common"
+            }
+        },
+        "new_main_menu_screen_grid_item": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
@@ -98870,6 +95711,14 @@ export const vanilladefs: VanillaDefs = {
                 "new_play_screen_radio_label_spacer",
                 "new_play_screen_radio_button",
                 "new_play_screen_radio_button_spacer",
+                "new_pre_start_screen_radio_label",
+                "new_pre_start_screen_radio_label_spacer",
+                "new_pre_start_screen_radio_button",
+                "new_pre_start_screen_radio_button_spacer",
+                "new_main_menu_screen_radio_label",
+                "new_main_menu_screen_radio_label_spacer",
+                "new_main_menu_screen_radio_button",
+                "new_main_menu_screen_radio_button_spacer",
                 "new_edit_world_screen_radio_label",
                 "new_edit_world_screen_radio_label_spacer",
                 "new_edit_world_screen_radio_button",
@@ -98909,6 +95758,7 @@ export const vanilladefs: VanillaDefs = {
                 "ui_feature_toggles_spacer",
                 "option_show_touch_control_selection_screen",
                 "option_reset_on_start",
+                "option_toggle_force_ftue_popups",
                 "end_of_other_options_divider",
                 "end_of_other_options_spacer",
                 "debug_data_label",
@@ -99013,6 +95863,38 @@ export const vanilladefs: VanillaDefs = {
             "type": "grid"
         },
         "ui_debug_section/new_play_screen_radio_button_spacer": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel"
+        },
+        "ui_debug_section/new_pre_start_screen_radio_label": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "label"
+        },
+        "ui_debug_section/new_pre_start_screen_radio_label_spacer": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel"
+        },
+        "ui_debug_section/new_pre_start_screen_radio_button": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "grid"
+        },
+        "ui_debug_section/new_pre_start_screen_radio_button_spacer": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel"
+        },
+        "ui_debug_section/new_main_menu_screen_radio_label": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "label"
+        },
+        "ui_debug_section/new_main_menu_screen_radio_label_spacer": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel"
+        },
+        "ui_debug_section/new_main_menu_screen_radio_button": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "grid"
+        },
+        "ui_debug_section/new_main_menu_screen_radio_button_spacer": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel"
         },
@@ -99206,6 +96088,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "ui_debug_section/option_toggle_force_ftue_popups": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_toggle",
+                "namespace": "settings_common"
+            }
+        },
         "ui_debug_section/end_of_other_options_divider": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
@@ -99388,7 +96278,9 @@ export const vanilladefs: VanillaDefs = {
                 "edu_ad_max_graph_token_refresh",
                 "edu_environment_divider",
                 "edu_environment_spacer",
-                "edu_env_dropdown"
+                "edu_env_dropdown",
+                "edu_partner_data_export_label",
+                "edu_partner_data_export_button"
             ]
         },
         "edu_debug_section/edu_feature_toggles_label": {
@@ -99459,6 +96351,18 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "extend": {
                 "name": "option_dropdown",
+                "namespace": "settings_common"
+            }
+        },
+        "edu_debug_section/edu_partner_data_export_label": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "label"
+        },
+        "edu_debug_section/edu_partner_data_export_button": {
+            "file": "ui/settings_sections/general_section.json",
+            "type": "button",
+            "extend": {
+                "name": "action_button",
                 "namespace": "settings_common"
             }
         },
@@ -99793,9 +96697,7 @@ export const vanilladefs: VanillaDefs = {
                 "spacer_3",
                 "shadow_quality_slider",
                 "spacer_4",
-                "point_light_shadow_quality_slider",
-                "spacer_5",
-                "point_light_loding_quality_slider",
+                "block_light_quality_slider",
                 "spacer_6",
                 "cloud_quality_slider",
                 "spacer_7",
@@ -99867,19 +96769,7 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel"
         },
-        "advanced_graphics_options_section/point_light_shadow_quality_slider": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel",
-            "extend": {
-                "name": "option_slider",
-                "namespace": "settings_common"
-            }
-        },
-        "advanced_graphics_options_section/spacer_5": {
-            "file": "ui/settings_sections/general_section.json",
-            "type": "panel"
-        },
-        "advanced_graphics_options_section/point_light_loding_quality_slider": {
+        "advanced_graphics_options_section/block_light_quality_slider": {
             "file": "ui/settings_sections/general_section.json",
             "type": "panel",
             "extend": {
@@ -100009,19 +96899,27 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "player_waypoints_option": {
+            "file": "ui/settings_sections/realms_world_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_dropdown",
+                "namespace": "settings_common"
+            }
+        },
+        "player_waypoints_dropdown_content": {
+            "file": "ui/settings_sections/realms_world_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_radio_dropdown_group",
+                "namespace": "settings_common"
+            }
+        },
         "realm_description_edit": {
             "file": "ui/settings_sections/realms_world_section.json",
             "type": "panel",
             "extend": {
                 "name": "option_text_edit",
-                "namespace": "settings_common"
-            }
-        },
-        "download_world_button": {
-            "file": "ui/settings_sections/realms_world_section.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
                 "namespace": "settings_common"
             }
         },
@@ -100034,14 +96932,6 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "reset_world_button": {
-            "file": "ui/settings_sections/realms_world_section.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
-                "namespace": "settings_common"
-            }
-        },
-        "manage_feed_button": {
             "file": "ui/settings_sections/realms_world_section.json",
             "type": "button",
             "extend": {
@@ -100088,7 +96978,7 @@ export const vanilladefs: VanillaDefs = {
                 "world_options_label",
                 "pvp_toggle",
                 "show_coordinates_toggle",
-                "locator_bar_toggle",
+                "player_waypoints_selector",
                 "show_days_played_toggle",
                 "fire_spreads_toggle",
                 "recipes_unlock_toggle",
@@ -100111,14 +97001,11 @@ export const vanilladefs: VanillaDefs = {
                 "weather_cycle_toggle",
                 "command_blocks_enabled_toggle",
                 "random_tick_speed",
-                "download_world_button",
-                "padding_0",
                 "upload_world_button",
                 "padding_1",
                 "reset_world_button",
                 "padding_2",
-                "club_info_label",
-                "manage_feed_button"
+                "club_info_label"
             ]
         },
         "panel_content/option_info_label": {
@@ -100209,12 +97096,12 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "panel_content/locator_bar_toggle": {
+        "panel_content/player_waypoints_selector": {
             "file": "ui/settings_sections/realms_world_section.json",
             "type": "panel",
             "extend": {
-                "name": "option_toggle",
-                "namespace": "settings_common"
+                "name": "player_waypoints_option",
+                "namespace": "realms_world_section"
             }
         },
         "panel_content/show_days_played_toggle": {
@@ -100393,18 +97280,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "panel_content/download_world_button": {
-            "file": "ui/settings_sections/realms_world_section.json",
-            "type": "button",
-            "extend": {
-                "name": "download_world_button",
-                "namespace": "realms_world_section"
-            }
-        },
-        "panel_content/padding_0": {
-            "file": "ui/settings_sections/realms_world_section.json",
-            "type": "panel"
-        },
         "panel_content/upload_world_button": {
             "file": "ui/settings_sections/realms_world_section.json",
             "type": "button",
@@ -100436,18 +97311,31 @@ export const vanilladefs: VanillaDefs = {
                 "name": "club_info_label",
                 "namespace": "realms_world_section"
             }
-        },
-        "panel_content/manage_feed_button": {
-            "file": "ui/settings_sections/realms_world_section.json",
-            "type": "button",
-            "extend": {
-                "name": "manage_feed_button",
-                "namespace": "realms_world_section"
-            }
         }
     },
     "settings_common": {
         "arrow_image": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "image"
+        },
+        "realms_background": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "panel",
+            "children": [
+                "gradient",
+                "particle_1",
+                "particle_2"
+            ]
+        },
+        "realms_background/gradient": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "image"
+        },
+        "realms_background/particle_1": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "image"
+        },
+        "realms_background/particle_2": {
             "file": "ui/settings_sections/settings_common.json",
             "type": "image"
         },
@@ -100616,7 +97504,7 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "option_label_panel",
                 "spacer",
-                "option_descriptive_text_0",
+                "option_description_panel",
                 "spacer2"
             ]
         },
@@ -100626,7 +97514,8 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "option_label_subpanel_01",
                 "option_label_subpanel_02",
-                "option_tooltip"
+                "option_tooltip",
+                "label_tts_focus_border"
             ]
         },
         "option_generic_core/two_line_layout/option_label_panel/option_label_subpanel_01": {
@@ -100667,13 +97556,37 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "option_generic_core/two_line_layout/option_label_panel/label_tts_focus_border": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "button",
+            "extend": {
+                "name": "non_interact_focus_border_button",
+                "namespace": "common"
+            }
+        },
         "option_generic_core/two_line_layout/spacer": {
             "file": "ui/settings_sections/settings_common.json",
             "type": "panel"
         },
-        "option_generic_core/two_line_layout/option_descriptive_text_0": {
+        "option_generic_core/two_line_layout/option_description_panel": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "panel",
+            "children": [
+                "option_descriptive_text_0",
+                "description_tts_focus_border"
+            ]
+        },
+        "option_generic_core/two_line_layout/option_description_panel/option_descriptive_text_0": {
             "file": "ui/settings_sections/settings_common.json",
             "type": "label"
+        },
+        "option_generic_core/two_line_layout/option_description_panel/description_tts_focus_border": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "button",
+            "extend": {
+                "name": "non_interact_focus_border_button",
+                "namespace": "common"
+            }
         },
         "option_generic_core/two_line_layout/spacer2": {
             "file": "ui/settings_sections/settings_common.json",
@@ -100685,7 +97598,7 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "option_label_subpanel_01",
                 "option_label_subpanel_02",
-                "option_descriptive_text",
+                "option_description_panel",
                 "option_tooltip"
             ]
         },
@@ -100719,9 +97632,25 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "option_generic_core/one_line_layout/option_descriptive_text": {
+        "option_generic_core/one_line_layout/option_description_panel": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "panel",
+            "children": [
+                "option_descriptive_text",
+                "description_tts_focus_border"
+            ]
+        },
+        "option_generic_core/one_line_layout/option_description_panel/option_descriptive_text": {
             "file": "ui/settings_sections/settings_common.json",
             "type": "label"
+        },
+        "option_generic_core/one_line_layout/option_description_panel/description_tts_focus_border": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "button",
+            "extend": {
+                "name": "non_interact_focus_border_button",
+                "namespace": "common"
+            }
         },
         "option_generic_core/one_line_layout/option_tooltip": {
             "file": "ui/settings_sections/settings_common.json",
@@ -101631,6 +98560,38 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
+        "option_inline_radio_group_control": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "stack_panel",
+            "children": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+            ]
+        },
+        "option_inline_radio_group_control/0": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "unknown"
+        },
+        "option_inline_radio_group": {
+            "file": "ui/settings_sections/settings_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_generic",
+                "namespace": "settings_common"
+            }
+        },
         "option_radio_dropdown_group": {
             "file": "ui/settings_sections/settings_common.json",
             "type": "panel",
@@ -102444,7 +99405,8 @@ export const vanilladefs: VanillaDefs = {
                 "world_options_label",
                 "pvp_toggle",
                 "show_coordinates_toggle",
-                "locator_bar_toggle",
+                "player_waypoints_selector",
+                "player_waypoints_toggle",
                 "show_days_played_toggle",
                 "fire_spreads_toggle",
                 "recipes_unlock_toggle",
@@ -102478,9 +99440,7 @@ export const vanilladefs: VanillaDefs = {
                 "button_panel",
                 "export_template_panel",
                 "clear_player_data_panel",
-                "copy_world_panel",
-                "upload_download_slot_panel",
-                "replace_slot_panel"
+                "copy_world_panel"
             ]
         },
         "game_section/new_edit_world_opt_in_panel": {
@@ -102767,7 +99727,15 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "game_section/locator_bar_toggle": {
+        "game_section/player_waypoints_selector": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "player_waypoints_option",
+                "namespace": "world_section"
+            }
+        },
+        "game_section/player_waypoints_toggle": {
             "file": "ui/settings_sections/world_section.json",
             "type": "panel",
             "extend": {
@@ -103127,36 +100095,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "world_section"
             }
         },
-        "game_section/upload_download_slot_panel": {
-            "file": "ui/settings_sections/world_section.json",
-            "type": "panel",
-            "children": [
-                "upload_download_slot_button"
-            ]
-        },
-        "game_section/upload_download_slot_panel/upload_download_slot_button": {
-            "file": "ui/settings_sections/world_section.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
-                "namespace": "settings_common"
-            }
-        },
-        "game_section/replace_slot_panel": {
-            "file": "ui/settings_sections/world_section.json",
-            "type": "panel",
-            "children": [
-                "replace_slot_button"
-            ]
-        },
-        "game_section/replace_slot_panel/replace_slot_button": {
-            "file": "ui/settings_sections/world_section.json",
-            "type": "button",
-            "extend": {
-                "name": "action_button",
-                "namespace": "settings_common"
-            }
-        },
         "level_texture_pack_button": {
             "file": "ui/settings_sections/world_section.json",
             "type": "panel",
@@ -103338,6 +100276,65 @@ export const vanilladefs: VanillaDefs = {
                 "name": "option_generic",
                 "namespace": "settings_common"
             }
+        },
+        "player_waypoints_option": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "option_generic",
+                "namespace": "settings_common"
+            }
+        },
+        "player_waypoints_option_control": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "stack_panel",
+            "children": [
+                "player_waypoints_toggle_row",
+                "player_waypoints_description_spacing",
+                "player_waypoints_off_description",
+                "player_waypoints_everyone_description"
+            ]
+        },
+        "player_waypoints_option_control/player_waypoints_toggle_row": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "stack_panel",
+            "children": [
+                "player_waypoints_off_toggle",
+                "player_waypoints_toggle_gap",
+                "player_waypoints_everyone_toggle"
+            ]
+        },
+        "player_waypoints_option_control/player_waypoints_toggle_row/player_waypoints_off_toggle": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "radio_item_with_label_and_content",
+                "namespace": "settings_common"
+            }
+        },
+        "player_waypoints_option_control/player_waypoints_toggle_row/player_waypoints_toggle_gap": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "panel"
+        },
+        "player_waypoints_option_control/player_waypoints_toggle_row/player_waypoints_everyone_toggle": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "panel",
+            "extend": {
+                "name": "radio_item_with_label_and_content",
+                "namespace": "settings_common"
+            }
+        },
+        "player_waypoints_option_control/player_waypoints_description_spacing": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "panel"
+        },
+        "player_waypoints_option_control/player_waypoints_off_description": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "label"
+        },
+        "player_waypoints_option_control/player_waypoints_everyone_description": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "label"
         },
         "option_text_edit_mock_control_with_button": {
             "file": "ui/settings_sections/world_section.json",
@@ -103565,6 +100562,7 @@ export const vanilladefs: VanillaDefs = {
                 "export_as_project",
                 "padding",
                 "export_as_world_buttons",
+                "export_world_disabled_hint",
                 "padding_2",
                 "project_manipulations_buttons"
             ]
@@ -103609,6 +100607,10 @@ export const vanilladefs: VanillaDefs = {
                 "name": "export_template_button",
                 "namespace": "world_section"
             }
+        },
+        "editor_edit_world_manipulation_buttons_content/export_world_disabled_hint": {
+            "file": "ui/settings_sections/world_section.json",
+            "type": "label"
         },
         "editor_edit_world_manipulation_buttons_content/padding_2": {
             "file": "ui/settings_sections/world_section.json",
@@ -103673,13 +100675,7 @@ export const vanilladefs: VanillaDefs = {
                 "party_privacy_label_wrapper",
                 "party_settings_reset_default_button_default_padding",
                 "party_settings_reset_default_button",
-                "microsoft_account_settings_divider",
-                "microsoft_account_settings_header",
-                "microsoft_account_settings_padding",
-                "microsoft_account_settings_label_wrapper",
-                "privacy_and_online_safety_button_padding",
-                "privacy_and_online_safety_button",
-                "microsoft_account_settings_ending_padding"
+                "microsoft_account_settings"
             ]
         },
         "party_section/party_invite_filter_dropdown": {
@@ -103734,26 +100730,39 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "party_section/microsoft_account_settings_divider": {
+        "party_section/microsoft_account_settings": {
+            "file": "ui/settings_sections/social_section.json",
+            "type": "stack_panel",
+            "children": [
+                "microsoft_account_settings_divider",
+                "microsoft_account_settings_header",
+                "microsoft_account_settings_padding",
+                "microsoft_account_settings_label_wrapper",
+                "privacy_and_online_safety_button_padding",
+                "privacy_and_online_safety_button",
+                "microsoft_account_settings_ending_padding"
+            ]
+        },
+        "party_section/microsoft_account_settings/microsoft_account_settings_divider": {
             "file": "ui/settings_sections/social_section.json",
             "type": "panel",
             "children": [
                 "section_divider"
             ]
         },
-        "party_section/microsoft_account_settings_divider/section_divider": {
+        "party_section/microsoft_account_settings/microsoft_account_settings_divider/section_divider": {
             "file": "ui/settings_sections/social_section.json",
             "type": "image"
         },
-        "party_section/microsoft_account_settings_header": {
+        "party_section/microsoft_account_settings/microsoft_account_settings_header": {
             "file": "ui/settings_sections/social_section.json",
             "type": "label"
         },
-        "party_section/microsoft_account_settings_padding": {
+        "party_section/microsoft_account_settings/microsoft_account_settings_padding": {
             "file": "ui/settings_sections/social_section.json",
             "type": "panel"
         },
-        "party_section/microsoft_account_settings_label_wrapper": {
+        "party_section/microsoft_account_settings/microsoft_account_settings_label_wrapper": {
             "file": "ui/settings_sections/social_section.json",
             "type": "panel",
             "extend": {
@@ -103761,11 +100770,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "party_section/privacy_and_online_safety_button_padding": {
+        "party_section/microsoft_account_settings/privacy_and_online_safety_button_padding": {
             "file": "ui/settings_sections/social_section.json",
             "type": "panel"
         },
-        "party_section/privacy_and_online_safety_button": {
+        "party_section/microsoft_account_settings/privacy_and_online_safety_button": {
             "file": "ui/settings_sections/social_section.json",
             "type": "button",
             "extend": {
@@ -103773,7 +100782,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "party_section/microsoft_account_settings_ending_padding": {
+        "party_section/microsoft_account_settings/microsoft_account_settings_ending_padding": {
             "file": "ui/settings_sections/social_section.json",
             "type": "panel"
         },
@@ -104691,9 +101700,9 @@ export const vanilladefs: VanillaDefs = {
             }
         }
     },
-    "skin_pack_purchase": {
+    "skin_pack_pdp": {
         "cycle_pack_left_button": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "extend": {
                 "name": "cycle_pack_left_button",
@@ -104701,7 +101710,7 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "cycle_pack_right_button": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "extend": {
                 "name": "cycle_pack_right_button",
@@ -104709,22 +101718,22 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "skin_model": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "paper_doll"
             ]
         },
         "skin_model/paper_doll": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "custom"
         },
         "skin_lock": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image"
         },
         "skin_focus_border": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image",
             "extend": {
                 "name": "focus_border_white",
@@ -104735,22 +101744,22 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skin_focus_border/equip": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "extend": {
                 "name": "equip_button_state_panel",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skin_button_panel_gamepad": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "skin_button"
             ]
         },
         "skin_button_panel_gamepad/skin_button": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "children": [
                 "hover",
@@ -104758,23 +101767,23 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skin_button_panel_gamepad/skin_button/hover": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image",
             "extend": {
                 "name": "skin_focus_border",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skin_button_panel_gamepad/skin_button/pressed": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image",
             "extend": {
                 "name": "skin_focus_border",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skin_button_panel_not_gamepad": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "skin_button",
@@ -104782,7 +101791,7 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skin_button_panel_not_gamepad/skin_button": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "children": [
                 "hover",
@@ -104790,7 +101799,7 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skin_button_panel_not_gamepad/skin_button/hover": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image",
             "extend": {
                 "name": "focus_border_white",
@@ -104798,7 +101807,7 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "skin_button_panel_not_gamepad/skin_button/pressed": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image",
             "extend": {
                 "name": "focus_border_white",
@@ -104806,7 +101815,7 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "skin_button_panel_not_gamepad/equip_button": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "extend": {
                 "name": "light_content_button",
@@ -104814,7 +101823,7 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "skin_button_panel": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "stack_panel",
             "children": [
                 "gamepad",
@@ -104822,30 +101831,30 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skin_button_panel/gamepad": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "extend": {
                 "name": "skin_button_panel_gamepad",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skin_button_panel/not_gamepad": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "extend": {
                 "name": "skin_button_panel_not_gamepad",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "equip_button_state_panel": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "button_panel"
             ]
         },
         "equip_button_state_panel/button_panel": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "extend": {
                 "name": "new_ui_button_panel",
@@ -104853,18 +101862,18 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "equip_button_text": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "text"
             ]
         },
         "equip_button_text/text": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "label"
         },
         "skins_grid_item": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "model",
@@ -104873,42 +101882,42 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skins_grid_item/model": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "extend": {
                 "name": "skin_model",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skins_grid_item/lock": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image",
             "extend": {
                 "name": "skin_lock",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skins_grid_item/button": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "stack_panel",
             "extend": {
                 "name": "skin_button_panel",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skins_grid": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "grid"
         },
         "skins_panel": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "bg"
             ]
         },
         "skins_panel/bg": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "left",
@@ -104918,31 +101927,31 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skins_panel/bg/left": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "extend": {
                 "name": "cycle_pack_left_button",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skins_panel/bg/sg": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "grid",
             "extend": {
                 "name": "skins_grid",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skins_panel/bg/right": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "extend": {
                 "name": "cycle_pack_right_button",
-                "namespace": "skin_pack_purchase"
+                "namespace": "skin_pack_pdp"
             }
         },
         "skins_panel/bg/progress_loading_panel": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "children": [
                 "progress_loading",
@@ -104950,7 +101959,7 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "skins_panel/bg/progress_loading_panel/progress_loading": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "panel",
             "extend": {
                 "name": "progress_loading",
@@ -104958,1270 +101967,19 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "skins_panel/bg/progress_loading_panel/progress_loading_outline": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "button",
             "children": [
                 "hover"
             ]
         },
         "skins_panel/bg/progress_loading_panel/progress_loading_outline/hover": {
-            "file": "ui/skin_pack_purchase_screen.json",
+            "file": "ui/skin_pack_pdp.json",
             "type": "image",
             "extend": {
                 "name": "focus_border_white",
                 "namespace": "common"
             }
-        },
-        "screen_root": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "store_base_screen",
-                "namespace": "common_store"
-            }
-        },
-        "skin_pack_purchase_upsell_screen": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "screen_root",
-                "namespace": "skin_pack_purchase"
-            }
-        },
-        "skin_pack_purchase_upsell_screen_content": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_dialog_with_coin_header",
-                "namespace": "common_store"
-            }
-        },
-        "skin_pack_purchase_upsell_dialog_content": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "panel",
-            "children": [
-                "container"
-            ]
-        },
-        "skin_pack_purchase_upsell_dialog_content/container": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "panel"
-        },
-        "skin_pack_purchase_standard": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "screen_root",
-                "namespace": "skin_pack_purchase"
-            }
-        },
-        "skin_pack_purchase_standard_content": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_dialog_with_coin_header",
-                "namespace": "common_store"
-            }
-        },
-        "skin_pack_purchase_dialog_content": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "panel",
-            "children": [
-                "container"
-            ]
-        },
-        "skin_pack_purchase_dialog_content/container": {
-            "file": "ui/skin_pack_purchase_screen.json",
-            "type": "panel"
-        }
-    },
-    "skin_picker": {
-        "banner_fill": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "title_label": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label"
-        },
-        "label": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label"
-        },
-        "chevron_image": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "bumper_image": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "undo_image": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "plus_icon": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "direction_button_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "chevron_image",
-                "bumper_image"
-            ]
-        },
-        "direction_button_panel/chevron_image": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "chevron_image",
-                "namespace": "skin_picker"
-            }
-        },
-        "direction_button_panel/bumper_image": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "bumper_image",
-                "namespace": "skin_picker"
-            }
-        },
-        "cycle_pack_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "cycle_pack_left_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "cycle_pack_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "cycle_pack_right_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "cycle_pack_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "skin_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "children": [
-                "hover",
-                "pressed"
-            ]
-        },
-        "skin_button/hover": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "focus_border_white",
-                "namespace": "common"
-            }
-        },
-        "skin_button/pressed": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "focus_border_white",
-                "namespace": "common"
-            }
-        },
-        "skin_rotation_arrows": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "skin_viewer_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "children": [
-                "custom_skin_button",
-                "skin_model_panel",
-                "lock"
-            ]
-        },
-        "skin_viewer_panel/custom_skin_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_form_fitting_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "skin_viewer_panel/skin_model_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "skin_model"
-            ]
-        },
-        "skin_viewer_panel/skin_model_panel/skin_model": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "custom"
-        },
-        "skin_viewer_panel/lock": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "skin_lock",
-                "namespace": "skin_picker"
-            }
-        },
-        "undo_skin_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_glyph_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "accept_skin_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_text_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "stack_item": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "accept_skin_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "stack_item_0",
-                "stack_item_1"
-            ]
-        },
-        "accept_skin_panel/stack_item_0": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "stack_item",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "undo_btn"
-            ]
-        },
-        "accept_skin_panel/stack_item_0/undo_btn": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "undo_skin_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "accept_skin_panel/stack_item_1": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "stack_item",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "accept_button"
-            ]
-        },
-        "accept_skin_panel/stack_item_1/accept_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "accept_skin_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "appearance_status_image_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "limited_status_image",
-                "no_restrictions_status_image"
-            ]
-        },
-        "appearance_status_image_panel/limited_status_image": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "appearance_status_image_panel/no_restrictions_status_image": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "appearance_status_content": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "appearance_status_image_panel",
-                "padding",
-                "appearance_status_label_panel"
-            ]
-        },
-        "appearance_status_content/appearance_status_image_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "appearance_status_image_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "appearance_status_content/padding": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "appearance_status_content/appearance_status_label_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "appearance_status_label"
-            ]
-        },
-        "appearance_status_content/appearance_status_label_panel/appearance_status_label": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label"
-        },
-        "preview_skin_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "preview",
-                "button_frame"
-            ]
-        },
-        "preview_skin_panel/preview": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "skin_viewer_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "preview_skin_panel/button_frame": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "stack_item_0",
-                "padding",
-                "notification_and_accept_input_panel"
-            ]
-        },
-        "preview_skin_panel/button_frame/stack_item_0": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "stack_item",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "rotation"
-            ]
-        },
-        "preview_skin_panel/button_frame/stack_item_0/rotation": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "skin_rotation_arrows",
-                "namespace": "skin_picker"
-            }
-        },
-        "preview_skin_panel/button_frame/padding": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "preview_skin_panel/button_frame/notification_and_accept_input_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "children": [
-                "notification_and_accept_stack"
-            ]
-        },
-        "preview_skin_panel/button_frame/notification_and_accept_input_panel/notification_and_accept_stack": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "skin_status_notification_section",
-                "stack_item_1"
-            ]
-        },
-        "preview_skin_panel/button_frame/notification_and_accept_input_panel/notification_and_accept_stack/skin_status_notification_section": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "appearance_status_notification_panel"
-            ]
-        },
-        "preview_skin_panel/button_frame/notification_and_accept_input_panel/notification_and_accept_stack/skin_status_notification_section/appearance_status_notification_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "static_tooltip_notification_panel",
-                "namespace": "common_buttons"
-            }
-        },
-        "preview_skin_panel/button_frame/notification_and_accept_input_panel/notification_and_accept_stack/stack_item_1": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "stack_item",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "accept"
-            ]
-        },
-        "preview_skin_panel/button_frame/notification_and_accept_input_panel/notification_and_accept_stack/stack_item_1/accept": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "accept_skin_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "skin_model": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "custom"
-        },
-        "premium_skin_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "skin_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "skin_lock": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "new_pack_icon": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "icon"
-            ]
-        },
-        "new_pack_icon/icon": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "new_offer_icon",
-                "namespace": "common_store"
-            }
-        },
-        "pack_lock": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "locked",
-                "unlocked"
-            ]
-        },
-        "pack_lock/locked": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "pack_lock/unlocked": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
-        },
-        "skin_input_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "children": [
-                "sg"
-            ]
-        },
-        "skin_input_panel/sg": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid",
-            "extend": {
-                "name": "skins_grid",
-                "namespace": "skin_picker"
-            }
-        },
-        "skins_grid_item": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "clip",
-                "lock",
-                "button"
-            ]
-        },
-        "skins_grid_item/clip": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "model"
-            ]
-        },
-        "skins_grid_item/clip/model": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "custom",
-            "extend": {
-                "name": "skin_model",
-                "namespace": "skin_picker"
-            }
-        },
-        "skins_grid_item/lock": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "skin_lock",
-                "namespace": "skin_picker"
-            }
-        },
-        "skins_grid_item/button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "premium_skin_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "skins_grid": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid"
-        },
-        "pack_name": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label"
-        },
-        "pack_grid_item": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "header",
-                "bg"
-            ]
-        },
-        "pack_grid_item/header": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding",
-                "pack_lock",
-                "pack_name",
-                "padding_2",
-                "new_pack_icon",
-                "padding_3"
-            ]
-        },
-        "pack_grid_item/header/padding": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "pack_grid_item/header/pack_lock": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "pack_lock",
-                "namespace": "skin_picker"
-            }
-        },
-        "pack_grid_item/header/pack_name": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "pack_name",
-                "namespace": "skin_picker"
-            }
-        },
-        "pack_grid_item/header/padding_2": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "pack_grid_item/header/new_pack_icon": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "new_pack_icon",
-                "namespace": "skin_picker"
-            }
-        },
-        "pack_grid_item/header/padding_3": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "pack_grid_item/bg": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "banner_fill",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "skin_input_panel",
-                "expand_view_button",
-                "progress_loading_no_connection",
-                "progress_loading"
-            ]
-        },
-        "pack_grid_item/bg/skin_input_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "skin_input_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "pack_grid_item/bg/expand_view_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_glyph_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "pack_grid_item/bg/progress_loading_no_connection": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
-            }
-        },
-        "pack_grid_item/bg/progress_loading": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
-            }
-        },
-        "premium_packs_grid": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid"
-        },
-        "standard_skin_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "skin_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "default_skins_grid_item": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "model",
-                "button"
-            ]
-        },
-        "default_skins_grid_item/model": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "custom",
-            "extend": {
-                "name": "skin_model",
-                "namespace": "skin_picker"
-            }
-        },
-        "default_skins_grid_item/button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "standard_skin_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "default_skins_grid": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid"
-        },
-        "recent_skins_grid_item": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "clip",
-                "button"
-            ]
-        },
-        "recent_skins_grid_item/clip": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "model"
-            ]
-        },
-        "recent_skins_grid_item/clip/model": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "custom",
-            "extend": {
-                "name": "skin_model",
-                "namespace": "skin_picker"
-            }
-        },
-        "recent_skins_grid_item/button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "standard_skin_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "recent_skins_grid": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid"
-        },
-        "standard_frame": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "standard_header": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "label",
-                "namespace": "skin_picker"
-            }
-        },
-        "standard_fill": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "banner_fill",
-                "namespace": "skin_picker"
-            }
-        },
-        "standard_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "default_skins",
-                "recent_skins"
-            ]
-        },
-        "standard_panel/default_skins": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "standard_frame",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "header",
-                "fill"
-            ]
-        },
-        "standard_panel/default_skins/header": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "standard_header",
-                "namespace": "skin_picker"
-            }
-        },
-        "standard_panel/default_skins/fill": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "standard_fill",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "default_skins_grid"
-            ]
-        },
-        "standard_panel/default_skins/fill/default_skins_grid": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid",
-            "extend": {
-                "name": "default_skins_grid",
-                "namespace": "skin_picker"
-            }
-        },
-        "standard_panel/recent_skins": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "standard_frame",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "header",
-                "fill"
-            ]
-        },
-        "standard_panel/recent_skins/header": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "standard_header",
-                "namespace": "skin_picker"
-            }
-        },
-        "standard_panel/recent_skins/fill": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "standard_fill",
-                "namespace": "skin_picker"
-            },
-            "children": [
-                "recent_skins_grid",
-                "recent_skins_loading_panel"
-            ]
-        },
-        "standard_panel/recent_skins/fill/recent_skins_grid": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid",
-            "extend": {
-                "name": "recent_skins_grid",
-                "namespace": "skin_picker"
-            }
-        },
-        "standard_panel/recent_skins/fill/recent_skins_loading_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
-            }
-        },
-        "scrolling_content_stack": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "standard_panel",
-                "premium_packs_grid"
-            ]
-        },
-        "scrolling_content_stack/standard_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "standard_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "scrolling_content_stack/premium_packs_grid": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "grid",
-            "extend": {
-                "name": "premium_packs_grid",
-                "namespace": "skin_picker"
-            }
-        },
-        "all_skins_content": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "children": [
-                "scrolling_frame"
-            ]
-        },
-        "all_skins_content/scrolling_frame": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "change_skin_scroll",
-                "progress_loading"
-            ]
-        },
-        "all_skins_content/scrolling_frame/change_skin_scroll": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "scrolling_panel",
-                "namespace": "common"
-            }
-        },
-        "all_skins_content/scrolling_frame/progress_loading": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "progress_loading",
-                "namespace": "common_store"
-            }
-        },
-        "all_skins_frame": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "all_skins_content"
-            ]
-        },
-        "all_skins_frame/all_skins_content": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "all_skins_content",
-                "namespace": "skin_picker"
-            }
-        },
-        "title_bar": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "padding_0",
-                "fill_panel",
-                "padding_1",
-                "skin_name_holder",
-                "padding_2"
-            ]
-        },
-        "title_bar/padding_0": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "title_bar/fill_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "title_holder"
-            ]
-        },
-        "title_bar/fill_panel/title_holder": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "change_skin_title"
-            ]
-        },
-        "title_bar/fill_panel/title_holder/change_skin_title": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "title_label",
-                "namespace": "skin_picker"
-            }
-        },
-        "title_bar/padding_1": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "title_bar/skin_name_holder": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "preview_skin_name"
-            ]
-        },
-        "title_bar/skin_name_holder/preview_skin_name": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "title_label",
-                "namespace": "skin_picker"
-            }
-        },
-        "title_bar/padding_2": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "popup_dialog_skin_model": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "paper_doll"
-            ]
-        },
-        "popup_dialog_skin_model/paper_doll": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "custom"
-        },
-        "popup_dialog_choose_skin_type_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "children": [
-                "hover",
-                "pressed"
-            ]
-        },
-        "popup_dialog_choose_skin_type_button/hover": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "focus_border_white",
-                "namespace": "common"
-            }
-        },
-        "popup_dialog_choose_skin_type_button/pressed": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "focus_border_white",
-                "namespace": "common"
-            }
-        },
-        "popup_dialog_choose_skin_type_panel": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "model",
-                "button_highlight"
-            ]
-        },
-        "popup_dialog_choose_skin_type_panel/model": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "popup_dialog_skin_model",
-                "namespace": "skin_picker"
-            }
-        },
-        "popup_dialog_choose_skin_type_panel/button_highlight": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "popup_dialog_choose_skin_type_button",
-                "namespace": "skin_picker"
-            }
-        },
-        "popup_dialog__invalid_custom_skin": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "popup_dialog",
-                "namespace": "popup_dialog"
-            },
-            "children": [
-                "popup_dialog_bg",
-                "popup_dialog_message",
-                "popup_dialog_middle_button"
-            ]
-        },
-        "popup_dialog__invalid_custom_skin/popup_dialog_bg": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "popup_dialog_bg",
-                "namespace": "popup_dialog"
-            }
-        },
-        "popup_dialog__invalid_custom_skin/popup_dialog_message": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "popup_dialog_message",
-                "namespace": "popup_dialog"
-            }
-        },
-        "popup_dialog__invalid_custom_skin/popup_dialog_middle_button": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "popup_dialog_middle_button",
-                "namespace": "popup_dialog"
-            }
-        },
-        "popup_dialog__upsell_without_store": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "popup_dialog__invalid_custom_skin",
-                "namespace": "skin_picker"
-            }
-        },
-        "popup_dialog__choose_skin_type": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "popup_dialog",
-                "namespace": "popup_dialog"
-            },
-            "children": [
-                "popup_dialog_bg",
-                "popup_dialog_message",
-                "left",
-                "right"
-            ]
-        },
-        "popup_dialog__choose_skin_type/popup_dialog_bg": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "popup_dialog_bg",
-                "namespace": "popup_dialog"
-            }
-        },
-        "popup_dialog__choose_skin_type/popup_dialog_message": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "popup_dialog_message",
-                "namespace": "popup_dialog"
-            }
-        },
-        "popup_dialog__choose_skin_type/left": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "popup_dialog_choose_skin_type_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "popup_dialog__choose_skin_type/right": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "popup_dialog_choose_skin_type_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "content": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "title",
-                "selector_area",
-                "content_area",
-                "section_divider"
-            ]
-        },
-        "content/title": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "title_bar",
-                "namespace": "skin_picker"
-            }
-        },
-        "content/selector_area": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "selector_area",
-                "namespace": "skin_picker"
-            }
-        },
-        "content/content_area": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "content_area",
-                "namespace": "skin_picker"
-            }
-        },
-        "content/section_divider": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "section_divider",
-                "namespace": "skin_picker"
-            }
-        },
-        "skin_picker_screen": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "screen",
-            "extend": {
-                "name": "base_screen",
-                "namespace": "common"
-            }
-        },
-        "skin_picker_screen_content": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "common_panel",
-                "namespace": "common"
-            },
-            "children": [
-                "bg",
-                "container",
-                "popup_dialog_factory"
-            ]
-        },
-        "skin_picker_screen_content/bg": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "fullscreen_header",
-                "namespace": "common"
-            }
-        },
-        "skin_picker_screen_content/container": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "children": [
-                "content"
-            ]
-        },
-        "skin_picker_screen_content/container/content": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "content",
-                "namespace": "skin_picker"
-            }
-        },
-        "skin_picker_screen_content/popup_dialog_factory": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "factory"
-        },
-        "scrollable_selector_area_content": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel"
-        },
-        "selector_area": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "modal_area_panel_base",
-                "namespace": "common"
-            },
-            "children": [
-                "all_skins",
-                "inactive_modal_pane_fade"
-            ]
-        },
-        "selector_area/all_skins": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "all_skins_frame",
-                "namespace": "skin_picker"
-            }
-        },
-        "selector_area/inactive_modal_pane_fade": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "inactive_modal_pane_fade",
-                "namespace": "common"
-            }
-        },
-        "content_area": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "input_panel",
-            "extend": {
-                "name": "modal_area_panel_base",
-                "namespace": "common"
-            },
-            "children": [
-                "preview_skin",
-                "inactive_modal_pane_fade"
-            ]
-        },
-        "content_area/preview_skin": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "preview_skin_panel",
-                "namespace": "skin_picker"
-            }
-        },
-        "content_area/inactive_modal_pane_fade": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "inactive_modal_pane_fade",
-                "namespace": "common"
-            }
-        },
-        "section_divider": {
-            "file": "ui/skin_picker_screen.json",
-            "type": "image"
         }
     },
     "smithing_table": {
@@ -108149,6 +103907,43 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/start_screen.json",
             "type": "image"
         },
+        "inbox_icon_mail": {
+            "file": "ui/start_screen.json",
+            "type": "image"
+        },
+        "inbox_icon_container": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "inbox_bell_animated_icon",
+                "inbox_icon",
+                "inbox_icon_mail"
+            ]
+        },
+        "inbox_icon_container/inbox_bell_animated_icon": {
+            "file": "ui/start_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "inbox_bell_animated_icon",
+                "namespace": "start"
+            }
+        },
+        "inbox_icon_container/inbox_icon": {
+            "file": "ui/start_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "inbox_icon",
+                "namespace": "start"
+            }
+        },
+        "inbox_icon_container/inbox_icon_mail": {
+            "file": "ui/start_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "inbox_icon_mail",
+                "namespace": "start"
+            }
+        },
         "unread_notification_icon": {
             "file": "ui/start_screen.json",
             "type": "image"
@@ -108219,14 +104014,14 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/start_screen.json",
             "type": "image"
         },
-        "preview_tag": {
+        "new_tag": {
             "file": "ui/start_screen.json",
             "type": "image",
             "children": [
                 "preview_label"
             ]
         },
-        "preview_tag/preview_label": {
+        "new_tag/preview_label": {
             "file": "ui/start_screen.json",
             "type": "label"
         },
@@ -108353,40 +104148,25 @@ export const vanilladefs: VanillaDefs = {
         },
         "skin_or_profile_panel": {
             "file": "ui/start_screen.json",
-            "type": "panel",
+            "type": "stack_panel",
             "children": [
-                "change_skin",
-                "change_skin_button_demo",
                 "dressing_room_button",
-                "switch_accounts",
-                "profile_button"
+                "switch_accounts_panel",
+                "profile_button_panel"
             ]
-        },
-        "skin_or_profile_panel/change_skin": {
-            "file": "ui/start_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "change_skin_button",
-                "namespace": "start"
-            }
-        },
-        "skin_or_profile_panel/change_skin_button_demo": {
-            "file": "ui/start_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "change_skin_button_demo",
-                "namespace": "start"
-            }
         },
         "skin_or_profile_panel/dressing_room_button": {
             "file": "ui/start_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "dressing_room_button",
-                "namespace": "start"
-            }
+            "type": "unknown"
         },
-        "skin_or_profile_panel/switch_accounts": {
+        "skin_or_profile_panel/switch_accounts_panel": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "switch_accounts"
+            ]
+        },
+        "skin_or_profile_panel/switch_accounts_panel/switch_accounts": {
             "file": "ui/start_screen.json",
             "type": "button",
             "extend": {
@@ -108394,7 +104174,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "start"
             }
         },
-        "skin_or_profile_panel/profile_button": {
+        "skin_or_profile_panel/profile_button_panel": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "profile_button"
+            ]
+        },
+        "skin_or_profile_panel/profile_button_panel/profile_button": {
             "file": "ui/start_screen.json",
             "type": "button",
             "extend": {
@@ -108402,27 +104189,19 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "start"
             }
         },
-        "change_skin_button": {
-            "file": "ui/start_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_glyph_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "change_skin_button_demo": {
-            "file": "ui/start_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "light_glyph_button",
-                "namespace": "common_buttons"
-            }
-        },
         "switch_accounts_button": {
             "file": "ui/start_screen.json",
             "type": "button",
             "extend": {
                 "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "edu_dressing_room_button": {
+            "file": "ui/start_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_glyph_button",
                 "namespace": "common_buttons"
             }
         },
@@ -108562,25 +104341,32 @@ export const vanilladefs: VanillaDefs = {
         },
         "skin_panel": {
             "file": "ui/start_screen.json",
-            "type": "panel",
+            "type": "stack_panel",
             "children": [
-                "change_profile_or_skin",
-                "viewer_panel"
+                "viewer_panel",
+                "centering_panel"
             ]
-        },
-        "skin_panel/change_profile_or_skin": {
-            "file": "ui/start_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "skin_or_profile_panel",
-                "namespace": "start"
-            }
         },
         "skin_panel/viewer_panel": {
             "file": "ui/start_screen.json",
             "type": "input_panel",
             "extend": {
                 "name": "skin_viewer_panel",
+                "namespace": "start"
+            }
+        },
+        "skin_panel/centering_panel": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "change_profile_or_skin"
+            ]
+        },
+        "skin_panel/centering_panel/change_profile_or_skin": {
+            "file": "ui/start_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "skin_or_profile_panel",
                 "namespace": "start"
             }
         },
@@ -108593,9 +104379,9 @@ export const vanilladefs: VanillaDefs = {
         },
         "friendsdrawer_button_panel/friendsdrawer_button": {
             "file": "ui/start_screen.json",
-            "type": "button",
+            "type": "panel",
             "extend": {
-                "name": "button",
+                "name": "button_panel",
                 "namespace": "friendsbutton"
             }
         },
@@ -108607,61 +104393,13 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "badge_and_caption_animated": {
-            "file": "ui/start_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "caption_and_padding",
-                "badge_and_padding"
-            ]
-        },
-        "badge_and_caption_animated/caption_and_padding": {
-            "file": "ui/start_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "pad",
-                "caption"
-            ]
-        },
-        "badge_and_caption_animated/caption_and_padding/pad": {
-            "file": "ui/start_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
-        "badge_and_caption_animated/caption_and_padding/caption": {
-            "file": "ui/start_screen.json",
-            "type": "image",
-            "extend": {
-                "name": "gathering_caption",
-                "namespace": "start"
-            }
-        },
-        "badge_and_caption_animated/badge_and_padding": {
-            "file": "ui/start_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "badge",
-                "fill"
-            ]
-        },
-        "badge_and_caption_animated/badge_and_padding/badge": {
-            "file": "ui/start_screen.json",
-            "type": "image"
-        },
-        "badge_and_caption_animated/badge_and_padding/fill": {
-            "file": "ui/start_screen.json",
-            "type": "panel",
-            "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
-            }
-        },
         "gathering_badge": {
             "file": "ui/start_screen.json",
             "type": "image"
+        },
+        "gathering_badge_gif": {
+            "file": "ui/start_screen.json",
+            "type": "custom"
         },
         "badge_and_caption": {
             "file": "ui/start_screen.json",
@@ -108697,10 +104435,10 @@ export const vanilladefs: VanillaDefs = {
         },
         "badge_and_caption/badge_and_padding": {
             "file": "ui/start_screen.json",
-            "type": "stack_panel",
+            "type": "panel",
             "children": [
                 "badge",
-                "fill"
+                "badge_gif"
             ]
         },
         "badge_and_caption/badge_and_padding/badge": {
@@ -108711,12 +104449,12 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "start"
             }
         },
-        "badge_and_caption/badge_and_padding/fill": {
+        "badge_and_caption/badge_and_padding/badge_gif": {
             "file": "ui/start_screen.json",
-            "type": "panel",
+            "type": "custom",
             "extend": {
-                "name": "empty_panel",
-                "namespace": "common"
+                "name": "gathering_badge_gif",
+                "namespace": "start"
             }
         },
         "gathering_caption": {
@@ -108759,7 +104497,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "children": [
                 "badge_and_caption",
-                "badge_and_caption_animated",
                 "gathering_button"
             ]
         },
@@ -108768,14 +104505,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "extend": {
                 "name": "badge_and_caption",
-                "namespace": "start"
-            }
-        },
-        "gathering_panel/horizontal_panel/inner_panel/badge_and_caption_animated": {
-            "file": "ui/start_screen.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "badge_and_caption_animated",
                 "namespace": "start"
             }
         },
@@ -108790,6 +104519,120 @@ export const vanilladefs: VanillaDefs = {
         "gathering_panel/bottom_pad": {
             "file": "ui/start_screen.json",
             "type": "panel"
+        },
+        "edu_external_link_popup_factory": {
+            "file": "ui/start_screen.json",
+            "type": "factory"
+        },
+        "external_browser_popup_header": {
+            "file": "ui/start_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "button_text",
+                "namespace": "common"
+            }
+        },
+        "external_browser_popup_contents": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "shrink_wrap"
+            ]
+        },
+        "external_browser_popup_contents/shrink_wrap": {
+            "file": "ui/start_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "header_pad",
+                "header",
+                "body_pad"
+            ]
+        },
+        "external_browser_popup_contents/shrink_wrap/header_pad": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "empty_panel",
+                "namespace": "common"
+            }
+        },
+        "external_browser_popup_contents/shrink_wrap/header": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "tts_label_focus_wrapper",
+                "namespace": "common"
+            }
+        },
+        "external_browser_popup_contents/shrink_wrap/body_pad": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "empty_panel",
+                "namespace": "common"
+            }
+        },
+        "external_browser_button_content": {
+            "file": "ui/start_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "button_text",
+                "spacing_gap_1",
+                "external_link_icon"
+            ]
+        },
+        "external_browser_button_content/button_text": {
+            "file": "ui/start_screen.json",
+            "type": "label"
+        },
+        "external_browser_button_content/spacing_gap_1": {
+            "file": "ui/start_screen.json",
+            "type": "panel"
+        },
+        "external_browser_button_content/external_link_icon": {
+            "file": "ui/start_screen.json",
+            "type": "image"
+        },
+        "external_link_popup_buttons": {
+            "file": "ui/start_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "external_browser_button",
+                "button_padding",
+                "back_button_enabled"
+            ]
+        },
+        "external_link_popup_buttons/external_browser_button": {
+            "file": "ui/start_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "external_link_popup_buttons/button_padding": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "empty_panel",
+                "namespace": "common"
+            }
+        },
+        "external_link_popup_buttons/back_button_enabled": {
+            "file": "ui/start_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_text_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "external_browser_popup": {
+            "file": "ui/start_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "form_fit_modal_dialog_popup",
+                "namespace": "popup_dialog"
+            }
         },
         "edu_feedback_button": {
             "file": "ui/start_screen.json",
@@ -109325,7 +105168,57 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "underline_button",
-                "namespace": "edu_common"
+                "namespace": "common_buttons"
+            },
+            "children": [
+                "default",
+                "hover",
+                "pressed"
+            ]
+        },
+        "main_menu_button/default": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "label_default"
+            ]
+        },
+        "main_menu_button/default/label_default": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "single_line_label",
+                "namespace": "common"
+            }
+        },
+        "main_menu_button/hover": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "label_hover"
+            ]
+        },
+        "main_menu_button/hover/label_hover": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "single_line_label",
+                "namespace": "common"
+            }
+        },
+        "main_menu_button/pressed": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "children": [
+                "label_pressed"
+            ]
+        },
+        "main_menu_button/pressed/label_pressed": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "single_line_label",
+                "namespace": "common"
             }
         },
         "featured_world_button": {
@@ -109863,7 +105756,7 @@ export const vanilladefs: VanillaDefs = {
             },
             "children": [
                 "ai_lesson_crafter_button",
-                "lesson_crafter_preview_overlay"
+                "new_tag_content"
             ]
         },
         "main_buttons_panel/stacked_rows/ai_lesson_crafter_row/ai_lesson_crafter_button": {
@@ -109874,11 +105767,22 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "start"
             }
         },
-        "main_buttons_panel/stacked_rows/ai_lesson_crafter_row/lesson_crafter_preview_overlay": {
+        "main_buttons_panel/stacked_rows/ai_lesson_crafter_row/new_tag_content": {
+            "file": "ui/start_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "empty_panel",
+                "namespace": "common"
+            },
+            "children": [
+                "new_tag"
+            ]
+        },
+        "main_buttons_panel/stacked_rows/ai_lesson_crafter_row/new_tag_content/new_tag": {
             "file": "ui/start_screen.json",
             "type": "image",
             "extend": {
-                "name": "preview_tag",
+                "name": "new_tag",
                 "namespace": "start"
             }
         },
@@ -110198,7 +106102,8 @@ export const vanilladefs: VanillaDefs = {
                 "online_button_stack",
                 "skin_panel",
                 "text_panel",
-                "friendsdrawer_button_panel"
+                "friendsdrawer_button_panel",
+                "edu_external_link_popup_factory"
             ]
         },
         "start_screen_content/main_buttons_and_title_panel": {
@@ -110244,7 +106149,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "start_screen_content/skin_panel": {
             "file": "ui/start_screen.json",
-            "type": "panel",
+            "type": "stack_panel",
             "extend": {
                 "name": "skin_panel",
                 "namespace": "start"
@@ -110263,6 +106168,14 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "extend": {
                 "name": "friendsdrawer_button_panel",
+                "namespace": "start"
+            }
+        },
+        "start_screen_content/edu_external_link_popup_factory": {
+            "file": "ui/start_screen.json",
+            "type": "factory",
+            "extend": {
+                "name": "edu_external_link_popup_factory",
                 "namespace": "start"
             }
         }
@@ -111069,33 +106982,6 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/stonecutter_screen_pocket.json",
             "type": "panel"
         },
-        "inventory_panel": {
-            "file": "ui/stonecutter_screen_pocket.json",
-            "type": "stack_panel",
-            "children": [
-                "inventory_title_label_centerer",
-                "inventory_scroll_panel"
-            ]
-        },
-        "inventory_panel/inventory_title_label_centerer": {
-            "file": "ui/stonecutter_screen_pocket.json",
-            "type": "panel",
-            "children": [
-                "inventory_title_label"
-            ]
-        },
-        "inventory_panel/inventory_title_label_centerer/inventory_title_label": {
-            "file": "ui/stonecutter_screen_pocket.json",
-            "type": "label"
-        },
-        "inventory_panel/inventory_scroll_panel": {
-            "file": "ui/stonecutter_screen_pocket.json",
-            "type": "panel",
-            "extend": {
-                "name": "inventory_scroll_panel",
-                "namespace": "stonecutter_pocket"
-            }
-        },
         "inventory_scroll_panel": {
             "file": "ui/stonecutter_screen_pocket.json",
             "type": "panel",
@@ -111169,7 +107055,8 @@ export const vanilladefs: VanillaDefs = {
             "children": [
                 "bg",
                 "inventory_panel",
-                "pattern_scroll_panel"
+                "pattern_scroll_panel",
+                "pattern_scroll_shadow"
             ]
         },
         "left_panel/content/bg": {
@@ -111184,8 +107071,8 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/stonecutter_screen_pocket.json",
             "type": "stack_panel",
             "extend": {
-                "name": "inventory_panel",
-                "namespace": "stonecutter_pocket"
+                "name": "pocket_inventory_panel",
+                "namespace": "pocket_containers"
             }
         },
         "left_panel/content/pattern_scroll_panel": {
@@ -111194,6 +107081,14 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "pattern_scroll_panel",
                 "namespace": "stonecutter_pocket"
+            }
+        },
+        "left_panel/content/pattern_scroll_shadow": {
+            "file": "ui/stonecutter_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_scroll_shadow",
+                "namespace": "pocket_containers"
             }
         },
         "left_tab_stones": {
@@ -111328,23 +107223,31 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/storage_management.json",
             "type": "panel",
             "children": [
+                "header_wrapper"
+            ]
+        },
+        "storage_header_panel/header_wrapper": {
+            "file": "ui/storage_management.json",
+            "type": "panel",
+            "children": [
                 "header_panel"
             ]
         },
-        "storage_header_panel/header_panel": {
+        "storage_header_panel/header_wrapper/header_panel": {
             "file": "ui/storage_management.json",
             "type": "stack_panel",
             "children": [
                 "file_storage_dropdown",
                 "file_storage_dropdown_edu",
                 "clear_cache_button_panel",
+                "clear_layout_cache_button_panel",
                 "clear_download_cache_button_panel",
                 "clear_screenshots_cache_button_panel",
                 "delete_local_screenshots_button_panel",
                 "panel"
             ]
         },
-        "storage_header_panel/header_panel/file_storage_dropdown": {
+        "storage_header_panel/header_wrapper/header_panel/file_storage_dropdown": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "extend": {
@@ -111352,7 +107255,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "storage_header_panel/header_panel/file_storage_dropdown_edu": {
+        "storage_header_panel/header_wrapper/header_panel/file_storage_dropdown_edu": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "extend": {
@@ -111360,14 +107263,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "settings_common"
             }
         },
-        "storage_header_panel/header_panel/clear_cache_button_panel": {
+        "storage_header_panel/header_wrapper/header_panel/clear_cache_button_panel": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "children": [
                 "clear_cache_button"
             ]
         },
-        "storage_header_panel/header_panel/clear_cache_button_panel/clear_cache_button": {
+        "storage_header_panel/header_wrapper/header_panel/clear_cache_button_panel/clear_cache_button": {
             "file": "ui/storage_management.json",
             "type": "button",
             "extend": {
@@ -111375,14 +107278,29 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "storage_header_panel/header_panel/clear_download_cache_button_panel": {
+        "storage_header_panel/header_wrapper/header_panel/clear_layout_cache_button_panel": {
+            "file": "ui/storage_management.json",
+            "type": "panel",
+            "children": [
+                "clear_layout_cache_button"
+            ]
+        },
+        "storage_header_panel/header_wrapper/header_panel/clear_layout_cache_button_panel/clear_layout_cache_button": {
+            "file": "ui/storage_management.json",
+            "type": "button",
+            "extend": {
+                "name": "light_text_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "storage_header_panel/header_wrapper/header_panel/clear_download_cache_button_panel": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "children": [
                 "clear_download_button"
             ]
         },
-        "storage_header_panel/header_panel/clear_download_cache_button_panel/clear_download_button": {
+        "storage_header_panel/header_wrapper/header_panel/clear_download_cache_button_panel/clear_download_button": {
             "file": "ui/storage_management.json",
             "type": "button",
             "extend": {
@@ -111390,14 +107308,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "storage_header_panel/header_panel/clear_screenshots_cache_button_panel": {
+        "storage_header_panel/header_wrapper/header_panel/clear_screenshots_cache_button_panel": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "children": [
                 "clear_screenshots_cache_button"
             ]
         },
-        "storage_header_panel/header_panel/clear_screenshots_cache_button_panel/clear_screenshots_cache_button": {
+        "storage_header_panel/header_wrapper/header_panel/clear_screenshots_cache_button_panel/clear_screenshots_cache_button": {
             "file": "ui/storage_management.json",
             "type": "button",
             "extend": {
@@ -111405,14 +107323,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "storage_header_panel/header_panel/delete_local_screenshots_button_panel": {
+        "storage_header_panel/header_wrapper/header_panel/delete_local_screenshots_button_panel": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "children": [
                 "delete_local_screenshots_button"
             ]
         },
-        "storage_header_panel/header_panel/delete_local_screenshots_button_panel/delete_local_screenshots_button": {
+        "storage_header_panel/header_wrapper/header_panel/delete_local_screenshots_button_panel/delete_local_screenshots_button": {
             "file": "ui/storage_management.json",
             "type": "button",
             "extend": {
@@ -111420,14 +107338,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "storage_header_panel/header_panel/panel": {
+        "storage_header_panel/header_wrapper/header_panel/panel": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "children": [
                 "multiselect_button"
             ]
         },
-        "storage_header_panel/header_panel/panel/multiselect_button": {
+        "storage_header_panel/header_wrapper/header_panel/panel/multiselect_button": {
             "file": "ui/storage_management.json",
             "type": "panel",
             "extend": {
@@ -111458,10 +107376,17 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/storage_management.json",
             "type": "panel",
             "children": [
+                "footer_wrapper"
+            ]
+        },
+        "storage_footer_panel/footer_wrapper": {
+            "file": "ui/storage_management.json",
+            "type": "panel",
+            "children": [
                 "visibleContent"
             ]
         },
-        "storage_footer_panel/visibleContent": {
+        "storage_footer_panel/footer_wrapper/visibleContent": {
             "file": "ui/storage_management.json",
             "type": "stack_panel",
             "children": [
@@ -111469,7 +107394,7 @@ export const vanilladefs: VanillaDefs = {
                 "share_button"
             ]
         },
-        "storage_footer_panel/visibleContent/delete_button": {
+        "storage_footer_panel/footer_wrapper/visibleContent/delete_button": {
             "file": "ui/storage_management.json",
             "type": "button",
             "extend": {
@@ -111477,7 +107402,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_buttons"
             }
         },
-        "storage_footer_panel/visibleContent/share_button": {
+        "storage_footer_panel/footer_wrapper/visibleContent/share_button": {
             "file": "ui/storage_management.json",
             "type": "button",
             "extend": {
@@ -112946,12 +108871,12 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/store_common.json",
             "type": "stack_panel",
             "children": [
-                "leftTail",
+                "left_tail",
                 "background",
-                "rightTail"
+                "right_tail"
             ]
         },
-        "content_card_badge/leftTail": {
+        "content_card_badge/left_tail": {
             "file": "ui/store_common.json",
             "type": "image",
             "extend": {
@@ -112970,41 +108895,48 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/store_common.json",
             "type": "image",
             "children": [
-                "badgeStackPanel"
+                "badge_stack_panel"
             ]
         },
-        "content_card_badge/background/outline/badgeStackPanel": {
+        "content_card_badge/background/outline/badge_stack_panel": {
             "file": "ui/store_common.json",
             "type": "stack_panel",
             "children": [
-                "paddingLeft",
-                "badgeIcon",
-                "paddingMiddle",
-                "badgeText",
-                "paddingRight"
+                "padding_left",
+                "badge_icon",
+                "padding_middle",
+                "text_parent",
+                "padding_right"
             ]
         },
-        "content_card_badge/background/outline/badgeStackPanel/paddingLeft": {
+        "content_card_badge/background/outline/badge_stack_panel/padding_left": {
             "file": "ui/store_common.json",
             "type": "panel"
         },
-        "content_card_badge/background/outline/badgeStackPanel/badgeIcon": {
+        "content_card_badge/background/outline/badge_stack_panel/badge_icon": {
             "file": "ui/store_common.json",
             "type": "image"
         },
-        "content_card_badge/background/outline/badgeStackPanel/paddingMiddle": {
+        "content_card_badge/background/outline/badge_stack_panel/padding_middle": {
             "file": "ui/store_common.json",
             "type": "panel"
         },
-        "content_card_badge/background/outline/badgeStackPanel/badgeText": {
+        "content_card_badge/background/outline/badge_stack_panel/text_parent": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "children": [
+                "badge_text"
+            ]
+        },
+        "content_card_badge/background/outline/badge_stack_panel/text_parent/badge_text": {
             "file": "ui/store_common.json",
             "type": "label"
         },
-        "content_card_badge/background/outline/badgeStackPanel/paddingRight": {
+        "content_card_badge/background/outline/badge_stack_panel/padding_right": {
             "file": "ui/store_common.json",
             "type": "panel"
         },
-        "content_card_badge/rightTail": {
+        "content_card_badge/right_tail": {
             "file": "ui/store_common.json",
             "type": "image",
             "extend": {
@@ -113545,6 +109477,22 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
+        "audio_icon": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "store_offer_type_icon",
+                "namespace": "common_store"
+            }
+        },
+        "audio_small_icon": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "store_offer_type_icon",
+                "namespace": "common_store"
+            }
+        },
         "realms_plus_icon": {
             "file": "ui/store_common.json",
             "type": "image",
@@ -113678,6 +109626,30 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "addon_pack_small_icon_with_buffer/small_padding_panel": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "small_padding_panel",
+                "namespace": "common_store"
+            }
+        },
+        "audio_small_icon_with_buffer": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "children": [
+                "audio_small_icon",
+                "small_padding_panel"
+            ]
+        },
+        "audio_small_icon_with_buffer/audio_small_icon": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "audio_small_icon",
+                "namespace": "common_store"
+            }
+        },
+        "audio_small_icon_with_buffer/small_padding_panel": {
             "file": "ui/store_common.json",
             "type": "panel",
             "extend": {
@@ -114127,6 +110099,46 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/store_common.json",
             "type": "panel"
         },
+        "redeem_button_stack": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "children": [
+                "padding0",
+                "redeem_button_offset_panel",
+                "padding1"
+            ]
+        },
+        "redeem_button_stack/padding0": {
+            "file": "ui/store_common.json",
+            "type": "panel"
+        },
+        "redeem_button_stack/redeem_button_offset_panel": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "children": [
+                "redeem_button"
+            ]
+        },
+        "redeem_button_stack/redeem_button_offset_panel/redeem_button": {
+            "file": "ui/store_common.json",
+            "type": "button",
+            "extend": {
+                "name": "redeem_button",
+                "namespace": "common_store"
+            }
+        },
+        "redeem_button_stack/padding1": {
+            "file": "ui/store_common.json",
+            "type": "panel"
+        },
+        "redeem_button": {
+            "file": "ui/store_common.json",
+            "type": "button",
+            "extend": {
+                "name": "light_text_form_fitting_button",
+                "namespace": "common_buttons"
+            }
+        },
         "sdl_store_header_with_coins": {
             "file": "ui/store_common.json",
             "type": "panel",
@@ -114172,7 +110184,8 @@ export const vanilladefs: VanillaDefs = {
                 "padding4",
                 "status_and_coins",
                 "padding5",
-                "search_header_stack"
+                "search_header_stack",
+                "redeem_button_stack"
             ]
         },
         "top_bar_with_coins_panel/top_bar/title_stack_panel/padding1": {
@@ -114224,6 +110237,14 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "extend": {
                 "name": "search_header_stack",
+                "namespace": "common_store"
+            }
+        },
+        "top_bar_with_coins_panel/top_bar/title_stack_panel/redeem_button_stack": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "redeem_button_stack",
                 "namespace": "common_store"
             }
         },
@@ -115532,11 +111553,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_row_l2_panel/centering_panel/l2_featured_stack/featured_item_1": {
             "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_offer_grid_item",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "hero_row_l2_panel/centering_panel/l2_featured_stack/padding_1": {
             "file": "ui/store_common.json",
@@ -115544,11 +111561,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_row_l2_panel/centering_panel/l2_featured_stack/featured_item_2": {
             "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_offer_grid_item",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "hero_row_l2_panel/centering_panel/l2_featured_stack/padding_2": {
             "file": "ui/store_common.json",
@@ -115556,11 +111569,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_row_l2_panel/centering_panel/l2_featured_stack/featured_item_3": {
             "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_offer_grid_item",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "hero_row_l2_panel/centering_panel/l2_featured_stack/padding_3": {
             "file": "ui/store_common.json",
@@ -115685,6 +111694,14 @@ export const vanilladefs: VanillaDefs = {
         },
         "blade_offer_description_details": {
             "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "content_card_offer_info",
+                "namespace": "common_store"
+            }
+        },
+        "blade_offer_description_details_OLD": {
+            "file": "ui/store_common.json",
             "type": "stack_panel",
             "children": [
                 "blade_title_stack",
@@ -115694,14 +111711,14 @@ export const vanilladefs: VanillaDefs = {
                 "blade_offer_description_padding_3"
             ]
         },
-        "blade_offer_description_details/blade_title_stack": {
+        "blade_offer_description_details_OLD/blade_title_stack": {
             "file": "ui/store_common.json",
             "type": "stack_panel",
             "children": [
                 "blade_title"
             ]
         },
-        "blade_offer_description_details/blade_title_stack/blade_title": {
+        "blade_offer_description_details_OLD/blade_title_stack/blade_title": {
             "file": "ui/store_common.json",
             "type": "label",
             "extend": {
@@ -115709,7 +111726,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/blade_offer_creator_label": {
+        "blade_offer_description_details_OLD/blade_offer_creator_label": {
             "file": "ui/store_common.json",
             "type": "stack_panel",
             "extend": {
@@ -115717,11 +111734,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/blade_offer_description_padding_2": {
+        "blade_offer_description_details_OLD/blade_offer_description_padding_2": {
             "file": "ui/store_common.json",
             "type": "panel"
         },
-        "blade_offer_description_details/ratings_and_coins": {
+        "blade_offer_description_details_OLD/ratings_and_coins": {
             "file": "ui/store_common.json",
             "type": "stack_panel",
             "children": [
@@ -115735,7 +111752,7 @@ export const vanilladefs: VanillaDefs = {
                 "price_panel_padding_right"
             ]
         },
-        "blade_offer_description_details/ratings_and_coins/subscription_panel": {
+        "blade_offer_description_details_OLD/ratings_and_coins/subscription_panel": {
             "file": "ui/store_common.json",
             "type": "panel",
             "extend": {
@@ -115743,14 +111760,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/ratings_and_coins/blade_sales_markdown_percentage_panel": {
+        "blade_offer_description_details_OLD/ratings_and_coins/blade_sales_markdown_percentage_panel": {
             "file": "ui/store_common.json",
             "type": "panel",
             "children": [
                 "blade_markdown_background"
             ]
         },
-        "blade_offer_description_details/ratings_and_coins/blade_sales_markdown_percentage_panel/blade_markdown_background": {
+        "blade_offer_description_details_OLD/ratings_and_coins/blade_sales_markdown_percentage_panel/blade_markdown_background": {
             "file": "ui/store_common.json",
             "type": "stack_panel",
             "extend": {
@@ -115758,14 +111775,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/ratings_and_coins/ratings_panel": {
+        "blade_offer_description_details_OLD/ratings_and_coins/ratings_panel": {
             "file": "ui/store_common.json",
             "type": "panel",
             "children": [
                 "blade_ratings"
             ]
         },
-        "blade_offer_description_details/ratings_and_coins/ratings_panel/blade_ratings": {
+        "blade_offer_description_details_OLD/ratings_and_coins/ratings_panel/blade_ratings": {
             "file": "ui/store_common.json",
             "type": "panel",
             "extend": {
@@ -115773,7 +111790,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/ratings_and_coins/blade_rating_count_panel": {
+        "blade_offer_description_details_OLD/ratings_and_coins/blade_rating_count_panel": {
             "file": "ui/store_common.json",
             "type": "panel",
             "extend": {
@@ -115781,11 +111798,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/ratings_and_coins/fill_padding": {
+        "blade_offer_description_details_OLD/ratings_and_coins/fill_padding": {
             "file": "ui/store_common.json",
             "type": "panel"
         },
-        "blade_offer_description_details/ratings_and_coins/blade_offer_price_markdown_panel": {
+        "blade_offer_description_details_OLD/ratings_and_coins/blade_offer_price_markdown_panel": {
             "file": "ui/store_common.json",
             "type": "panel",
             "extend": {
@@ -115793,14 +111810,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/ratings_and_coins/price_panel": {
+        "blade_offer_description_details_OLD/ratings_and_coins/price_panel": {
             "file": "ui/store_common.json",
             "type": "panel",
             "children": [
                 "price"
             ]
         },
-        "blade_offer_description_details/ratings_and_coins/price_panel/price": {
+        "blade_offer_description_details_OLD/ratings_and_coins/price_panel/price": {
             "file": "ui/store_common.json",
             "type": "stack_panel",
             "extend": {
@@ -115808,11 +111825,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "blade_offer_description_details/ratings_and_coins/price_panel_padding_right": {
+        "blade_offer_description_details_OLD/ratings_and_coins/price_panel_padding_right": {
             "file": "ui/store_common.json",
             "type": "panel"
         },
-        "blade_offer_description_details/blade_offer_description_padding_3": {
+        "blade_offer_description_details_OLD/blade_offer_description_padding_3": {
             "file": "ui/store_common.json",
             "type": "panel"
         },
@@ -115850,11 +111867,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "screenshots_and_offer_details_panel/blade_offer_description_area/hero_blade_offer_description_details": {
             "file": "ui/store_common.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "blade_offer_description_details",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "blade_row_featured_panel": {
             "file": "ui/store_common.json",
@@ -115892,14 +111905,81 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/store_common.json",
             "type": "panel",
             "children": [
-                "blade_row_transparent_button"
+                "blade_row_featured_panel",
+                "offer_button"
             ]
         },
-        "hero_blade_row_panel/blade_row_transparent_button": {
+        "hero_blade_row_panel/blade_row_featured_panel": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "blade_row_featured_panel",
+                "namespace": "common_store"
+            }
+        },
+        "hero_blade_row_panel/offer_button": {
             "file": "ui/store_common.json",
             "type": "button",
             "extend": {
-                "name": "transparent_content_button",
+                "name": "store_offer_grid_button",
+                "namespace": "common_store"
+            }
+        },
+        "hero_row_featured_stack": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "children": [
+                "hero_offer",
+                "padding_0",
+                "hero_offer_grid"
+            ]
+        },
+        "hero_row_featured_stack/hero_offer": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item_hero",
+                "namespace": "common_store"
+            }
+        },
+        "hero_row_featured_stack/padding_0": {
+            "file": "ui/store_common.json",
+            "type": "panel"
+        },
+        "hero_row_featured_stack/hero_offer_grid": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "hero_offer_grid",
+                "namespace": "common_store"
+            }
+        },
+        "hero_row_featured_stack_OLD": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "children": [
+                "hero_offer",
+                "padding_0",
+                "hero_offer_grid"
+            ]
+        },
+        "hero_row_featured_stack_OLD/hero_offer": {
+            "file": "ui/store_common.json",
+            "type": "button",
+            "extend": {
+                "name": "single_image_with_border_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "hero_row_featured_stack_OLD/padding_0": {
+            "file": "ui/store_common.json",
+            "type": "panel"
+        },
+        "hero_row_featured_stack_OLD/hero_offer_grid": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "hero_offer_grid",
                 "namespace": "common_store"
             }
         },
@@ -115930,32 +112010,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_row_panel/centering_panel/featured_stack": {
             "file": "ui/store_common.json",
-            "type": "stack_panel",
-            "children": [
-                "hero_offer",
-                "padding_0",
-                "hero_offer_grid"
-            ]
-        },
-        "hero_row_panel/centering_panel/featured_stack/hero_offer": {
-            "file": "ui/store_common.json",
-            "type": "button",
-            "extend": {
-                "name": "single_image_with_border_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "hero_row_panel/centering_panel/featured_stack/padding_0": {
-            "file": "ui/store_common.json",
-            "type": "panel"
-        },
-        "hero_row_panel/centering_panel/featured_stack/hero_offer_grid": {
-            "file": "ui/store_common.json",
-            "type": "stack_panel",
-            "extend": {
-                "name": "hero_offer_grid",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "hero_row_panel/padding_0": {
             "file": "ui/store_common.json",
@@ -116281,11 +112336,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_offer_grid/row_1/offer_1": {
             "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_offer_grid_item",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "hero_offer_grid/row_1/padding_0": {
             "file": "ui/store_common.json",
@@ -116293,11 +112344,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_offer_grid/row_1/offer_2": {
             "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_offer_grid_item",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "hero_offer_grid/padding_0": {
             "file": "ui/store_common.json",
@@ -116314,11 +112361,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_offer_grid/row_2/offer_1": {
             "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_offer_grid_item",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "hero_offer_grid/row_2/padding_0": {
             "file": "ui/store_common.json",
@@ -116326,11 +112369,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "hero_offer_grid/row_2/offer_2": {
             "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "store_offer_grid_item",
-                "namespace": "common_store"
-            }
+            "type": "unknown"
         },
         "offer_download_progress": {
             "file": "ui/store_common.json",
@@ -116467,6 +112506,21 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "vertical_offer_content/offer_item": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item_narrow",
+                "namespace": "common_store"
+            }
+        },
+        "vertical_offer_content_OLD": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "children": [
+                "offer_item"
+            ]
+        },
+        "vertical_offer_content_OLD/offer_item": {
             "file": "ui/store_common.json",
             "type": "panel",
             "extend": {
@@ -117053,6 +113107,352 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/store_common.json",
             "type": "label"
         },
+        "offer_info_priority_icon_parent": {
+            "file": "ui/store_common.json",
+            "type": "panel"
+        },
+        "offer_info_icon_without_priority": {
+            "file": "ui/store_common.json",
+            "type": "image"
+        },
+        "offer_info_icon_base": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_priority_icon_parent",
+                "namespace": "common_store"
+            },
+            "children": [
+                "icon"
+            ]
+        },
+        "offer_info_icon_base/icon": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "offer_info_icon_without_priority",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_coin": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_realms": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_mashup": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_addon": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_resource_pack": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_skin_pack": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_world": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_icon_audio": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_icon_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_text_base": {
+            "file": "ui/store_common.json",
+            "type": "label"
+        },
+        "offer_info_text_container": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "children": [
+                "text"
+            ]
+        },
+        "offer_info_text_container/text": {
+            "file": "ui/store_common.json",
+            "type": "label",
+            "extend": {
+                "name": "offer_info_text_base",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_text_title": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_text_container",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_text_creator": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_text_container",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_text_ownership": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_text_container",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_text_price": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_text_container",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_text_price_full": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_text_container",
+                "namespace": "common_store"
+            },
+            "children": [
+                "text"
+            ]
+        },
+        "offer_info_text_price_full/text": {
+            "file": "ui/store_common.json",
+            "type": "label",
+            "extend": {
+                "name": "offer_info_text_base",
+                "namespace": "common_store"
+            },
+            "children": [
+                "strike"
+            ]
+        },
+        "offer_info_text_price_full/text/strike": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "text_strike_through",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_fill": {
+            "file": "ui/store_common.json",
+            "type": "panel"
+        },
+        "offer_info_ratings": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "children": [
+                "rating_icon",
+                "pad_1",
+                "rating_text"
+            ]
+        },
+        "offer_info_ratings/rating_icon": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "offer_info_icon_without_priority",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_ratings/pad_1": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "horizontal_padding_2px",
+                "namespace": "common"
+            }
+        },
+        "offer_info_ratings/rating_text": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_info_text_container",
+                "namespace": "common_store"
+            }
+        },
+        "offer_info_column_factory": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel"
+        },
+        "offer_info_row_factory": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel"
+        },
+        "content_card_offer_info": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "children": [
+                "rows"
+            ]
+        },
+        "content_card_offer_info/rows": {
+            "file": "ui/store_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "offer_info_row_factory",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "store_description_background",
+                "namespace": "common_store"
+            },
+            "children": [
+                "content_card_offer_item_inset",
+                "frame",
+                "offer_button"
+            ]
+        },
+        "content_card_offer_item/content_card_offer_item_inset": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "children": [
+                "key_art",
+                "progress_loading",
+                "progress",
+                "offer_info"
+            ]
+        },
+        "content_card_offer_item/content_card_offer_item_inset/key_art": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "store_offer_key_art",
+                "namespace": "common_store"
+            },
+            "children": [
+                "badge_overlay_panel"
+            ]
+        },
+        "content_card_offer_item/content_card_offer_item_inset/key_art/badge_overlay_panel": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "badge_overlay_panel",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item/content_card_offer_item_inset/progress_loading": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "progress_loading",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item/content_card_offer_item_inset/progress": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "offer_download_progress",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item/content_card_offer_item_inset/offer_info": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "extend": {
+                "name": "content_card_offer_info",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item/frame": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "square_image_border_white",
+                "namespace": "common"
+            }
+        },
+        "content_card_offer_item/offer_button": {
+            "file": "ui/store_common.json",
+            "type": "button",
+            "extend": {
+                "name": "store_offer_grid_button",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item_standard": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item_hero": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item_small": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item",
+                "namespace": "common_store"
+            }
+        },
+        "content_card_offer_item_narrow": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item",
+                "namespace": "common_store"
+            }
+        },
         "store_offer_grid_item": {
             "file": "ui/store_common.json",
             "type": "panel",
@@ -117080,8 +113480,7 @@ export const vanilladefs: VanillaDefs = {
             },
             "children": [
                 "key_art_frame",
-                "csb_plus_expiration_banner",
-                "badge_overlay_panel"
+                "csb_plus_expiration_banner"
             ]
         },
         "store_offer_grid_item/frame/key_art/key_art_frame": {
@@ -117097,14 +113496,6 @@ export const vanilladefs: VanillaDefs = {
             "type": "panel",
             "extend": {
                 "name": "csb_expiration",
-                "namespace": "common_store"
-            }
-        },
-        "store_offer_grid_item/frame/key_art/badge_overlay_panel": {
-            "file": "ui/store_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "badge_overlay_panel",
                 "namespace": "common_store"
             }
         },
@@ -117417,6 +113808,21 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "generic_store_row_offer_panel/generic_store_offer": {
+            "file": "ui/store_common.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item_standard",
+                "namespace": "common_store"
+            }
+        },
+        "generic_store_row_offer_panel_OLD": {
+            "file": "ui/store_common.json",
+            "type": "panel",
+            "children": [
+                "generic_store_offer"
+            ]
+        },
+        "generic_store_row_offer_panel_OLD/generic_store_offer": {
             "file": "ui/store_common.json",
             "type": "panel",
             "extend": {
@@ -118839,7 +115245,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "character_creator_sdl_section": {
             "file": "ui/store_data_driven_screen.json",
-            "type": "stack_panel",
+            "type": "panel",
             "children": [
                 "sdl_section"
             ]
@@ -118877,7 +115283,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "character_creator_panel/character_creator_sdl_portion": {
             "file": "ui/store_data_driven_screen.json",
-            "type": "stack_panel",
+            "type": "panel",
             "extend": {
                 "name": "character_creator_sdl_section",
                 "namespace": "store_layout"
@@ -118909,7 +115315,7 @@ export const vanilladefs: VanillaDefs = {
         },
         "character_creator_screen_layout": {
             "file": "ui/store_data_driven_screen.json",
-            "type": "panel",
+            "type": "image",
             "children": [
                 "character_creator_panel"
             ]
@@ -119361,6 +115767,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "store_layout"
             }
         },
+        "edu_skin_picker_screen": {
+            "file": "ui/store_data_driven_screen.json",
+            "type": "screen",
+            "extend": {
+                "name": "skin_selector_screen",
+                "namespace": "store_layout"
+            }
+        },
         "store_data_driven_modal_one_button_screen": {
             "file": "ui/store_data_driven_screen.json",
             "type": "screen",
@@ -119578,6 +115992,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "stack_panel",
             "children": [
                 "addon_packs_filter",
+                "audio_filter",
                 "skin_packs_filter",
                 "texture_packs_filter",
                 "worlds_template_filter_panel",
@@ -119585,6 +116000,14 @@ export const vanilladefs: VanillaDefs = {
             ]
         },
         "pack_type_sub_menu_panel/pack_type_sub_menu/addon_packs_filter": {
+            "file": "ui/store_filter_menu_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "filter_checkbox_toggle",
+                "namespace": "filter_menu"
+            }
+        },
+        "pack_type_sub_menu_panel/pack_type_sub_menu/audio_filter": {
             "file": "ui/store_filter_menu_screen.json",
             "type": "panel",
             "extend": {
@@ -121021,12 +117444,14 @@ export const vanilladefs: VanillaDefs = {
                 "divider_0",
                 "addons",
                 "divider_1",
-                "skins",
+                "audio",
                 "divider_2",
-                "worlds",
+                "skins",
                 "divider_3",
-                "textures",
+                "worlds",
                 "divider_4",
+                "textures",
+                "divider_5",
                 "mashups",
                 "bottom_pad"
             ]
@@ -121067,7 +117492,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "store_inventory"
             }
         },
-        "dropdown_box/skins": {
+        "dropdown_box/audio": {
             "file": "ui/store_inventory_screen.json",
             "type": "button",
             "extend": {
@@ -121083,7 +117508,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "store_inventory"
             }
         },
-        "dropdown_box/worlds": {
+        "dropdown_box/skins": {
             "file": "ui/store_inventory_screen.json",
             "type": "button",
             "extend": {
@@ -121099,7 +117524,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "store_inventory"
             }
         },
-        "dropdown_box/textures": {
+        "dropdown_box/worlds": {
             "file": "ui/store_inventory_screen.json",
             "type": "button",
             "extend": {
@@ -121108,6 +117533,22 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "dropdown_box/divider_4": {
+            "file": "ui/store_inventory_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "divider_panel",
+                "namespace": "store_inventory"
+            }
+        },
+        "dropdown_box/textures": {
+            "file": "ui/store_inventory_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "category_panel_button",
+                "namespace": "store_inventory"
+            }
+        },
+        "dropdown_box/divider_5": {
             "file": "ui/store_inventory_screen.json",
             "type": "stack_panel",
             "extend": {
@@ -121518,10 +117959,25 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
+                "item"
+            ]
+        },
+        "store_offer_grid_item/item": {
+            "file": "ui/store_item_list_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "content_card_offer_item_standard",
+                "namespace": "common_store"
+            }
+        },
+        "store_offer_grid_item_OLD": {
+            "file": "ui/store_item_list_screen.json",
+            "type": "panel",
+            "children": [
                 "frame"
             ]
         },
-        "store_offer_grid_item/frame": {
+        "store_offer_grid_item_OLD/frame": {
             "file": "ui/store_item_list_screen.json",
             "type": "image",
             "extend": {
@@ -121536,7 +117992,7 @@ export const vanilladefs: VanillaDefs = {
                 "offer_button"
             ]
         },
-        "store_offer_grid_item/frame/key_art": {
+        "store_offer_grid_item_OLD/frame/key_art": {
             "file": "ui/store_item_list_screen.json",
             "type": "image",
             "extend": {
@@ -121548,7 +118004,7 @@ export const vanilladefs: VanillaDefs = {
                 "csb_expiration_banner"
             ]
         },
-        "store_offer_grid_item/frame/key_art/key_art_frame": {
+        "store_offer_grid_item_OLD/frame/key_art/key_art_frame": {
             "file": "ui/store_item_list_screen.json",
             "type": "image",
             "extend": {
@@ -121556,7 +118012,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "store_offer_grid_item/frame/key_art/csb_expiration_banner": {
+        "store_offer_grid_item_OLD/frame/key_art/csb_expiration_banner": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "extend": {
@@ -121564,7 +118020,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/progress": {
+        "store_offer_grid_item_OLD/frame/progress": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "extend": {
@@ -121572,14 +118028,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/title_label_panel": {
+        "store_offer_grid_item_OLD/frame/title_label_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
                 "durable_offer_title_label"
             ]
         },
-        "store_offer_grid_item/frame/title_label_panel/durable_offer_title_label": {
+        "store_offer_grid_item_OLD/frame/title_label_panel/durable_offer_title_label": {
             "file": "ui/store_item_list_screen.json",
             "type": "stack_panel",
             "children": [
@@ -121587,7 +118043,7 @@ export const vanilladefs: VanillaDefs = {
                 "creator_label"
             ]
         },
-        "store_offer_grid_item/frame/title_label_panel/durable_offer_title_label/title": {
+        "store_offer_grid_item_OLD/frame/title_label_panel/durable_offer_title_label/title": {
             "file": "ui/store_item_list_screen.json",
             "type": "label",
             "extend": {
@@ -121595,7 +118051,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "store_item_list"
             }
         },
-        "store_offer_grid_item/frame/title_label_panel/durable_offer_title_label/creator_label": {
+        "store_offer_grid_item_OLD/frame/title_label_panel/durable_offer_title_label/creator_label": {
             "file": "ui/store_item_list_screen.json",
             "type": "stack_panel",
             "extend": {
@@ -121603,14 +118059,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "stack_panel",
             "children": [
                 "offer_status_panel"
             ]
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "stack_panel",
             "children": [
@@ -121625,7 +118081,7 @@ export const vanilladefs: VanillaDefs = {
                 "padding_6"
             ]
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/subscription_panel": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/subscription_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "extend": {
@@ -121633,7 +118089,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/rtx_label": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/rtx_label": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "extend": {
@@ -121641,14 +118097,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/sales_markdown_percentage_panel": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/sales_markdown_percentage_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
                 "markdown_banner"
             ]
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/sales_markdown_percentage_panel/markdown_banner": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/sales_markdown_percentage_panel/markdown_banner": {
             "file": "ui/store_item_list_screen.json",
             "type": "stack_panel",
             "extend": {
@@ -121656,14 +118112,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/pack_icon_panel": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/pack_icon_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
                 "pack_icon_stack"
             ]
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/pack_icon_panel/pack_icon_stack": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/pack_icon_panel/pack_icon_stack": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "extend": {
@@ -121671,11 +118127,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/fill_markdown_panel_left": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/fill_markdown_panel_left": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel"
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/markdown_panel": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/markdown_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "extend": {
@@ -121683,11 +118139,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/padding_markdown_panel_right": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/padding_markdown_panel_right": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel"
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/offer_prompt_panel": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/offer_prompt_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "stack_panel",
             "extend": {
@@ -121695,11 +118151,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_store"
             }
         },
-        "store_offer_grid_item/frame/durable_offer_info_panel/offer_status_panel/padding_6": {
+        "store_offer_grid_item_OLD/frame/durable_offer_info_panel/offer_status_panel/padding_6": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel"
         },
-        "store_offer_grid_item/frame/offer_button": {
+        "store_offer_grid_item_OLD/frame/offer_button": {
             "file": "ui/store_item_list_screen.json",
             "type": "button",
             "extend": {
@@ -121712,21 +118168,21 @@ export const vanilladefs: VanillaDefs = {
                 "offer_status_icon"
             ]
         },
-        "store_offer_grid_item/frame/offer_button/hover": {
+        "store_offer_grid_item_OLD/frame/offer_button/hover": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
                 "key_art_size_panel"
             ]
         },
-        "store_offer_grid_item/frame/offer_button/hover/key_art_size_panel": {
+        "store_offer_grid_item_OLD/frame/offer_button/hover/key_art_size_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
                 "key_art_frame"
             ]
         },
-        "store_offer_grid_item/frame/offer_button/hover/key_art_size_panel/key_art_frame": {
+        "store_offer_grid_item_OLD/frame/offer_button/hover/key_art_size_panel/key_art_frame": {
             "file": "ui/store_item_list_screen.json",
             "type": "image",
             "extend": {
@@ -121734,21 +118190,21 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "store_offer_grid_item/frame/offer_button/pressed": {
+        "store_offer_grid_item_OLD/frame/offer_button/pressed": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
                 "key_art_size_panel"
             ]
         },
-        "store_offer_grid_item/frame/offer_button/pressed/key_art_size_panel": {
+        "store_offer_grid_item_OLD/frame/offer_button/pressed/key_art_size_panel": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "children": [
                 "key_art_frame"
             ]
         },
-        "store_offer_grid_item/frame/offer_button/pressed/key_art_size_panel/key_art_frame": {
+        "store_offer_grid_item_OLD/frame/offer_button/pressed/key_art_size_panel/key_art_frame": {
             "file": "ui/store_item_list_screen.json",
             "type": "image",
             "extend": {
@@ -121756,7 +118212,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "store_offer_grid_item/frame/offer_button/offer_status_icon": {
+        "store_offer_grid_item_OLD/frame/offer_button/offer_status_icon": {
             "file": "ui/store_item_list_screen.json",
             "type": "panel",
             "extend": {
@@ -121884,6 +118340,10 @@ export const vanilladefs: VanillaDefs = {
         }
     },
     "promo_timeline": {
+        "rotation_arrows": {
+            "file": "ui/store_promo_timeline_screen.json",
+            "type": "image"
+        },
         "promo_banner_factory": {
             "file": "ui/store_promo_timeline_screen.json",
             "type": "stack_panel"
@@ -124169,8 +120629,8 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/store_promo_timeline_screen.json",
             "type": "image",
             "extend": {
-                "name": "skin_rotation_arrows",
-                "namespace": "skin_picker"
+                "name": "rotation_arrows",
+                "namespace": "promo_timeline"
             }
         },
         "promo_popup_toast": {
@@ -128301,7 +124761,7 @@ export const vanilladefs: VanillaDefs = {
                 "horizontal_padding_1",
                 "recipe_unlocked_icon",
                 "horizontal_padding_2",
-                "label_panel",
+                "panel",
                 "horizontal_padding_3"
             ]
         },
@@ -128321,20 +124781,33 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/toast_screen.json",
             "type": "panel"
         },
-        "recipe_unlocked_popup/input_panel/label_panel/label_panel": {
+        "recipe_unlocked_popup/input_panel/label_panel/panel": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "extender",
+                "label_panel"
+            ]
+        },
+        "recipe_unlocked_popup/input_panel/label_panel/panel/extender": {
+            "file": "ui/toast_screen.json",
+            "type": "label"
+        },
+        "recipe_unlocked_popup/input_panel/label_panel/panel/label_panel": {
             "file": "ui/toast_screen.json",
             "type": "stack_panel",
             "children": [
                 "padding_vertical_1",
                 "label",
+                "title",
                 "padding_vertical_2"
             ]
         },
-        "recipe_unlocked_popup/input_panel/label_panel/label_panel/padding_vertical_1": {
+        "recipe_unlocked_popup/input_panel/label_panel/panel/label_panel/padding_vertical_1": {
             "file": "ui/toast_screen.json",
             "type": "panel"
         },
-        "recipe_unlocked_popup/input_panel/label_panel/label_panel/label": {
+        "recipe_unlocked_popup/input_panel/label_panel/panel/label_panel/label": {
             "file": "ui/toast_screen.json",
             "type": "label",
             "extend": {
@@ -128342,7 +124815,11 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "toast_screen"
             }
         },
-        "recipe_unlocked_popup/input_panel/label_panel/label_panel/padding_vertical_2": {
+        "recipe_unlocked_popup/input_panel/label_panel/panel/label_panel/title": {
+            "file": "ui/toast_screen.json",
+            "type": "label"
+        },
+        "recipe_unlocked_popup/input_panel/label_panel/panel/label_panel/padding_vertical_2": {
             "file": "ui/toast_screen.json",
             "type": "panel"
         },
@@ -128598,28 +125075,51 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/toast_screen.json",
             "type": "image"
         },
+        "popup_button_input_hint": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "gamepad_icon_glyph",
+                "keyboard_icon_glyph"
+            ]
+        },
+        "popup_button_input_hint/gamepad_icon_glyph": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "game_tip_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "popup_button_input_hint/keyboard_icon_glyph": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "keyboard_helper_keys",
+                "namespace": "common"
+            }
+        },
         "progress_button_content": {
             "file": "ui/toast_screen.json",
             "type": "stack_panel",
             "children": [
-                "gamepad_icon_glyph",
-                "spacer",
-                "progress_button_label"
+                "front_spacer",
+                "text_wrapper",
+                "end_spacer"
             ]
         },
-        "progress_button_content/gamepad_icon_glyph": {
-            "file": "ui/toast_screen.json",
-            "type": "label",
-            "extend": {
-                "name": "game_tip_label",
-                "namespace": "toast_screen"
-            }
-        },
-        "progress_button_content/spacer": {
+        "progress_button_content/front_spacer": {
             "file": "ui/toast_screen.json",
             "type": "panel"
         },
-        "progress_button_content/progress_button_label": {
+        "progress_button_content/text_wrapper": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "progress_button_label"
+            ]
+        },
+        "progress_button_content/text_wrapper/progress_button_label": {
             "file": "ui/toast_screen.json",
             "type": "label",
             "extend": {
@@ -128627,59 +125127,27 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "toast_screen"
             }
         },
-        "progress_popup": {
+        "progress_button_content/end_spacer": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_popup_base": {
             "file": "ui/toast_screen.json",
             "type": "input_panel",
             "extend": {
                 "name": "input_panel",
                 "namespace": "common"
-            },
+            }
+        },
+        "matchmaking_input_hint": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
             "children": [
-                "background",
-                "popup_content"
+                "gamepad_icon_glyph",
+                "keyboard_icon_glyph"
             ]
         },
-        "progress_popup/background": {
-            "file": "ui/toast_screen.json",
-            "type": "image"
-        },
-        "progress_popup/popup_content": {
-            "file": "ui/toast_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "progress_toast_image",
-                "profilepicture",
-                "text_padding",
-                "progress_content_vertical_panel",
-                "divider_padding",
-                "divider_image",
-                "popup_decline_button",
-                "end_padding"
-            ]
-        },
-        "progress_popup/popup_content/progress_toast_image": {
-            "file": "ui/toast_screen.json",
-            "type": "image"
-        },
-        "progress_popup/popup_content/profilepicture": {
-            "file": "ui/toast_screen.json",
-            "type": "custom"
-        },
-        "progress_popup/popup_content/text_padding": {
-            "file": "ui/toast_screen.json",
-            "type": "panel"
-        },
-        "progress_popup/popup_content/progress_content_vertical_panel": {
-            "file": "ui/toast_screen.json",
-            "type": "stack_panel",
-            "children": [
-                "title_text_label",
-                "subtext",
-                "stacked_progress_bar",
-                "end_progress_padding"
-            ]
-        },
-        "progress_popup/popup_content/progress_content_vertical_panel/title_text_label": {
+        "matchmaking_input_hint/gamepad_icon_glyph": {
             "file": "ui/toast_screen.json",
             "type": "label",
             "extend": {
@@ -128687,7 +125155,88 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "toast_screen"
             }
         },
-        "progress_popup/popup_content/progress_content_vertical_panel/subtext": {
+        "matchmaking_input_hint/keyboard_icon_glyph": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "keyboard_helper_keys",
+                "namespace": "common"
+            }
+        },
+        "matchmaking_non_touch_popup": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "background",
+                "matchmaking_content"
+            ]
+        },
+        "matchmaking_non_touch_popup/background": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "matchmaking_non_touch_popup/matchmaking_content": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "input_hint",
+                "divider",
+                "queue_content_wrapper"
+            ]
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/input_hint": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "matchmaking_input_hint",
+                "namespace": "toast_screen"
+            }
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/divider": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/queue_content_wrapper": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "queue_content"
+            ]
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/queue_content_wrapper/queue_content": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "title_text_label",
+                "timer_row"
+            ]
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/queue_content_wrapper/queue_content/title_text_label": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "game_tip_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/queue_content_wrapper/queue_content/timer_row": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "timer_icon",
+                "timer_padding",
+                "timer_text"
+            ]
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/queue_content_wrapper/queue_content/timer_row/timer_icon": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/queue_content_wrapper/queue_content/timer_row/timer_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "matchmaking_non_touch_popup/matchmaking_content/queue_content_wrapper/queue_content/timer_row/timer_text": {
             "file": "ui/toast_screen.json",
             "type": "label",
             "extend": {
@@ -128695,39 +125244,75 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "toast_screen"
             }
         },
-        "progress_popup/popup_content/progress_content_vertical_panel/stacked_progress_bar": {
+        "matchmaking_touch_collapsed_content": {
             "file": "ui/toast_screen.json",
             "type": "panel",
-            "extend": {
-                "name": "toast_progress_bar",
-                "namespace": "toast_screen"
-            }
+            "children": [
+                "content"
+            ]
         },
-        "progress_popup/popup_content/progress_content_vertical_panel/end_progress_padding": {
+        "matchmaking_touch_collapsed_content/content": {
             "file": "ui/toast_screen.json",
-            "type": "panel"
+            "type": "stack_panel",
+            "children": [
+                "timer_icon_wrapper",
+                "timer_padding",
+                "timer_text",
+                "label_padding",
+                "in_queue_text"
+            ]
         },
-        "progress_popup/popup_content/divider_padding": {
+        "matchmaking_touch_collapsed_content/content/timer_icon_wrapper": {
             "file": "ui/toast_screen.json",
-            "type": "panel"
+            "type": "panel",
+            "children": [
+                "timer_icon"
+            ]
         },
-        "progress_popup/popup_content/divider_image": {
+        "matchmaking_touch_collapsed_content/content/timer_icon_wrapper/timer_icon": {
             "file": "ui/toast_screen.json",
             "type": "image"
         },
-        "progress_popup/popup_content/popup_decline_button": {
-            "file": "ui/toast_screen.json",
-            "type": "button",
-            "extend": {
-                "name": "no_background_content_button",
-                "namespace": "common_buttons"
-            }
-        },
-        "progress_popup/popup_content/end_padding": {
+        "matchmaking_touch_collapsed_content/content/timer_padding": {
             "file": "ui/toast_screen.json",
             "type": "panel"
         },
-        "party_invite_popup": {
+        "matchmaking_touch_collapsed_content/content/timer_text": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "toast_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "matchmaking_touch_collapsed_content/content/label_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "matchmaking_touch_collapsed_content/content/in_queue_text": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "toast_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "matchmaking_touch_chevron_content": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "chevron"
+            ]
+        },
+        "matchmaking_touch_chevron_content/chevron": {
+            "file": "ui/toast_screen.json",
+            "type": "image",
+            "extend": {
+                "name": "chevron_image",
+                "namespace": "common"
+            }
+        },
+        "matchmaking_touch_expanded_popup": {
             "file": "ui/toast_screen.json",
             "type": "input_panel",
             "extend": {
@@ -128736,7 +125321,518 @@ export const vanilladefs: VanillaDefs = {
             },
             "children": [
                 "background",
-                "party_invite_content"
+                "expanded_content"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/background": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "fill"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/background/fill": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "matchmaking_touch_expanded_popup/expanded_content": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "collapse_button",
+                "divider_wrapper",
+                "details_padding",
+                "details_wrapper",
+                "exit_padding",
+                "exit_button_wrapper"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/collapse_button": {
+            "file": "ui/toast_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/divider_wrapper": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "divider"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/divider_wrapper/divider": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_wrapper": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "details"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_wrapper/details": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "destination_text",
+                "timer_row"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_wrapper/details/destination_text": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "toast_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_wrapper/details/timer_row": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "timer_icon",
+                "timer_padding",
+                "timer_text"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_wrapper/details/timer_row/timer_icon": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_wrapper/details/timer_row/timer_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/details_wrapper/details/timer_row/timer_text": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "toast_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/exit_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/exit_button_wrapper": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "children": [
+                "exit_queue_button"
+            ]
+        },
+        "matchmaking_touch_expanded_popup/expanded_content/exit_button_wrapper/exit_queue_button": {
+            "file": "ui/toast_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "light_text_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "matchmaking_popup": {
+            "file": "ui/toast_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "party_popup_base",
+                "namespace": "toast_screen"
+            },
+            "children": [
+                "non_touch_popup",
+                "touch_collapsed_button",
+                "touch_expanded_popup"
+            ]
+        },
+        "matchmaking_popup/non_touch_popup": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "matchmaking_non_touch_popup",
+                "namespace": "toast_screen"
+            }
+        },
+        "matchmaking_popup/touch_collapsed_button": {
+            "file": "ui/toast_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "dark_content_form_fitting_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "matchmaking_popup/touch_expanded_popup": {
+            "file": "ui/toast_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "matchmaking_touch_expanded_popup",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_progress": {
+            "file": "ui/toast_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "party_popup_base",
+                "namespace": "toast_screen"
+            },
+            "children": [
+                "background",
+                "popup_content",
+                "party_progress_button_input_hint"
+            ]
+        },
+        "party_progress/background": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_progress/popup_content": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "progress_toast_image",
+                "text_padding",
+                "content_vertical_panel",
+                "actionless_content_vertical_panel",
+                "divider_padding",
+                "divider_image",
+                "button_padding",
+                "popup_decline_button",
+                "end_padding"
+            ]
+        },
+        "party_progress/popup_content/progress_toast_image": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_progress/popup_content/text_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_progress/popup_content/content_vertical_panel": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "start_progress_padding",
+                "title_text_label",
+                "subtext",
+                "stacked_progress_bar",
+                "end_progress_padding"
+            ]
+        },
+        "party_progress/popup_content/content_vertical_panel/start_progress_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_progress/popup_content/content_vertical_panel/title_text_label": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "game_tip_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_progress/popup_content/content_vertical_panel/subtext": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "toast_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_progress/popup_content/content_vertical_panel/stacked_progress_bar": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "toast_progress_bar",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_progress/popup_content/content_vertical_panel/end_progress_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_progress/popup_content/actionless_content_vertical_panel": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "title_text_label",
+                "subtext",
+                "stacked_progress_bar"
+            ]
+        },
+        "party_progress/popup_content/actionless_content_vertical_panel/title_text_label": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "game_tip_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_progress/popup_content/actionless_content_vertical_panel/subtext": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "toast_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_progress/popup_content/actionless_content_vertical_panel/stacked_progress_bar": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "toast_progress_bar",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_progress/popup_content/divider_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_progress/popup_content/divider_image": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_progress/popup_content/button_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_progress/popup_content/popup_decline_button": {
+            "file": "ui/toast_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "no_background_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "party_progress/popup_content/end_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_progress/party_progress_button_input_hint": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "popup_button_input_hint",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_travel_opt_out": {
+            "file": "ui/toast_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "party_popup_base",
+                "namespace": "toast_screen"
+            },
+            "children": [
+                "background",
+                "popup_content",
+                "party_travel_opt_out_button_input_hint"
+            ]
+        },
+        "party_travel_opt_out/background": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_travel_opt_out/popup_content": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "progress_toast_image",
+                "text_padding",
+                "content_vertical_panel",
+                "divider_padding",
+                "divider_image",
+                "button_padding",
+                "popup_decline_button",
+                "end_padding"
+            ]
+        },
+        "party_travel_opt_out/popup_content/progress_toast_image": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_travel_opt_out/popup_content/text_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_out/popup_content/content_vertical_panel": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "start_progress_padding",
+                "title_text_label",
+                "stacked_progress_bar",
+                "end_progress_padding"
+            ]
+        },
+        "party_travel_opt_out/popup_content/content_vertical_panel/start_progress_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_out/popup_content/content_vertical_panel/title_text_label": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "game_tip_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_travel_opt_out/popup_content/content_vertical_panel/stacked_progress_bar": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "toast_progress_bar",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_travel_opt_out/popup_content/content_vertical_panel/end_progress_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_out/popup_content/divider_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_out/popup_content/divider_image": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_travel_opt_out/popup_content/button_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_out/popup_content/popup_decline_button": {
+            "file": "ui/toast_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "no_background_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "party_travel_opt_out/popup_content/end_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_out/party_travel_opt_out_button_input_hint": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "popup_button_input_hint",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_travel_opt_in": {
+            "file": "ui/toast_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "party_popup_base",
+                "namespace": "toast_screen"
+            },
+            "children": [
+                "background",
+                "popup_content",
+                "party_travel_opt_in_button_input_hint"
+            ]
+        },
+        "party_travel_opt_in/background": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_travel_opt_in/popup_content": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "content_vertical_panel",
+                "divider_padding",
+                "divider_image",
+                "button_padding",
+                "popup_decline_button",
+                "end_padding"
+            ]
+        },
+        "party_travel_opt_in/popup_content/content_vertical_panel": {
+            "file": "ui/toast_screen.json",
+            "type": "stack_panel",
+            "children": [
+                "title_text_label",
+                "vertical_panel_padding",
+                "subtext",
+                "end_padding"
+            ]
+        },
+        "party_travel_opt_in/popup_content/content_vertical_panel/title_text_label": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "game_tip_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_travel_opt_in/popup_content/content_vertical_panel/vertical_panel_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_in/popup_content/content_vertical_panel/subtext": {
+            "file": "ui/toast_screen.json",
+            "type": "label",
+            "extend": {
+                "name": "toast_label",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_travel_opt_in/popup_content/content_vertical_panel/end_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_in/popup_content/divider_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_in/popup_content/divider_image": {
+            "file": "ui/toast_screen.json",
+            "type": "image"
+        },
+        "party_travel_opt_in/popup_content/button_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_in/popup_content/popup_decline_button": {
+            "file": "ui/toast_screen.json",
+            "type": "button",
+            "extend": {
+                "name": "no_background_content_button",
+                "namespace": "common_buttons"
+            }
+        },
+        "party_travel_opt_in/popup_content/end_padding": {
+            "file": "ui/toast_screen.json",
+            "type": "panel"
+        },
+        "party_travel_opt_in/party_travel_opt_in_button_input_hint": {
+            "file": "ui/toast_screen.json",
+            "type": "panel",
+            "extend": {
+                "name": "popup_button_input_hint",
+                "namespace": "toast_screen"
+            }
+        },
+        "party_invite_popup": {
+            "file": "ui/toast_screen.json",
+            "type": "input_panel",
+            "extend": {
+                "name": "party_popup_base",
+                "namespace": "toast_screen"
+            },
+            "children": [
+                "background",
+                "party_invite_content",
+                "party_invite_button_input_hint"
             ]
         },
         "party_invite_popup/background": {
@@ -128813,11 +125909,11 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/toast_screen.json",
             "type": "panel"
         },
-        "party_travel_popup": {
+        "party_invite_popup/party_invite_button_input_hint": {
             "file": "ui/toast_screen.json",
-            "type": "input_panel",
+            "type": "panel",
             "extend": {
-                "name": "progress_popup",
+                "name": "popup_button_input_hint",
                 "namespace": "toast_screen"
             }
         },
@@ -128875,7 +125971,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "image_left_faq_question_body",
-                "namespace": "realmsPlus_faq"
+                "namespace": "csb_faq"
             }
         },
         "main_panel/faq_question_1_divider": {
@@ -128891,7 +125987,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "image_right_faq_question_body",
-                "namespace": "realmsPlus_faq"
+                "namespace": "csb_faq"
             }
         },
         "main_panel/faq_question_2_divider": {
@@ -128907,7 +126003,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "image_left_faq_question_body",
-                "namespace": "realmsPlus_faq"
+                "namespace": "csb_faq"
             }
         },
         "main_panel/faq_question_3_divider": {
@@ -128923,7 +126019,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "image_right_faq_question_body",
-                "namespace": "realmsPlus_faq"
+                "namespace": "csb_faq"
             }
         },
         "main_panel/faq_question_4_divider": {
@@ -128939,7 +126035,7 @@ export const vanilladefs: VanillaDefs = {
             "type": "button",
             "extend": {
                 "name": "image_left_faq_question_body",
-                "namespace": "realmsPlus_faq"
+                "namespace": "csb_faq"
             }
         },
         "scrolling_panel": {
@@ -129711,7 +126807,8 @@ export const vanilladefs: VanillaDefs = {
             "file": "ui/trade_screen_pocket.json",
             "type": "panel",
             "children": [
-                "scrolling_panel"
+                "scrolling_panel",
+                "shadow"
             ]
         },
         "inventory_content/scrolling_panel": {
@@ -129720,6 +126817,14 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "scrolling_panel",
                 "namespace": "common"
+            }
+        },
+        "inventory_content/shadow": {
+            "file": "ui/trade_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_scroll_shadow",
+                "namespace": "pocket_containers"
             }
         },
         "half_screen": {
@@ -131124,7 +128229,8 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "trade2"
             },
             "children": [
-                "item_slots_stack_panel"
+                "item_slots_stack_panel",
+                "shadow"
             ]
         },
         "trade_slots_panel/item_slots_stack_panel": {
@@ -131133,6 +128239,14 @@ export const vanilladefs: VanillaDefs = {
             "extend": {
                 "name": "item_slots_stack_panel",
                 "namespace": "trade2"
+            }
+        },
+        "trade_slots_panel/shadow": {
+            "file": "ui/trade_2_screen_pocket.json",
+            "type": "panel",
+            "extend": {
+                "name": "inventory_scroll_shadow",
+                "namespace": "pocket_containers"
             }
         },
         "trade_and_help_buttons": {
@@ -131525,7 +128639,7 @@ export const vanilladefs: VanillaDefs = {
             },
             "children": [
                 "bg",
-                "inventory_scroll_panel",
+                "inventory_panel",
                 "trade_scroll_panel"
             ]
         },
@@ -131537,12 +128651,12 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "left_panel/content/inventory_scroll_panel": {
+        "left_panel/content/inventory_panel": {
             "file": "ui/trade_2_screen_pocket.json",
-            "type": "panel",
+            "type": "stack_panel",
             "extend": {
-                "name": "inventory_scroll_panel",
-                "namespace": "trade2_pocket"
+                "name": "pocket_inventory_panel",
+                "namespace": "pocket_containers"
             }
         },
         "left_panel/content/trade_scroll_panel": {
@@ -133342,6 +130456,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
+        "text_edit_control": {
+            "file": "ui/ui_common.json",
+            "type": "edit_box",
+            "extend": {
+                "name": "text_edit_box",
+                "namespace": "common"
+            }
+        },
         "dirt_background": {
             "file": "ui/ui_common.json",
             "type": "image"
@@ -133787,6 +130909,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
+        "gamepad_helper_face_down": {
+            "file": "ui/ui_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper",
+                "namespace": "common"
+            }
+        },
         "gamepad_helper_a_14": {
             "file": "ui/ui_common.json",
             "type": "stack_panel",
@@ -133796,6 +130926,14 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "gamepad_helper_b": {
+            "file": "ui/ui_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper",
+                "namespace": "common"
+            }
+        },
+        "gamepad_helper_face_right": {
             "file": "ui/ui_common.json",
             "type": "stack_panel",
             "extend": {
@@ -133819,6 +130957,14 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
+        "gamepad_helper_face_left": {
+            "file": "ui/ui_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper",
+                "namespace": "common"
+            }
+        },
         "gamepad_helper_x_14": {
             "file": "ui/ui_common.json",
             "type": "stack_panel",
@@ -133828,6 +130974,14 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "gamepad_helper_y": {
+            "file": "ui/ui_common.json",
+            "type": "stack_panel",
+            "extend": {
+                "name": "gamepad_helper",
+                "namespace": "common"
+            }
+        },
+        "gamepad_helper_face_up": {
             "file": "ui/ui_common.json",
             "type": "stack_panel",
             "extend": {
@@ -134701,14 +131855,6 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common_toggles"
             }
         },
-        "creative_layout_toggle": {
-            "file": "ui/ui_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "layout_toggle",
-                "namespace": "common"
-            }
-        },
         "recipe_book_layout_toggle": {
             "file": "ui/ui_common.json",
             "type": "panel",
@@ -134718,22 +131864,6 @@ export const vanilladefs: VanillaDefs = {
             }
         },
         "survival_layout_toggle": {
-            "file": "ui/ui_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "layout_toggle",
-                "namespace": "common"
-            }
-        },
-        "furnace_recipe_book_layout_toggle": {
-            "file": "ui/ui_common.json",
-            "type": "panel",
-            "extend": {
-                "name": "layout_toggle",
-                "namespace": "common"
-            }
-        },
-        "furnace_survival_layout_toggle": {
             "file": "ui/ui_common.json",
             "type": "panel",
             "extend": {
@@ -138367,6 +135497,89 @@ export const vanilladefs: VanillaDefs = {
         "nested_buttons_base_definition": {
             "file": "ui/ui_edu_common.json",
             "type": "stack_panel"
+        },
+        "edit_label_and_box": {
+            "file": "ui/ui_edu_common.json",
+            "type": "stack_panel",
+            "children": [
+                "tooltip_panel",
+                "edit_box"
+            ]
+        },
+        "edit_label_and_box/tooltip_panel": {
+            "file": "ui/ui_edu_common.json",
+            "type": "unknown"
+        },
+        "edit_label_and_box/edit_box": {
+            "file": "ui/ui_edu_common.json",
+            "type": "edit_box",
+            "extend": {
+                "name": "text_edit_box",
+                "namespace": "common"
+            }
+        },
+        "game_tip_label": {
+            "file": "ui/ui_edu_common.json",
+            "type": "panel",
+            "children": [
+                "offset_wrap",
+                "focus_border"
+            ]
+        },
+        "game_tip_label/offset_wrap": {
+            "file": "ui/ui_edu_common.json",
+            "type": "stack_panel",
+            "children": [
+                "info_bulb",
+                "padding_1",
+                "label"
+            ]
+        },
+        "game_tip_label/offset_wrap/info_bulb": {
+            "file": "ui/ui_edu_common.json",
+            "type": "image"
+        },
+        "game_tip_label/offset_wrap/padding_1": {
+            "file": "ui/ui_edu_common.json",
+            "type": "panel"
+        },
+        "game_tip_label/offset_wrap/label": {
+            "file": "ui/ui_edu_common.json",
+            "type": "label"
+        },
+        "game_tip_label/focus_border": {
+            "file": "ui/ui_edu_common.json",
+            "type": "button",
+            "extend": {
+                "name": "non_interact_focus_border_button",
+                "namespace": "common"
+            }
+        },
+        "dynamic_tooltip": {
+            "file": "ui/ui_edu_common.json",
+            "type": "panel",
+            "children": [
+                "tooltip"
+            ]
+        },
+        "dynamic_tooltip/tooltip": {
+            "file": "ui/ui_edu_common.json",
+            "type": "image",
+            "extend": {
+                "name": "dynamic_tooltip_popup_with_image_and_text",
+                "namespace": "common"
+            }
+        },
+        "hoverable_label": {
+            "file": "ui/ui_edu_common.json",
+            "type": "input_panel",
+            "children": [
+                "label"
+            ]
+        },
+        "hoverable_label/label": {
+            "file": "ui/ui_edu_common.json",
+            "type": "unknown"
         }
     },
     "purchase_common": {
@@ -141072,7 +138285,7 @@ export const vanilladefs: VanillaDefs = {
                 "namespace": "common"
             }
         },
-        "button": {
+        "button_base": {
             "file": "ui/ui_friendsbutton.json",
             "type": "button",
             "extend": {
@@ -141086,21 +138299,64 @@ export const vanilladefs: VanillaDefs = {
                 "locked"
             ]
         },
-        "button/default": {
+        "button_base/default": {
             "file": "ui/ui_friendsbutton.json",
             "type": "unknown"
         },
-        "button/hover": {
+        "button_base/hover": {
             "file": "ui/ui_friendsbutton.json",
             "type": "unknown"
         },
-        "button/pressed": {
+        "button_base/pressed": {
             "file": "ui/ui_friendsbutton.json",
             "type": "unknown"
         },
-        "button/locked": {
+        "button_base/locked": {
             "file": "ui/ui_friendsbutton.json",
             "type": "unknown"
+        },
+        "social_notification_icon": {
+            "file": "ui/ui_friendsbutton.json",
+            "type": "image"
+        },
+        "social_notification_icon_panel": {
+            "file": "ui/ui_friendsbutton.json",
+            "type": "panel",
+            "children": [
+                "social_notification_icon"
+            ]
+        },
+        "social_notification_icon_panel/social_notification_icon": {
+            "file": "ui/ui_friendsbutton.json",
+            "type": "image",
+            "extend": {
+                "name": "social_notification_icon",
+                "namespace": "friendsbutton"
+            }
+        },
+        "button_panel": {
+            "file": "ui/ui_friendsbutton.json",
+            "type": "panel",
+            "children": [
+                "button",
+                "badge"
+            ]
+        },
+        "button_panel/button": {
+            "file": "ui/ui_friendsbutton.json",
+            "type": "button",
+            "extend": {
+                "name": "button_base",
+                "namespace": "friendsbutton"
+            }
+        },
+        "button_panel/badge": {
+            "file": "ui/ui_friendsbutton.json",
+            "type": "panel",
+            "extend": {
+                "name": "social_notification_icon_panel",
+                "namespace": "friendsbutton"
+            }
         },
         "social_factory_stackpanel_default": {
             "file": "ui/ui_friendsbutton.json",
