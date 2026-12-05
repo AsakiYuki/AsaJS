@@ -290,7 +290,7 @@ export class ModifyUI<T extends Type = Type.PANEL, S extends string = string> ex
 			array_name: ArrayName.CONTROLS,
 			operation: Operation.INSERT_BACK,
 			value: {
-				[`${name}${child}`]: properties || {},
+				[`${name}${child}`]: FormatProperties(properties || {}),
 			},
 		})
 	}
@@ -308,7 +308,7 @@ export class ModifyUI<T extends Type = Type.PANEL, S extends string = string> ex
 			operation: Operation.INSERT_FRONT,
 			value: [
 				{
-					[`${name}${child}`]: properties || {},
+					[`${name}${child}`]: FormatProperties(properties || {}),
 				},
 			],
 		})
@@ -328,7 +328,7 @@ export class ModifyUI<T extends Type = Type.PANEL, S extends string = string> ex
 			operation: Operation.INSERT_AFTER,
 			control_name: where!,
 			value: {
-				[`${name}${child}`]: properties || {},
+				[`${name}${child}`]: FormatProperties(properties || {}),
 			},
 		})
 	}
@@ -347,7 +347,7 @@ export class ModifyUI<T extends Type = Type.PANEL, S extends string = string> ex
 			operation: Operation.INSERT_BEFORE,
 			control_name: where!,
 			value: {
-				[`${name}${child}`]: properties || {},
+				[`${name}${child}`]: FormatProperties(properties || {}),
 			},
 		})
 	}
@@ -365,7 +365,7 @@ export class ModifyUI<T extends Type = Type.PANEL, S extends string = string> ex
 			array_name: ArrayName.CONTROLS,
 			operation: Operation.REPLACE,
 			control_name: where!,
-			value: properties || {},
+			value: FormatProperties(properties || {}),
 		})
 	}
 
