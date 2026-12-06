@@ -1,0 +1,46 @@
+# Copies docs/ into the website repo (src/content/asajs) whenever docs change on main.
+# The website deploys from its own main, so the push below publishes the new docs.
+# Needs the secret WEBSITE_PAT: a fine-grained token with "Contents: read and write" on AsakiYuki/Website.
+name: Sync docs to website
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/sync-docs.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-docs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: AsakiYuki/Website
+          ref: main
+          token: ${{ secrets.WEBSITE_PAT }}
+          path: website
+
+      - name: Copy docs
+        run: |
+          test -f docs/index.md  # guard: never --delete against a broken checkout
+          rsync -a --delete docs/ website/src/content/asajs/
+
+      - name: Commit and push
+        working-directory: website
+        run: |
+          git add -A src/content/asajs
+          if git diff --cached --quiet; then echo "docs already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs(asajs): sync from AsaJS@${GITHUB_SHA::7}"
+          git pull --rebase origin main
+          git push origin main
