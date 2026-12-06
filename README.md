@@ -40,9 +40,9 @@ const label = Label({
 Modify("start", "start_screen_content").insertChild(label)
 ```
 
-<!-- ## 📚 Documentation
+## 📚 Documentation
 
-Detailed guides and API references are available at: 👉 https://asajs.asakiyuki.com/ -->
+Guides and API reference live in [`docs/`](./docs/index.md).
 
 ## 🤝 Contributing
 
