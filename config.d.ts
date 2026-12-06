@@ -1,4 +1,4 @@
-import { Variable } from "./src/types/properties/value.ts"
+import { Variable } from "./src/types/properties/value.js"
 
 export interface RetBindingValue {
 	generate_bindings?: Array<{ source_property_name: string; target_property_name: string }>

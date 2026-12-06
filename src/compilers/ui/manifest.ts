@@ -1,17 +1,17 @@
 import { config } from "../Configuration.js"
 import { getUUID } from "./linker.js"
 
-export const version = config.packinfo?.version || [4, 0, 1]
+export const version: [number, number, number] = config.packinfo?.version || [4, 0, 1]
 
 export async function genManifest() {
-	const [uuid1, uuid2] = await getUUID()
+	const [headerUuid, moduleUuid] = await getUUID()
 	return JSON.stringify({
 		format_version: 2,
 		header: {
 			name: config.packinfo?.name || "AsaJS",
 			description:
 				config.packinfo?.description || "Create your Minecraft JSON-UI resource packs using JavaScript.",
-			uuid: uuid1,
+			uuid: headerUuid,
 			version,
 			min_engine_version: [1, 21, 80],
 		},
@@ -19,8 +19,8 @@ export async function genManifest() {
 			{
 				description: "This resource pack generate by AsaJS.",
 				type: "resources",
-				uuid: uuid2,
-				version: version,
+				uuid: moduleUuid,
+				version,
 			},
 		],
 		subpacks: config.packinfo?.subpacks,

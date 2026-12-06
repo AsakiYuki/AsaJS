@@ -1,15 +1,26 @@
-import JSONC from "jsonc-parser"
-import fsp from "fs/promises"
 import fs from "fs"
+import fsp from "fs/promises"
+import path from "path"
+import JSONC from "jsonc-parser"
 
-if (!fs.existsSync("cache")) fs.mkdirSync("cache")
+const CACHE_ROOT = path.resolve("cache")
+fs.mkdirSync(CACHE_ROOT, { recursive: true })
+
+function resolveCachePath(file: string): string {
+	const resolved = path.resolve(CACHE_ROOT, file)
+	const rel = path.relative(CACHE_ROOT, resolved)
+	if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+		throw new Error(`Cache path escapes cache directory: '${file}'`)
+	}
+	return resolved
+}
 
 export const Github = {
-	readFile: async (user: string, repo: string, branches: string, path: string) => {
+	readFile: async (user: string, repo: string, branch: string, filePath: string) => {
 		try {
-			return fetch(`https://raw.githubusercontent.com/${user}/${repo}/refs/heads/${branches}/${path}`).then(res =>
-				res.text(),
-			)
+			const res = await fetch(`https://raw.githubusercontent.com/${user}/${repo}/refs/heads/${branch}/${filePath}`)
+			if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${filePath}`)
+			return await res.text()
 		} catch (error) {
 			console.error(error)
 			process.exit(1)
@@ -18,24 +29,20 @@ export const Github = {
 }
 
 export const PFFS = {
-	// Sync
 	readFile: (file: string) => {
 		try {
-			return fs.readFileSync(`cache/${file}`, "utf-8")
+			return fs.readFileSync(resolveCachePath(file), "utf-8")
 		} catch (error) {
 			console.error(error)
 			process.exit(1)
 		}
 	},
 
-	writeFile: (file: string, data: string) => {
+	writeFile: async (file: string, data: string) => {
 		try {
-			file.split("/").reduce((a, b) => {
-				if (!fs.existsSync("cache/" + a)) fs.mkdirSync("cache/" + a)
-				return `${a}/${b}`
-			})
-
-			return fsp.writeFile(`cache/${file}`, data)
+			const fullPath = resolveCachePath(file)
+			await fsp.mkdir(path.dirname(fullPath), { recursive: true })
+			await fsp.writeFile(fullPath, data, "utf-8")
 		} catch (error) {
 			console.error(error)
 			process.exit(1)
@@ -51,12 +58,5 @@ export const PFFS = {
 		}
 	},
 
-	writeFileJSON: (file: string, data: object) => {
-		try {
-			return PFFS.writeFile(file, JSON.stringify(data))
-		} catch (error) {
-			console.error(error)
-			process.exit(1)
-		}
-	},
+	writeFileJSON: (file: string, data: object) => PFFS.writeFile(file, JSON.stringify(data)),
 }

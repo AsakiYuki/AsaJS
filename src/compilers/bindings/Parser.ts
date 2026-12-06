@@ -1,17 +1,22 @@
-import { Expression, GenBinding, Token, TokenKind, TSToken, TSTokenKind } from "./types.js"
+import { RandomBindingString } from "../../components/Utils.js"
 import { BindingType } from "../../types/enums/BindingType.js"
 import { BindingItem } from "../../types/properties/value.js"
+import { isHasBinding } from "./Checker.js"
 import { FunctionMap } from "./Function.js"
 import { Lexer } from "./Lexer.js"
-import { RandomBindingString } from "../../components/Utils.js"
-import { isHasBinding } from "./Checker.js"
+import { Expression, GenBinding, Token, TokenKind, TSToken, TSTokenKind } from "./types.js"
+
+const COMPARISON_OPS = new Set(["==", ">", "<", ">=", "<=", "!="])
+const ADDITIVE_OPS = new Set(["+", "-"])
+const MULTIPLICATIVE_OPS = new Set(["*", "/", "%"])
+const MAX_PARSE_DEPTH = 128
 
 export class Parser {
-	position: number = 0
-
+	position = 0
 	genBindings: GenBinding[] = []
 	output: Expression
 	tokens: Token[]
+	private depth = 0
 
 	static hasError = false
 
@@ -20,11 +25,7 @@ export class Parser {
 		private cache = new Map<string, unknown>(),
 		tokens?: Token[],
 	) {
-		if (tokens) {
-			this.tokens = tokens
-			tokens = undefined
-		} else this.tokens = Lexer(input)
-
+		this.tokens = tokens ?? Lexer(input)
 		this.output = this.parseExpression()
 
 		if (this.at()) {
@@ -34,32 +35,26 @@ export class Parser {
 
 	static intToBin(input: string) {
 		const bindings: GenBinding[] = []
-		const rtn = RandomBindingString()
+		const ret = RandomBindingString()
 
 		for (let i = 0; i < 30; i++) {
 			bindings.push({
 				source: `(${input} / ${2 ** i} - (${input} / ${2 ** (i + 1)}) * 2)`,
-				target: `${rtn}${i}`,
+				target: `${ret}${i}`,
 			})
 		}
 
-		return {
-			ret: rtn,
-			bindings,
-		}
+		return { ret, bindings }
 	}
 
 	intToBin(input: string) {
-		const inStr = `expr:${input}`
+		const cacheKey = `expr:${input}`
+		if (this.cache.has(cacheKey)) return this.cache.get(cacheKey) as string
 
-		if (this.cache.has(inStr)) {
-			return this.cache.get(inStr) as string
-		} else {
-			const { ret, bindings } = Parser.intToBin(input)
-			this.cache.set(inStr, ret)
-			this.genBindings.push(...bindings)
-			return ret
-		}
+		const { ret, bindings } = Parser.intToBin(input)
+		this.cache.set(cacheKey, ret)
+		this.genBindings.push(...bindings)
+		return ret
 	}
 
 	at() {
@@ -74,112 +69,92 @@ export class Parser {
 		return this.tokens[this.tokens.length - 1]
 	}
 
-	private parseExpression(): Expression {
-		return this.parseBinaryExpression()
+	private isOperator(value?: string): boolean {
+		const cur = this.at()
+		return cur?.kind === TokenKind.OPERATOR && (value === undefined || cur.value === value)
 	}
 
-	private parseBinaryExpression(): Expression {
-		let left = this.parseOrExpression(),
-			current
+	private bindTernaryOperand(expr: Expression, source = expr): string {
+		if (!isHasBinding(expr)) this.expect(TokenKind.WORD, "Unexpected token!")
+		const target = RandomBindingString()
+		this.genBindings.push({ source, target })
+		return target
+	}
 
-		while ((current = this.at()) && current.kind === TokenKind.OPERATOR && current.value === "?") {
+	private parseExpression(): Expression {
+		if (++this.depth > MAX_PARSE_DEPTH) {
+			Parser.hasError = true
+			throw new Error("Maximum binding expression nesting depth exceeded")
+		}
+		try {
+			return this.parseTernaryExpression()
+		} finally {
+			this.depth--
+		}
+	}
+
+	private parseTernaryExpression(): Expression {
+		const left = this.parseOrExpression()
+
+		if (this.isOperator("?")) {
 			this.eat()
-			let middle = this.parseExpression(),
-				right: string
+			const middle = this.parseExpression()
 
-			if ((current = this.at()) && current.kind === TokenKind.OPERATOR && current.value === ":") {
-				this.eat()
-				right = this.parseExpression()
-			} else this.expect(TokenKind.OPERATOR, "Unexpected token!")
+			if (!this.isOperator(":")) this.expect(TokenKind.OPERATOR, "Unexpected token!")
+			this.eat()
+			const right = this.parseExpression()
 
-			let leftBind, middleBind, rightBind
+			const leftBind = this.bindTernaryOperand(left, `((0 + ${left}) > 0)`)
+			const middleBind = this.bindTernaryOperand(middle)
+			const rightBind = this.bindTernaryOperand(right)
 
-			if (isHasBinding(left)) {
-				leftBind = RandomBindingString()
-				this.genBindings.push({
-					source: `((0 + ${left}) > 0)`,
-					target: leftBind,
-				})
-			} else this.expect(TokenKind.WORD, "Unexpected token!")
+			const ifTrue = `(('prefix' + ${leftBind} + ${middleBind}) - ('prefixfalse' + ${middleBind})) - 'prefixtrue')`
+			const ifFalse = `(('prefix' + ${leftBind} + ${rightBind}) - ('prefixtrue' + ${rightBind})) - 'prefixfalse')`
 
-			if (isHasBinding(middle)) {
-				middleBind = RandomBindingString()
-				this.genBindings.push({
-					source: middle,
-					target: middleBind,
-				})
-			} else this.expect(TokenKind.WORD, "Unexpected token!")
-
-			if (isHasBinding(right!)) {
-				rightBind = RandomBindingString()
-				this.genBindings.push({
-					source: right!,
-					target: rightBind,
-				})
-			} else this.expect(TokenKind.WORD, "Unexpected token!")
-
-			const ifTrueExpression = `(('prefix' + ${leftBind} + ${middleBind}) - ('prefixfalse' + ${middleBind})) - 'prefixtrue')`
-			const ifFalseExpression = `(('prefix' + ${leftBind} + ${rightBind}) - ('prefixtrue' + ${rightBind})) - 'prefixfalse')`
-
-			return `(${ifTrueExpression} + ${ifFalseExpression})`
+			return `(${ifTrue} + ${ifFalse})`
 		}
 
 		return left
 	}
 
 	private parseOrExpression(): Expression {
-		let left = this.parseAndExpression(),
-			current
-
-		while ((current = this.at()) && current.kind === TokenKind.OPERATOR && current.value === "||") {
+		let left = this.parseAndExpression()
+		while (this.isOperator("||")) {
 			this.eat()
 			left = `(${left} or ${this.parseAndExpression()})`
 		}
-
 		return left
 	}
 
 	private parseAndExpression(): Expression {
-		let left = this.parseComparisonExpression(),
-			current
-
-		while ((current = this.at()) && current.kind === TokenKind.OPERATOR && current.value === "&&") {
+		let left = this.parseComparisonExpression()
+		while (this.isOperator("&&")) {
 			this.eat()
 			left = `(${left} and ${this.parseComparisonExpression()})`
 		}
-
 		return left
 	}
 
 	private parseComparisonExpression(): Expression {
-		let left = this.parseAdditiveExpression(),
-			current
+		let left = this.parseAdditiveExpression()
 
-		while (
-			(current = this.at()) &&
-			current.kind === TokenKind.OPERATOR &&
-			["==", ">", "<", ">=", "<=", "!="].includes(<string>current.value)
-		) {
-			const operator = this.eat()
+		while (this.at()?.kind === TokenKind.OPERATOR && COMPARISON_OPS.has(this.at().value as string)) {
+			const op = this.eat().value as string
 			const right = this.parseAdditiveExpression()
 
-			switch (operator.value) {
+			switch (op) {
 				case "==":
 					left = `(${left} = ${right})`
 					break
-
 				case "!=":
 					left = `(not (${left} = ${right}))`
 					break
-
 				case ">=":
 				case "<=":
-					left = `((${left} ${operator.value[0]} ${right}) or (${left} = ${right}))`
+					left = `((${left} ${op[0]} ${right}) or (${left} = ${right}))`
 					break
-
 				default:
-					left = `(${left} ${operator.value} ${right})`
-					break
+					left = `(${left} ${op} ${right})`
 			}
 		}
 
@@ -187,70 +162,47 @@ export class Parser {
 	}
 
 	private parseAdditiveExpression(): Expression {
-		let left = this.parseMultiplicativeExpression(),
-			current
+		let left = this.parseMultiplicativeExpression()
 
-		while (
-			(current = this.at()) &&
-			current?.kind === TokenKind.OPERATOR &&
-			["+", "-"].includes(<string>current.value)
-		) {
-			const operator = this.eat()
-			const right = this.parseMultiplicativeExpression()
-
-			left = `(${left} ${operator.value} ${right})`
+		while (this.at()?.kind === TokenKind.OPERATOR && ADDITIVE_OPS.has(this.at().value as string)) {
+			const op = this.eat().value
+			left = `(${left} ${op} ${this.parseMultiplicativeExpression()})`
 		}
 
 		return left
 	}
 
 	private parseMultiplicativeExpression(): Expression {
-		let left = this.parseBitwiseLogicExpression(),
-			current
+		let left = this.parsePrimaryExpression()
 
-		while (
-			(current = this.at()) &&
-			current?.kind === TokenKind.OPERATOR &&
-			["*", "/", "%"].includes(<string>current.value)
-		) {
-			const operator = this.eat()
+		while (this.at()?.kind === TokenKind.OPERATOR && MULTIPLICATIVE_OPS.has(this.at().value as string)) {
+			const op = this.eat().value
 			const right = this.parsePrimaryExpression()
 
-			if (current.value === "%") {
-				const cacheStr = `expr:${left}${operator.value}${right}`
-				if (this.cache.has(cacheStr)) {
-					return (left = this.cache.get(cacheStr) as Expression)
+			if (op === "%") {
+				const cacheKey = `expr:${left}%${right}`
+				let cached = this.cache.get(cacheKey) as Expression | undefined
+				if (!cached) {
+					cached = RandomBindingString()
+					this.genBindings.push({
+						source: `(${left} - (${left} / ${right} * ${right}))`,
+						target: cached,
+					})
+					this.cache.set(cacheKey, cached)
 				}
-
-				const ret = RandomBindingString()
-
-				this.genBindings.push({
-					source: `(${left} - (${left} / ${right} * ${right}))`,
-					target: ret,
-				})
-
-				this.cache.set(cacheStr, ret)
-				left = ret
-			} else left = `(${left} ${operator.value} ${right})`
+				left = cached
+			} else {
+				left = `(${left} ${op} ${right})`
+			}
 		}
 
 		return left
 	}
 
-	private parseBitwiseLogicExpression(): Expression {
-		// TODO
-		return this.parseBitwiseShiftExpression()
-	}
-
-	private parseBitwiseShiftExpression(): Expression {
-		// TODO
-		return this.parsePrimaryExpression()
-	}
-
 	private parsePrimaryExpression(): Expression {
-		const left = this.at()
+		const token = this.at()
 
-		switch (left?.kind) {
+		switch (token?.kind) {
 			case TokenKind.WORD:
 				return this.parseCallableOrLiteral(this.eat())
 
@@ -262,188 +214,141 @@ export class Parser {
 				return `(${value})`
 			}
 
-			case TokenKind.INT: {
-				const numberToken = this.eat()
-
-				switch (numberToken.value[1]) {
-					case "x":
-						return "" + parseInt(numberToken.value.slice(2) as string, 16)
-
-					case "o":
-						return "" + parseInt(numberToken.value.slice(2) as string, 8)
-
-					case "b":
-						return "" + parseInt(numberToken.value.slice(2) as string, 2)
-
-					default:
-						const [num, exp] = (<string>numberToken.value).split("e")
-						return "" + (exp ? +num * 10 ** +exp : num)
-				}
-			}
+			case TokenKind.INT:
+				return String(Number(this.eat().value))
 
 			case TokenKind.VARIABLE:
 			case TokenKind.STRING:
-				return <string>this.eat().value
+				return this.eat().value as string
 
 			case TokenKind.TEMPLATE_STRING: {
-				const out = (<TSToken[]>this.eat().value).map(v => {
-					if (v.kind === TSTokenKind.STRING) return v.tokens.value
-					else {
-						const bakTokens = this.tokens
-						const bakPosition = this.position
+				const parts = (this.eat().value as TSToken[]).map(part => {
+					if (part.kind === TSTokenKind.STRING) return part.tokens.value
 
-						this.tokens = v.tokens
-						this.position = 0
+					const savedTokens = this.tokens
+					const savedPosition = this.position
+					this.tokens = part.tokens
+					this.position = 0
 
-						const out = this.parseExpression()
+					const expr = this.parseExpression()
 
-						this.tokens = bakTokens
-						this.position = bakPosition
-
-						return out
-					}
+					this.tokens = savedTokens
+					this.position = savedPosition
+					return expr
 				})
-				return out.length === 1 ? (out[0] as string) : `(${out.join(" + ")})`
+				return parts.length === 1 ? (parts[0] as string) : `(${parts.join(" + ")})`
 			}
 
 			case TokenKind.OPERATOR: {
-				if (left.value === "-" || left.value === "+") {
-					this.eat()
-
-					let negative = left.value === "-",
-						current
-
-					while ((current = this.at()) && current.kind === TokenKind.OPERATOR) {
-						if (current.value === "-") {
-							this.eat()
-							negative = !negative
-						} else if (current.value === "+") {
-							this.eat()
-							continue
-						}
+				if (token.value === "-" || token.value === "+") {
+					let negative = false
+					while (this.isOperator("-") || this.isOperator("+")) {
+						if (this.eat().value === "-") negative = !negative
 					}
-
 					const value = this.parsePrimaryExpression()
-
 					return negative ? `(0 - ${value})` : value
-				} else if (left.value === "!") {
-					this.eat()
+				}
 
-					let not = true,
-						current
-
-					while ((current = this.at()) && current.kind === TokenKind.OPERATOR) {
-						if (current.value === "!") {
-							this.eat()
-							not = !not
-						}
+				if (token.value === "!") {
+					let negate = false
+					while (this.isOperator("!")) {
+						this.eat()
+						negate = !negate
 					}
-
 					const value = this.parsePrimaryExpression()
-					return not ? `(not ${value})` : value
+					return negate ? `(not ${value})` : value
 				}
 			}
-
+			// fallthrough
 			default:
 				this.expect(TokenKind.INT, "Unexpected token!")
+				return token.value as string
 		}
-
-		return left.value
 	}
 
 	private parseCallableOrLiteral(callerToken: Token): Expression {
-		const left = this.at()
-
-		if (left?.kind === TokenKind.OPEN_PARENTHESIS) {
+		if (this.at()?.kind === TokenKind.OPEN_PARENTHESIS) {
 			this.eat()
 			const args: Expression[] = []
 
-			if (this.at().kind === TokenKind.COMMA) {
+			if (this.at()?.kind === TokenKind.COMMA) {
 				this.expect(TokenKind.INT, "Unexpected token!")
 			}
 
-			if (this.at().kind !== TokenKind.CLOSE_PARENTHESIS) {
+			if (this.at()?.kind !== TokenKind.CLOSE_PARENTHESIS) {
 				args.push(this.parseExpression())
 
-				while (this.at().kind === TokenKind.COMMA) {
+				while (this.at()?.kind === TokenKind.COMMA) {
 					this.eat()
-					if (this.at().kind === TokenKind.CLOSE_PARENTHESIS) {
+					if (this.at()?.kind === TokenKind.CLOSE_PARENTHESIS) {
 						this.expect(TokenKind.INT, "Unexpected token!")
 					}
 					args.push(this.parseExpression())
 				}
 			}
 
+			this.expect(TokenKind.CLOSE_PARENTHESIS, "Unexpected token!")
 			this.eat()
 
-			const inputStr = `func:${callerToken.value}(${args.join(", ")})`
+			const cacheKey = `func:${callerToken.value}(${args.join(", ")})`
+			if (this.cache.has(cacheKey)) return this.cache.get(cacheKey) as Expression
 
-			if (this.cache.has(inputStr)) {
-				return this.cache.get(inputStr) as Expression
-			} else {
-				const ret = this.functionCall(<string>callerToken.value, ...args)
-				this.cache.set(inputStr, ret)
-				return ret
-			}
-		} else if (left?.kind === TokenKind.OPERATOR) {
-			this.warn(
-				`Implicit string literal '${callerToken.value}'. Use quoted string ('${callerToken.value}') for clarity!`,
-				callerToken,
-			)
-			return <string>callerToken.value
-		} else {
-			if (callerToken.kind === TokenKind.WORD)
-				this.warn(
-					`Implicit string literal '${callerToken.value}'. Use quoted string ('${callerToken.value}') for clarity!`,
-					callerToken,
-				)
-			else this.expect(TokenKind.WORD, "Unexpected token!")
-			return <string>callerToken.value
+			const ret = this.functionCall(callerToken.value as string, ...args)
+			this.cache.set(cacheKey, ret)
+			return ret
 		}
+
+		if (callerToken.kind !== TokenKind.WORD && this.at()?.kind !== TokenKind.OPERATOR) {
+			this.expect(TokenKind.WORD, "Unexpected token!")
+		}
+
+		this.warn(
+			`Implicit string literal '${callerToken.value}'. Use quoted string ('${callerToken.value}') for clarity!`,
+			callerToken,
+		)
+		return callerToken.value as string
 	}
 
 	private functionCall(name: string, ...params: Expression[]): Expression {
 		const func = FunctionMap.get(name.toLowerCase())
 		if (!func) {
-			return this.expect(TokenKind.WORD, "Function not found!")!
-		} else {
-			const { genBindings, value, doNotAddParentesis } = func(...params)
-			if (genBindings) this.genBindings.push(...genBindings)
-			return doNotAddParentesis ? value : `(${value})`
+			this.expect(TokenKind.WORD, "Function not found!")
+			return ""
 		}
+
+		const { genBindings, value, doNotAddParentesis } = func(...params)
+		if (genBindings) this.genBindings.push(...genBindings)
+		return doNotAddParentesis ? value : `(${value})`
 	}
 
 	private expect(kind: TokenKind, err: string) {
 		const prev = this.at() || this.last()
 		if (!prev || prev.kind !== kind) {
 			Parser.hasError = true
-			throw new Error(
-				`\x1b[31m${this.getPointer(prev)}\n` + `[ERROR]: ${err}\x1b[0m - Expected ${TokenKind[kind]}`,
-			)
+			throw new Error(`\x1b[31m${this.getPointer(prev)}\n[ERROR]: ${err}\x1b[0m - Expected ${TokenKind[kind]}`)
 		}
 	}
 
 	private warn(err: string, token?: Token) {
 		const prev = token || this.at()
-		console.warn(`\x1b[33mwarn:${this.getPointer(prev, true)}\n` + `[WARNING]: ${err}\x1b[0m`)
+		console.warn(`\x1b[33mwarn:${this.getPointer(prev, true)}\n[WARNING]: ${err}\x1b[0m`)
 	}
 
-	private getPointer(token: Token, isWarn = false) {
-		return this.input + "\n" + " ".repeat(token.start + (isWarn ? 5 : 7)) + "^".repeat(token.length)
+	private getPointer(token?: Token, isWarn = false) {
+		const pad = isWarn ? 5 : 7
+		if (!token) return `${this.input}\n${" ".repeat(pad)}^`
+		return `${this.input}\n${" ".repeat(token.start + pad)}${"^".repeat(Math.max(1, token.length))}`
 	}
 
 	out(): { gen?: BindingItem[]; out: Expression; cache: Map<string, unknown> } {
 		return {
 			out: `(${this.output})`,
 			cache: this.cache,
-			gen: this.genBindings.map(
-				({ source, target }) =>
-					<BindingItem>{
-						binding_type: BindingType.VIEW,
-						source_property_name: `(${source})`,
-						target_property_name: `${target}`,
-					},
-			),
+			gen: this.genBindings.map(({ source, target }) => ({
+				binding_type: BindingType.VIEW,
+				source_property_name: `(${source})`,
+				target_property_name: `${target}` as `#${string}`,
+			})),
 		}
 	}
 }

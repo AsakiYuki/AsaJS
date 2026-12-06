@@ -1,28 +1,22 @@
-import { config, isNotObfuscate, uiBuildFolder } from "../compilers/Configuration.js"
+import nodepath from "path"
+import util from "node:util"
+import { buildFolder, fileExt, isNotObfuscate, uiBuildFolder } from "../compilers/Configuration.js"
 import { FormatAnimationProperties } from "../compilers/FormatProperties.js"
 import { Memory } from "../compilers/Memory.js"
+import { isForbiddenKey, resolveContainedPath } from "../compilers/SafePath.js"
 import { AnimType } from "../types/enums/AnimType.js"
 import { KeyframeAnimationProperties } from "../types/properties/element/Animation.js"
+import { Control } from "../types/properties/value.js"
 import { Animation } from "./Animation.js"
 import { Class } from "./Class.js"
 import { defaultNamespace, RandomNamespace, RandomString } from "./Utils.js"
-import nodepath from "path"
-
-import util from "node:util"
-import { Control } from "../types/properties/value.js"
-
-const fileExt = config.compiler?.fileExtension
-	? config.compiler.fileExtension.startsWith(".")
-		? config.compiler.fileExtension
-		: `.${config.compiler.fileExtension}`
-	: ".json"
 
 export class AnimationKeyframe<T extends AnimType> extends Class {
 	readonly path: string
 	readonly name: string
 	readonly namespace: string
 
-	readonly extend?: AnimationKeyframe<T> | Animation<T>
+	extend?: AnimationKeyframe<T> | Animation<T>
 
 	constructor(
 		readonly type: T,
@@ -30,16 +24,16 @@ export class AnimationKeyframe<T extends AnimType> extends Class {
 		name?: string,
 		namespace?: string,
 		path?: string,
-		allowObfuscate?: boolean,
+		allowObfuscate = true,
 	) {
 		super()
 
-		if (name === "namespace") {
-			console.error("The 'namespace' cannot be used as a name")
+		if (name === "namespace" || (name && isForbiddenKey(name))) {
+			console.error(`Invalid keyframe name: '${name}'`)
 			process.exit(1)
 		}
 
-		if (isNotObfuscate || !(allowObfuscate ?? true)) {
+		if (isNotObfuscate || !allowObfuscate) {
 			this.name = name?.match(/^(\w|\/)+/)?.[0] || RandomString(16)
 			this.namespace = namespace || defaultNamespace || RandomNamespace()
 		} else {
@@ -47,8 +41,12 @@ export class AnimationKeyframe<T extends AnimType> extends Class {
 			this.namespace = RandomNamespace()
 		}
 
-		if (!path) this.path = nodepath.join(uiBuildFolder, `${this.namespace}${fileExt}`)
-		else this.path = path
+		if (/[\\/]|\.\./.test(this.namespace) || isForbiddenKey(this.namespace)) {
+			throw new Error(`Invalid namespace: '${this.namespace}'`)
+		}
+
+		this.path = path || nodepath.join(uiBuildFolder, `${this.namespace}${fileExt}`)
+		resolveContainedPath(buildFolder, this.path)
 
 		Memory.add(this)
 	}
@@ -68,13 +66,10 @@ export class AnimationKeyframe<T extends AnimType> extends Class {
 	}
 
 	protected toJSON() {
-		if (this.extend) {
-			return this.toJsonUI()
-		} else {
-			return {
-				anim_type: this.type,
-				...this.toJsonUI(),
-			}
+		if (this.extend) return this.toJsonUI()
+		return {
+			anim_type: this.type,
+			...this.toJsonUI(),
 		}
 	}
 
@@ -82,9 +77,7 @@ export class AnimationKeyframe<T extends AnimType> extends Class {
 		return `@${this.namespace}.${this.name}`
 	}
 
-	protected [util.inspect.custom]($: any, opts: any) {
-		return `\x1b[33mAnimationKeyFrame\x1b[0m<\x1b[92m${
-			this.type
-		}\x1b[0m> \x1b[92m"${this}\x1b[92m"\x1b[0m ${util.inspect(this.toJsonUI(), opts)}\n`
+	protected [util.inspect.custom](_: unknown, opts: util.InspectOptions) {
+		return `\x1b[33mAnimationKeyFrame\x1b[0m<\x1b[92m${this.type}\x1b[0m> \x1b[92m"${this}"\x1b[0m ${util.inspect(this.toJsonUI(), opts)}\n`
 	}
 }

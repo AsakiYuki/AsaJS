@@ -5,64 +5,50 @@ import { KeyframeAnimationProperties } from "../types/properties/element/Animati
 import { Binding } from "../types/properties/value.js"
 import { config } from "./Configuration.js"
 
-export function FormatProperties(properties: any) {
-	const property_bag: Record<Binding, any> = {}
+export function FormatProperties(properties: Record<string, any> = {}) {
+	const formatted: Record<string, any> = { ...properties }
+	const propertyBag: Record<Binding, any> = {}
 
-	for (const key in properties) {
-		const value = properties[key]
-
+	for (const [key, value] of Object.entries(formatted)) {
 		if (key.startsWith("#")) {
-			property_bag[<Binding>key] = value
-			delete properties[key]
-		}
-
-		if (key.startsWith("$")) {
+			propertyBag[key as Binding] = value
+			delete formatted[key]
+		} else if (key.startsWith("$")) {
 			const [varName, varType] = key.split("|")
-			if (!varType) break
-			switch (varType) {
-				case "d":
-					properties[`${varName}|default`] = value
-					delete properties[key]
-					break
-
-				case "default":
-					break
-
-				default:
-					throw new Error("Invalid variable type")
+			if (!varType || varType === "default") continue
+			if (varType === "d") {
+				formatted[`${varName}|default`] = value
+				delete formatted[key]
+			} else {
+				throw new Error(`Invalid variable type: ${varType}`)
 			}
 		}
 	}
 
-	if (config.compiler?.fixInventoryItemRenderer && property_bag[BagBinding.ITEM_ID_AUX]) {
-		property_bag[BagBinding.ITEM_ID_AUX] = `(${property_bag[BagBinding.ITEM_ID_AUX]} / 1)`
+	if (config.compiler?.fixInventoryItemRenderer && propertyBag[BagBinding.ITEM_ID_AUX]) {
+		propertyBag[BagBinding.ITEM_ID_AUX] = `(${propertyBag[BagBinding.ITEM_ID_AUX]} / 1)`
 	}
 
-	if (properties.anchor) {
-		properties.anchor_from = properties.anchor_to = properties.anchor
-		delete properties.anchor
+	if (formatted.anchor) {
+		formatted.anchor_from = formatted.anchor_to = formatted.anchor
+		delete formatted.anchor
 	}
 
-	if (properties.fit_to_width) {
-		properties["$fit_to_width"] = properties.fit_to_width
-		delete properties.fit_to_width
+	if (formatted.fit_to_width) {
+		formatted["$fit_to_width"] = formatted.fit_to_width
+		delete formatted.fit_to_width
 	}
 
-	if (Object.keys(property_bag).length) {
-		if (properties.property_bag) {
-			properties.property_bag = { ...property_bag, ...properties.property_bag }
-		} else {
-			properties.property_bag = property_bag
-		}
+	if (Object.keys(propertyBag).length) {
+		formatted.property_bag = formatted.property_bag ? { ...propertyBag, ...formatted.property_bag } : propertyBag
 	}
 
-	return properties
+	return formatted
 }
 
-export function FormatAnimationProperties(properties: KeyframeAnimationProperties<AnimType>) {
+export function FormatAnimationProperties<T extends AnimType>(properties: KeyframeAnimationProperties<T>) {
 	if (properties.next instanceof AnimationKeyframe) {
-		properties.next = `${properties.next}`
+		return { ...properties, next: `${properties.next}` }
 	}
-
 	return properties
 }

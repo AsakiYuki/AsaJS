@@ -1,63 +1,59 @@
-import { PFFS } from "./components"
 import fs from "fs/promises"
+import { PFFS } from "./components"
 import "./custom"
 
 const schema = PFFS.readFileJSON("ui.schema.json").definitions
-
 const enumPath = "src/types/enums/"
-
-const index: string[] = []
 const bagBindings = new Set(schema["hc:bag_binding"].enum)
-for (const key in schema) {
-	const data = schema[key]
+const indexExports: string[] = []
 
-	const ext = async (extendData: string[] = []) => {
-		if (data.enum) {
-			const enumName = key.match(/\w+$/)?.[0].toCamelCase(true)!
-			index.push(`export { ${enumName} } from "./${enumName}.js"`)
-			const count = new Map<string, number>()
-
-			const fileData: string[] = [`export enum ${enumName} {`]
-
-			for (const value of Array.from(new Set([...data.enum, ...extendData])) as string[]) {
-				if (enumName === "ButtonId") {
-					const values = value.match(/\w+/g)!
-					const name =
-						values[0] === "button"
-							? values.slice(1).join("_").toUpperCase()
-							: values.join("_").toUpperCase()
-					if (name === undefined) continue
-					fileData.push(`    ${count.get(name) ? `${name}_${count.get(name)}` : name} = "${value}",`)
-
-					count.set(name, (count.get(name) || 0) + 1)
-				} else {
-					let name = value.match(/\w+$/g)?.join("_")?.toUpperCase()!
-					if (name === undefined) continue
-					if (/\d/.test(name?.[0])) name = "_" + name
-					fileData.push(`    ${count.get(name) ? `${name}_${count.get(name)}` : name} = "${value}",`)
-					count.set(name, (count.get(name) || 0) + 1)
-				}
-			}
-
-			if (enumName === "Type") {
-				fileData.push(`    UNKNOWN = "unknown",`)
-			}
-
-			fileData.push("}")
-
-			await fs
-				.writeFile(`${enumPath}${enumName}.ts`, fileData.join("\n"))
-				.then(() => console.log(`Generated enum ${enumName} with ${data.enum.length} values`))
-		}
+function formatEnumMemberName(enumName: string, rawValue: string): string | undefined {
+	if (enumName === "ButtonId") {
+		const parts = rawValue.match(/\w+/g)
+		if (!parts) return undefined
+		return (parts[0] === "button" ? parts.slice(1) : parts).join("_").toUpperCase()
 	}
 
-	await fs
-		.readFile(`extends/${key.match(/\w+$/)?.[0]}.txt`, "utf-8")
-		.then(async data => {
-			const extendData = data.split("\r\n").filter(line => !bagBindings.has(line))
-			await ext(extendData).then(v => console.log(`Extended ${key} with ${extendData.length} values`))
-		})
-		.catch(() => ext())
+	let name = rawValue.match(/\w+$/g)?.join("_")?.toUpperCase()
+	if (!name) return undefined
+	if (/^\d/.test(name)) name = `_${name}`
+	return name
 }
 
-fs.writeFile(`${enumPath}index.ts`, index.join("\n"))
+for (const [key, data] of Object.entries<any>(schema)) {
+	if (!data.enum) continue
+
+	const rawKeyName = key.match(/\w+$/)?.[0]
+	if (!rawKeyName) continue
+	const enumName = rawKeyName.replace(/[^a-zA-Z0-9_]/g, "_").toCamelCase(true)
+	indexExports.push(`export { ${enumName} } from "./${enumName}.js"`)
+
+	let extendValues: string[] = []
+	try {
+		const rawExtends = await fs.readFile(`extends/${rawKeyName}.txt`, "utf-8")
+		extendValues = rawExtends.split(/\r?\n/).filter(line => line && !bagBindings.has(line))
+		console.log(`Extended ${key} with ${extendValues.length} values`)
+	} catch {}
+
+	const seenCounts = new Map<string, number>()
+	const lines: string[] = [`export enum ${enumName} {`]
+
+	for (const value of new Set<string>([...data.enum, ...extendValues])) {
+		const baseName = formatEnumMemberName(enumName, value)
+		if (!baseName) continue
+
+		const count = seenCounts.get(baseName) || 0
+		seenCounts.set(baseName, count + 1)
+		lines.push(`    ${count ? `${baseName}_${count}` : baseName} = ${JSON.stringify(value)},`)
+	}
+
+	if (enumName === "Type") {
+		lines.push(`    UNKNOWN = "unknown",`)
+	}
+
+	lines.push("}")
+	await fs.writeFile(`${enumPath}${enumName}.ts`, lines.join("\n"))
+	console.log(`Generated enum ${enumName} with ${data.enum.length} values`)
+}
+
+await fs.writeFile(`${enumPath}index.ts`, indexExports.join("\n"))

@@ -1,66 +1,66 @@
 import fs from "fs/promises"
+import path from "path"
 import { buildFolder } from "../Configuration.js"
+
+const cacheFile = path.join(buildFolder, "cache.json")
+
+function resolveDefault<T>(defaultValue: (() => T) | T): T {
+	return typeof defaultValue === "function" ? (defaultValue as () => T)() : defaultValue
+}
 
 export class BuildCache {
 	private static queue: Promise<void> = Promise.resolve()
 
-	private static async enqueue<T>(task: () => Promise<T>): Promise<T> {
-		let result!: T
-		this.queue = this.queue.then(async () => {
-			result = await task()
-		})
-		return this.queue.then(() => result)
+	private static enqueue<T>(task: () => Promise<T>): Promise<T> {
+		const next = this.queue.then(task, task)
+		this.queue = next.then(
+			() => {},
+			() => {},
+		)
+		return next
+	}
+
+	private static async readAll(): Promise<Record<string, any>> {
+		try {
+			return JSON.parse(await fs.readFile(cacheFile, "utf-8"))
+		} catch {
+			return {}
+		}
+	}
+
+	private static async writeAll(data: Record<string, any>) {
+		await fs.writeFile(cacheFile, JSON.stringify(data), "utf-8")
 	}
 
 	static async get<T = unknown>(key: string): Promise<T | null> {
-		return this.enqueue<T>(async () => {
-			try {
-				return await fs
-					.readFile(`${buildFolder}/cache.json`, "utf-8")
-					.then(data => JSON.parse(data)[key] ?? null)
-			} catch (error) {
-				return null
-			}
+		return this.enqueue(async () => {
+			const data = await this.readAll()
+			return (data[key] as T) ?? null
 		})
 	}
 
 	static async getWithDefault<T = unknown>(key: string, defaultValue: (() => T) | T): Promise<T> {
-		const outVal = typeof defaultValue === "function" ? (defaultValue as () => T)() : defaultValue
-		return this.get<T>(key).then(value => value ?? outVal)
+		const value = await this.get<T>(key)
+		return value ?? resolveDefault(defaultValue)
 	}
 
 	static async getWithSetDefault<T>(key: string, defaultValue: (() => T) | T): Promise<T> {
-		const outVal = typeof defaultValue === "function" ? (defaultValue as () => T)() : defaultValue
-
 		return this.enqueue(async () => {
-			let data: Record<string, any> = {}
+			const data = await this.readAll()
+			if (key in data) return data[key] as T
 
-			try {
-				data = JSON.parse(await fs.readFile(`${buildFolder}/cache.json`, "utf-8"))
-			} catch {}
-
-			if (key in data) return data[key]
-			data[key] = outVal
-
-			await fs.writeFile(`${buildFolder}/cache.json`, JSON.stringify(data), "utf-8")
-			return outVal
+			const value = resolveDefault(defaultValue)
+			data[key] = value
+			await this.writeAll(data)
+			return value
 		})
 	}
 
 	static async set(key: string, value: unknown) {
 		return this.enqueue(async () => {
-			try {
-				return fs.writeFile(
-					`${buildFolder}/cache.json`,
-					JSON.stringify({
-						...(await fs.readFile(`${buildFolder}/cache.json`, "utf-8").then(data => JSON.parse(data))),
-						[key]: value,
-					}),
-					"utf-8",
-				)
-			} catch (error) {
-				return fs.writeFile(`${buildFolder}/cache.json`, JSON.stringify({ [key]: value }), "utf-8")
-			}
+			const data = await this.readAll()
+			data[key] = value
+			await this.writeAll(data)
 		})
 	}
 }

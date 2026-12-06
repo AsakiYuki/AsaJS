@@ -1,31 +1,33 @@
 import fs from "fs"
-import path from "path"
-import { parse } from "jsonc-parser"
+import { parse, ParseError } from "jsonc-parser"
+import { assertSafeName, isSafeRegularFile, resolveContainedPath } from "../compilers/SafePath.js"
 import { uiFiles } from "./utils.js"
 
 export function rebaseUIFiles(pack_folder: string) {
-	const ui = uiFiles(pack_folder)
-	const targetDir = path.join("custom", pack_folder)
-
-	ui.add("ui/_ui_defs.json")
-	ui.add("ui/_global_variables.json")
-
+	assertSafeName(pack_folder, "pack folder")
+	const targetDir = resolveContainedPath("custom", pack_folder)
 	if (!fs.existsSync(targetDir)) return
 
-	for (const relativePath of ui) {
-		const fullPath = path.join(targetDir, relativePath)
+	const files = new Set([...uiFiles(pack_folder), "ui/_ui_defs.json", "ui/_global_variables.json"])
 
-		if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
-			try {
-				const fileContent = fs.readFileSync(fullPath, "utf-8")
-				const parsedData = parse(fileContent)
+	for (const relativePath of files) {
+		let fullPath: string
+		try {
+			fullPath = resolveContainedPath(targetDir, relativePath)
+		} catch {
+			continue
+		}
 
-				if (parsedData !== undefined) {
-					fs.writeFileSync(fullPath, JSON.stringify(parsedData, null, 4), "utf-8")
-				}
-			} catch (error) {
-				console.error(`Parser error: ${fullPath}`, error)
+		if (!isSafeRegularFile(targetDir, fullPath)) continue
+
+		try {
+			const errors: ParseError[] = []
+			const parsedData = parse(fs.readFileSync(fullPath, "utf-8"), errors)
+			if (parsedData !== undefined && typeof parsedData === "object" && errors.length === 0) {
+				fs.writeFileSync(fullPath, JSON.stringify(parsedData, null, 4), "utf-8")
 			}
+		} catch (error) {
+			console.error(`Parser error: ${fullPath}`, error)
 		}
 	}
 }

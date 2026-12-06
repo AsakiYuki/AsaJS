@@ -1,9 +1,10 @@
-import path from "node:path"
 import fs from "fs"
+import path from "node:path"
 import { config } from "../compilers/Configuration.js"
+import { assertSafeName, isForbiddenKey, resolveContainedPath } from "../compilers/SafePath.js"
 import { Type } from "../types/enums/Type.js"
 
-interface Element {
+interface ElementDef {
 	file: string
 	type: string
 	extends?: {
@@ -13,96 +14,119 @@ interface Element {
 	children?: string[]
 }
 
-interface Database {
-	[key: string]: Element
-}
+type NamespaceDefs = Record<string, ElementDef>
 
-const importType = 'import { Type, MemoryModify, ModifyUI } from "asajs"'
+const RESERVED_IDENTIFIERS = new Set([
+	"UI",
+	"Namespace",
+	"Element",
+	"ElementInfos",
+	"GetType",
+	"GetChilds",
+	"Modify",
+	"Type",
+	"MemoryModify",
+	"ModifyUI",
+	"paths",
+])
 
-function toCamelCase(str: string) {
-	return str.replace(/[-_]\w/g, m => m[1].toUpperCase())
+const HEADER = `import { Type, MemoryModify, ModifyUI } from "asajs"
+
+type Namespace = keyof UI
+type Element<N extends Namespace> = Extract<keyof UI[N], string>
+type ElementInfos<N extends Namespace, K extends Element<N>> = UI[N][K]
+type GetType<N extends Namespace, K extends Element<N>> = ElementInfos<N, K> extends { type: infer R extends Type } ? R : Type.PANEL
+type GetChilds<N extends Namespace, K extends Element<N>> = ElementInfos<N, K> extends { children: infer C extends string } ? C : string
+
+export default function Modify<T extends Namespace, K extends Element<T>>(namespace: T, name: K) {
+	const map = paths as Record<string, string | Record<string, string>>
+	if (!Object.hasOwn(map, namespace)) throw new Error(\`Namespace '\${namespace}' does not exist\`)
+
+	const entry = map[namespace]
+	const filePath = typeof entry === "string" ? entry : Object.hasOwn(entry, name) ? entry[name] : undefined
+	if (!filePath) throw new Error(\`Element '\${name}' does not exist in namespace '\${namespace}'\`)
+
+	const cached = Object.hasOwn(MemoryModify, filePath) ? MemoryModify[filePath]?.[name] : undefined
+	if (cached) return cached as ModifyUI<GetType<T, K>, GetChilds<T, K>>
+
+	const modifyUI = new ModifyUI<GetType<T, K>, GetChilds<T, K>>(namespace, name, filePath)
+	const bucket = Object.hasOwn(MemoryModify, filePath)
+		? MemoryModify[filePath]
+		: (MemoryModify[filePath] = Object.create(null))
+	bucket[name] = modifyUI
+	return modifyUI
+}`
+
+function toSafeTypeIdentifier(raw: string, usedNames: Set<string>): string {
+	const cleaned = raw
+		.replace(/[^A-Za-z0-9_]+/g, "_")
+		.replace(/(?:^|_)([a-zA-Z0-9])/g, (_, ch: string) => ch.toUpperCase())
+
+	let candidate = cleaned || "NamespaceType"
+	if (/^\d/.test(candidate)) candidate = `_${candidate}`
+	if (RESERVED_IDENTIFIERS.has(candidate)) candidate = `${candidate}Namespace`
+
+	let unique = candidate
+	let suffix = 1
+	while (usedNames.has(unique)) {
+		unique = `${candidate}_${suffix++}`
+	}
+	usedNames.add(unique)
+	return unique
 }
 
 export function genCustomCode(pack_folder: string) {
-	const database = JSON.parse(fs.readFileSync(path.join("database", `${pack_folder}-defs.json`), "utf-8"))
-	const Elements: string[] = []
-	const json: Record<string, Record<string, string>> = {}
-	const UI = [
-		"type UI = {",
-		...Object.entries(database).map(args => {
-			const [key, element] = <[string, Database]>args
-			const typeName = `${key[0].toUpperCase()}${toCamelCase(key).slice(1)}`
-			const filepaths: Record<string, string> = {}
-			Elements.push(
-				[
-					`type ${typeName} = {`,
-					...Object.entries(element).map(([elementPath, elementData]) => {
-						filepaths[elementPath] = elementData.file
-						const type = elementData.type.toUpperCase()
-						// @ts-ignore
-						return `    "${elementPath}": {\n        type: Type.${Type[type] ? type : "PANEL"},\n        children: ${elementData.children ? elementData.children.map(c => `"${c}"`).join(" | ") : "string"}\n    },`
-					}),
-					"}",
-				].join("\n"),
+	assertSafeName(pack_folder, "pack folder")
+	const defsPath = resolveContainedPath("database", `${pack_folder}-defs.json`)
+	const database: Record<string, NamespaceDefs> = JSON.parse(fs.readFileSync(defsPath, "utf-8"))
+
+	const namespaceTypes: string[] = []
+	const uiEntries: string[] = []
+	const pathMap: Record<string, string | Record<string, string>> = Object.create(null)
+	const usedTypeNames = new Set<string>()
+
+	for (const [namespace, elements] of Object.entries(database)) {
+		if (isForbiddenKey(namespace) || !elements || typeof elements !== "object") continue
+
+		const typeName = toSafeTypeIdentifier(namespace, usedTypeNames)
+		const filePaths: Record<string, string> = Object.create(null)
+		const elementLines: string[] = []
+
+		for (const [elementPath, elementData] of Object.entries(elements)) {
+			if (isForbiddenKey(elementPath) || !elementData || typeof elementData.file !== "string") continue
+
+			const { file, type, children } = elementData
+			filePaths[elementPath] = file
+
+			const upperType = String(type || "PANEL").toUpperCase()
+			const enumKey = Object.hasOwn(Type, upperType) ? upperType : "PANEL"
+			const childrenUnion = children?.length
+				? children.map(child => JSON.stringify(String(child))).join(" | ")
+				: "string"
+
+			elementLines.push(
+				`    ${JSON.stringify(elementPath)}: {\n        type: Type.${enumKey},\n        children: ${childrenUnion}\n    },`,
 			)
-			json[key] = {
-				...(json[key] || {}),
-				...filepaths,
-			}
-			return `    "${key}": ${typeName},`
-		}),
-		"}",
-	].join("\n")
-
-	const paths = `const paths = ${JSON.stringify(json, null, 4)}`
-
-	if (config.ui_analyzer?.generate_path) {
-		if (!fs.existsSync(config.ui_analyzer?.generate_path)) {
-			fs.mkdirSync(config.ui_analyzer?.generate_path, { recursive: true })
 		}
+
+		const uniqueFiles = Array.from(new Set(Object.values(filePaths)))
+		if (!uniqueFiles.length) continue
+
+		pathMap[namespace] = uniqueFiles.length === 1 ? uniqueFiles[0] : filePaths
+		namespaceTypes.push(`type ${typeName} = {\n${elementLines.join("\n")}\n}`)
+		uiEntries.push(`    ${JSON.stringify(namespace)}: ${typeName},`)
 	}
 
-	fs.writeFileSync(
-		path.join(config.ui_analyzer?.generate_path || "database", `${pack_folder}.ts`),
-		[
-			importType,
-			`type Namespace = keyof UI
-type Element<T extends Namespace> = Extract<keyof UI[T], string>
-type ElementInfos<T extends Namespace, K extends Element<T>> = UI[T][K]
-// @ts-ignore
-type GetType<T extends Namespace, K extends Element<T>> = ElementInfos<T, K>["type"]
-// @ts-ignore
-type GetChilds<T extends Namespace, K extends Element<T>> = ElementInfos<T, K>["children"]
+	const outDir = config.ui_analyzer?.generate_path || "database"
+	fs.mkdirSync(outDir, { recursive: true })
+	const outFile = resolveContainedPath(outDir, `${pack_folder}.ts`)
 
-export default function Modify<T extends Namespace, K extends Element<T>>(namespace: T, name: K) {
-	// @ts-ignore
-	const getPath = paths[namespace][name]
-	// @ts-ignore
-	const memoryUI = MemoryModify[getPath]?.[name]
-	// @ts-ignore
-	if (memoryUI) return memoryUI as ModifyUI<GetType<T, K>, GetChilds<T, K>>
-	const path = paths[namespace]
-	if (!path) {
-		throw new Error(\`Namespace '\${namespace}' does not exist\`)
-		// @ts-ignore
-	} else if (typeof path !== "string" && !getPath) {
-		throw new Error(\`Element '\${name}' does not exist in namespace '\${namespace}'\`)
-	}
-	// @ts-ignore
-	const modifyUI = new ModifyUI<GetType<T, K>, GetChilds<T, K>>(
-		namespace,
-		name,
-		// @ts-ignore
-		typeof path === "string" ? path : getPath,
-	)
-	// @ts-ignore
-	;(MemoryModify[getPath] ||= {})[name] = modifyUI
-	return modifyUI
-}`,
-			paths,
-			UI,
-			...Elements,
-		].join("\n\n"),
-		"utf-8",
-	)
+	const content = [
+		HEADER,
+		`const paths = ${JSON.stringify(pathMap, null, 4)}`,
+		`type UI = {\n${uiEntries.join("\n")}\n}`,
+		...namespaceTypes,
+	].join("\n\n")
+
+	fs.writeFileSync(outFile, content, "utf-8")
 }

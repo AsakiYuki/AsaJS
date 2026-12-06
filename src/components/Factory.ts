@@ -5,13 +5,12 @@ import { UI } from "./UI.js"
 
 export class FactoryManager extends Class {
 	private maxChildrenSize?: number
-	private factoryVariables?: Array<Variable>
-	private controlIds: Map<string, UI<Type>>
+	private factoryVariables?: Variable[]
+	private controlIds = new Map<string, UI<Type>>()
 	private control?: UI<Type>
 
 	constructor(protected name: string) {
 		super()
-		this.controlIds = new Map()
 	}
 
 	setControlId(name: string, element: UI<Type>) {
@@ -21,7 +20,9 @@ export class FactoryManager extends Class {
 	}
 
 	setControlIds(...elements: { name: string; element: UI<Type> }[]) {
-		elements.forEach(({ name, element }) => this.controlIds.set(name, element))
+		for (const { name, element } of elements) {
+			this.setControlId(name, element)
+		}
 		return this
 	}
 
@@ -37,15 +38,13 @@ export class FactoryManager extends Class {
 	}
 
 	protected toJSON() {
-		const obj: any = { name: this.name }
+		const obj: Record<string, any> = { name: this.name }
 
 		if (this.maxChildrenSize) obj.max_children_size = this.maxChildrenSize
 		if (this.factoryVariables) obj.variables = this.factoryVariables
 		if (this.control) obj.control_name = this.control.toString().slice(1)
 		if (this.controlIds.size) {
-			const controlIds: Record<string, string> = {}
-			this.controlIds.forEach((value, key) => (controlIds[key] = key + value.toString()))
-			obj.control_ids = controlIds
+			obj.control_ids = Object.fromEntries(Array.from(this.controlIds, ([k, v]) => [k, `${k}${v}`]))
 		}
 
 		return obj

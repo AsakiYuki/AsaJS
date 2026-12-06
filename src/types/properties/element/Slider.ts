@@ -1,9 +1,8 @@
-import { Color } from "../../../components/Utils.js"
 import { ButtonId } from "../../enums/ButtonId.js"
 import { CollectionName } from "../../enums/CollectionName.js"
 import { Orientation } from "../../enums/Orientation.js"
 import { SliderName } from "../../enums/SliderName.js"
-import { Array3, Value } from "../value.js"
+import { Value } from "../value.js"
 
 export interface Slider {
 	slider_track_button?: Value<string>

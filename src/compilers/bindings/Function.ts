@@ -1,7 +1,7 @@
 import { bs, RandomBindingString, RandomString, ResolveBinding, vs } from "../../components/Utils.js"
 import { Binding, BindingItem, Variable } from "../../types/properties/value.js"
-import { bindingFuntions } from "../Configuration.js"
-import { isBinding, isNumber, isString, isVariable } from "./Checker.js"
+import { bindingFunctions } from "../Configuration.js"
+import { isBinding, isHasBinding, isNumber, isString, isVariable } from "./Checker.js"
 import { Expression, GenBinding } from "./types.js"
 
 type CallbackRet = {
@@ -13,126 +13,100 @@ type Callback = (...args: Expression[]) => CallbackRet
 
 export const FunctionMap = new Map<string, Callback>()
 
-export const defaultFunctions = {
-	/**
-	 * Returns the absolute value of a number (the value without regard to whether it is positive or negative). For example, the absolute value of -5 is the same as the absolute value of 5.
-	 * @param number
-	 * @returns
-	 */
+function formatSliceBound(bound: string, prefixLen: number, label: string): string {
+	if (isBinding(bound)) return `('%.' + (${prefixLen} + ${bound}) + 's')`
+	if (isNumber(bound)) return `'%.${+bound + prefixLen}s'`
+	throw new Error(`Invalid ${label}`)
+}
+
+function requireArgs(name: string, args: (Expression | undefined)[], min: number) {
+	for (let i = 0; i < min; i++) {
+		if (args[i] === undefined || args[i] === "") {
+			throw new Error(`Function '${name}' requires at least ${min} argument(s)`)
+		}
+	}
+}
+
+export const defaultFunctions: Record<string, Callback> = {
 	abs: number => {
-		const randomBinding = RandomBindingString()
+		requireArgs("abs", [number], 1)
+		const target = RandomBindingString()
 		return {
-			genBindings: [{ source: `((-1 + (${number} > 0) * 2) * ${number})`, target: randomBinding }],
-			value: randomBinding,
+			genBindings: [{ source: `((-1 + (${number} > 0) * 2) * ${number})`, target }],
+			value: target,
 		}
 	},
 
-	/**
-	 * Returns the negative absolute value of a number (the value without regard to whether it is positive or negative). For example, the absolute value of 5 is the same as the negative absolute value of -5.
-	 * @param number
-	 * @returns
-	 */
 	negabs: number => {
-		const randomBinding = RandomBindingString()
+		requireArgs("negabs", [number], 1)
+		const target = RandomBindingString()
 		return {
-			genBindings: [{ source: `((-1 + (${number} < 0) * 2) * ${number})`, target: randomBinding }],
-			value: randomBinding,
+			genBindings: [{ source: `((-1 + (${number} < 0) * 2) * ${number})`, target }],
+			value: target,
 		}
 	},
 
-	/**
-	 * Generate a new binding for expression
-	 * @param expression
-	 * @returns
-	 */
 	new: expression => {
-		const randomBinding = RandomBindingString()
+		requireArgs("new", [expression], 1)
+		const target = RandomBindingString()
 		return {
-			genBindings: [{ source: expression, target: randomBinding }],
-			value: randomBinding,
+			genBindings: [{ source: expression, target }],
+			value: target,
 		}
 	},
 
 	sqrt: input => {
+		requireArgs("sqrt", [input], 1)
 		const ret = RandomBindingString()
-
 		const isNegative = RandomBindingString()
 		const isLowerThanTwo = RandomBindingString()
 		const next = RandomBindingString()
-		const nextEqualOrGreaterThan = RandomBindingString()
+		const nextEqualOrGreater = RandomBindingString()
 
-		const isNextEqualOrGreaterThanRet = `(${nextEqualOrGreaterThan} * ${ret})`
-		const isNotNextEqualOrGreaterThanRet = `((not ${nextEqualOrGreaterThan}) * ${next})`
-
-		const lowerThanTwoPart = `(${isLowerThanTwo} * ${input})`
-		const notLowerThanTwoPart = `((not ${isLowerThanTwo}) * (${isNextEqualOrGreaterThanRet} + ${isNotNextEqualOrGreaterThanRet}))`
-
-		const negativePart = `(${isNegative} * -1)`
-		const notNegativePart = `((not ${isNegative}) * (${lowerThanTwoPart} + ${notLowerThanTwoPart}))`
+		const converged = `((${nextEqualOrGreater} * ${ret}) + ((not ${nextEqualOrGreater}) * ${next}))`
+		const nonNegative = `((${isLowerThanTwo} * ${input}) + ((not ${isLowerThanTwo}) * ${converged}))`
 
 		return {
 			genBindings: [
-				{
-					source: `(${input} < 0)`,
-					target: isNegative,
-				},
-				{
-					source: `(${input} < 2)`,
-					target: isLowerThanTwo,
-				},
-				{
-					source: input,
-					target: ret,
-				},
-				{
-					source: `(${ret} + ${input} / ${ret}) / 2`,
-					target: next,
-				},
-				{
-					source: `(${next} = ${ret}) or (${next} > ${ret})`,
-					target: nextEqualOrGreaterThan,
-				},
-				{
-					source: `${negativePart} + ${notNegativePart}`,
-					target: ret,
-				},
+				{ source: `(${input} < 0)`, target: isNegative },
+				{ source: `(${input} < 2)`, target: isLowerThanTwo },
+				{ source: input, target: ret },
+				{ source: `(${ret} + ${input} / ${ret}) / 2`, target: next },
+				{ source: `(${next} = ${ret}) or (${next} > ${ret})`, target: nextEqualOrGreater },
+				{ source: `(${isNegative} * -1) + ((not ${isNegative}) * ${nonNegative})`, target: ret },
 			],
 			value: ret,
 		}
 	},
 
 	cache_value: (cache_binding, override_binding, is_read) => {
+		requireArgs("cache_value", [cache_binding, override_binding, is_read], 3)
 		return {
 			value: `((${is_read} * ${cache_binding}) + ((not ${is_read}) * ${override_binding}))`,
 		}
 	},
 
 	vector_length: (x, y, z) => {
-		const newBind = defaultFunctions.new(`${y} * ${y} + ${x} * ${x} + ${z} * ${z}`) as CallbackRet
-		const sqrtBind = defaultFunctions.sqrt(newBind.value) as CallbackRet
+		requireArgs("vector_length", [x, y, z], 3)
+		const sumSq = defaultFunctions.new(`${y} * ${y} + ${x} * ${x} + ${z} * ${z}`)
+		const root = defaultFunctions.sqrt(sumSq.value)
 
 		return {
-			genBindings: [newBind.genBindings![0], ...sqrtBind.genBindings!],
-			value: sqrtBind.value,
+			genBindings: [...(sumSq.genBindings ?? []), ...(root.genBindings ?? [])],
+			value: root.value,
 		}
 	},
 
 	strlen: str => {
-		if (!/\#\w+/.test(str)) throw new Error("Invalid string")
+		if (!isHasBinding(str)) throw new Error("Invalid string")
 
 		const count = RandomBindingString()
 		const inputStr = RandomBindingString()
 
 		return {
 			genBindings: [
-				{
-					source: `0 * (${str} = 'a')`,
-					target: count,
-				},
-				{
-					source: `'a' + ${str}`,
-					target: inputStr,
-				},
+				{ source: `0 * (${str} = 'a')`, target: count },
+				{ source: `'a' + ${str}`, target: inputStr },
 				{
 					source: `${count} + (not ((('%.' + (${count} + 1) + 's') * ${inputStr}) = ${inputStr}))`,
 					target: count,
@@ -143,197 +117,134 @@ export const defaultFunctions = {
 	},
 
 	not_contains: (source_str, contains_str) => {
+		requireArgs("not_contains", [source_str, contains_str], 2)
 		return {
 			value: `(${source_str} - ${contains_str}) = ${source_str}`,
 		}
 	},
 
 	contains: (source_str, contains_str) => {
+		requireArgs("contains", [source_str, contains_str], 2)
 		return {
 			value: `not ((${source_str} - ${contains_str}) = ${source_str})`,
 		}
 	},
 
 	starts_with: (source_str, start_str) => {
+		requireArgs("starts_with", [source_str, start_str], 2)
+		if (isString(source_str) && isString(start_str)) {
+			return { value: `${source_str.slice(1, -1).startsWith(start_str.slice(1, -1))}` }
+		}
+		if (!isString(source_str) && isString(start_str)) {
+			return { value: `('%.${start_str.length - 2}s' * ${source_str} = ${start_str})` }
+		}
+
 		const prefix = `'asajs:${RandomString(5)}:'`
+		const genBindings: GenBinding[] = []
+
+		let srcExpr: string
 		if (isString(source_str)) {
-			if (isString(start_str)) {
-				return {
-					value: `${source_str.slice(1, -1).startsWith(start_str.slice(1, -1))}`,
-				}
-			} else {
-				source_str = prefix.slice(0, -1) + source_str.slice(1)
-				const start_str_bind = RandomBindingString()
-
-				return {
-					genBindings: [
-						{
-							source: `${prefix} + ${start_str}`,
-							target: start_str_bind,
-						},
-					],
-					value: `not ((${source_str} - ${start_str_bind}) = ${source_str})`,
-				}
-			}
+			srcExpr = `${prefix.slice(0, -1)}${source_str.slice(1)}`
 		} else {
-			if (isString(start_str)) {
-				const strLength = start_str.length - 2
-				return {
-					value: `('%.${strLength}s' * ${source_str} = ${start_str})`,
-				}
-			} else {
-				const source_str_bind = RandomBindingString()
-				const start_str_bind = RandomBindingString()
+			srcExpr = RandomBindingString()
+			genBindings.push({ source: `${prefix} + ${source_str}`, target: srcExpr })
+		}
 
-				return {
-					genBindings: [
-						{
-							source: `${prefix} + ${source_str}`,
-							target: source_str_bind,
-						},
-						{
-							source: `${prefix} + ${start_str}`,
-							target: start_str_bind,
-						},
-					],
-					value: `not ((${source_str_bind} - ${start_str_bind}) = ${source_str_bind})`,
-				}
-			}
+		const startBind = RandomBindingString()
+		genBindings.push({ source: `${prefix} + ${start_str}`, target: startBind })
+
+		return {
+			genBindings,
+			value: `not ((${srcExpr} - ${startBind}) = ${srcExpr})`,
 		}
 	},
 
 	str_slice: (str, start, end) => {
 		const prefix = `'asajs:${RandomString(5)}:'`
+		const prefixLen = prefix.length - 2
 
-		const genStrBinds: GenBinding = {
-			source: ``,
+		let prefixedSource: string
+		if (isBinding(str)) prefixedSource = `(${prefix} + ${str})`
+		else if (isString(str)) prefixedSource = `${prefix.slice(0, -1)}${str.slice(1)}`
+		else throw new Error("Invalid str")
+
+		const baseBind: GenBinding = { source: prefixedSource, target: RandomBindingString() }
+		const startFmt = formatSliceBound(start, prefixLen, "start")
+
+		if (!end) {
+			return {
+				genBindings: [baseBind],
+				value: `${baseBind.target} - (${startFmt} * ${baseBind.target})`,
+			}
+		}
+
+		const endFmt = formatSliceBound(end, prefixLen, "end")
+		const endBind: GenBinding = {
+			source: `(${endFmt} * ${baseBind.target})`,
 			target: RandomBindingString(),
 		}
 
-		if (isBinding(str)) genStrBinds.source = `(${prefix} + ${str})`
-		else if (isString(str)) genStrBinds.source = `${prefix.slice(0, -1)}${str.slice(1)}`
-		else throw new Error("Invalid str")
-
-		if (isBinding(start)) start = `('%.' + (${prefix.length - 2} + ${start}) + 's')`
-		else if (isNumber(start)) start = `'%.${+start + prefix.length - 2}s'`
-		else throw new Error("Invalid start")
-
-		if (end) {
-			if (isBinding(end)) end = `('%.' + (${prefix.length - 2} + ${end}) + 's')`
-			else if (isNumber(end)) end = `'%.${+end + prefix.length - 2}s'`
-			else throw new Error("Invalid end")
-
-			const sliceEnd: GenBinding = {
-				source: `(${end} * ${genStrBinds.target})`,
-				target: RandomBindingString(),
-			}
-
-			return {
-				genBindings: [genStrBinds, sliceEnd],
-				value: `${sliceEnd.target} - (${start} * ${sliceEnd.target})`,
-			}
-		} else {
-			return {
-				genBindings: [genStrBinds],
-				value: `${genStrBinds.target} - (${start} * ${genStrBinds.target})`,
-			}
+		return {
+			genBindings: [baseBind, endBind],
+			value: `${endBind.target} - (${startFmt} * ${endBind.target})`,
 		}
 	},
 
 	bs: input_binding => {
 		if (!isBinding(input_binding)) throw new Error("Invalid input binding")
-		return {
-			doNotAddParentesis: true,
-			value: bs(<Binding>input_binding),
-		}
+		return { doNotAddParentesis: true, value: bs(input_binding as Binding) }
 	},
 
 	vs: input_variable => {
 		if (!isVariable(input_variable)) throw new Error("Invalid input binding")
-		return {
-			doNotAddParentesis: true,
-			value: vs(<Variable>input_variable),
-		}
+		return { doNotAddParentesis: true, value: vs(input_variable as Variable) }
 	},
 
-	/**
-	 * Return a translatable string
-	 * @param key
-	 * @returns
-	 */
 	translatable: key => {
+		requireArgs("translatable", [key], 1)
 		return {
 			genBindings: [],
 			value: `'%' + ${key}`,
 		}
 	},
 
-	/**
-	 * Return a binary of int32 number in string
-	 * @param value
-	 * @param bait
-	 * @returns
-	 */
-	// bin: value => {
-	// 	const {} = intToBin(value)
-
-	// 	return {
-	// 		value,
-	// 	}
-	// },
-
-	/**
-	 *  Generate value bindings
-	 * @param value
-	 * @param bait
-	 * @returns
-	 */
 	bind: (value, bait) => {
-		const ret = RandomBindingString()
-
-		if (!bait) {
-			throw new Error("Bait is required")
-		}
-
+		requireArgs("bind", [value, bait], 2)
+		const target = RandomBindingString()
 		return {
-			genBindings: [{ source: `((${bait} - ${bait}) + ${value})`, target: ret }],
-			value: ret,
+			genBindings: [{ source: `((${bait} - ${bait}) + ${value})`, target }],
+			value: target,
 		}
 	},
 
-	/**
-	 * Return a int of float number, because string in JSON-UI cannot read it.
-	 * @param input
-	 * @returns
-	 */
 	int: input => {
-		const ret = RandomBindingString()
+		requireArgs("int", [input], 1)
+		const target = RandomBindingString()
 		return {
-			genBindings: [{ source: `${input}`, target: ret }],
-			value: ret,
+			genBindings: [{ source: `${input}`, target }],
+			value: target,
 		}
 	},
-} satisfies Record<string, Callback>
+}
 
-Object.entries(defaultFunctions).forEach(([key, value]) => FunctionMap.set(key, value))
-if (bindingFuntions)
-	Object.entries(bindingFuntions).forEach(([key, value]) => {
-		// @ts-ignore
-		FunctionMap.set(key, (...args) => {
-			const { generate_bindings, return_value } = value(...args)
-			if (generate_bindings) {
-				const resolve = ResolveBinding(new Map(), ...(generate_bindings as BindingItem[]))
-				return {
-					genBindings: resolve.map(({ source_property_name, target_property_name }) => ({
-						source: source_property_name!,
-						target: target_property_name!,
-					})),
-					value: return_value,
-				}
-			}
+for (const [key, fn] of Object.entries(defaultFunctions)) {
+	FunctionMap.set(key, fn)
+}
 
+if (bindingFunctions) {
+	for (const [key, customFn] of Object.entries(bindingFunctions)) {
+		FunctionMap.set(key, (...args: Expression[]) => {
+			const { generate_bindings, return_value } = customFn(...args)
+			if (!generate_bindings) return { value: return_value }
+
+			const resolved = ResolveBinding(new Map(), ...(generate_bindings as BindingItem[]))
 			return {
+				genBindings: resolved.map(({ source_property_name, target_property_name }) => ({
+					source: source_property_name!,
+					target: target_property_name!,
+				})),
 				value: return_value,
 			}
 		})
-	})
+	}
+}

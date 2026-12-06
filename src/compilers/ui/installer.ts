@@ -1,11 +1,12 @@
-import os from "os"
-import path from "path"
 import fs from "fs"
 import fsp from "fs/promises"
+import os from "os"
+import path from "path"
+import jsonc from "jsonc-parser"
 import { config } from "../Configuration.js"
+import { Log } from "../PreCompile.js"
 import { BuildCache } from "./buildcache.js"
 import { version } from "./manifest.js"
-import { Log } from "../PreCompile.js"
 
 interface PackInfo {
 	pack_id: string
@@ -15,7 +16,7 @@ interface PackInfo {
 
 export interface PathInfo<Platform = NodeJS.Platform> {
 	os: Platform
-	isGdk: Platform extends "win32" ? boolean : never
+	isGdk: boolean
 	gamepath: string | null
 }
 
@@ -29,163 +30,166 @@ function getGlobalResourcePackFile(gamepath: string) {
 	return path.join(gamepath, "minecraftpe/global_resource_packs.json")
 }
 
-async function readGlobalRspFile(filepath: string) {
+async function readGlobalRspFile(filepath: string): Promise<PackInfo[] | null> {
 	try {
-		if (await fsp.stat(filepath)) {
-			return JSON.parse(await fsp.readFile(filepath, "utf-8")) as PackInfo[]
-		}
-	} catch (error) {
+		const parsed = jsonc.parse(await fsp.readFile(filepath, "utf-8"))
+		return Array.isArray(parsed) ? (parsed as PackInfo[]) : null
+	} catch {
 		return null
 	}
 }
 
 async function writeGlobalRspFile(filepath: string, data: PackInfo[]) {
 	try {
-		await fsp.writeFile(filepath, JSON.stringify(data), "utf-8")
-	} catch (error) {
+		await fsp.writeFile(filepath, JSON.stringify(data, null, 2), "utf-8")
+	} catch {
 		return null
 	}
 }
 
-export async function enable(uuid: string, version: [number, number, number], filepath: string) {
-	try {
-		const globalRsp = await readGlobalRspFile(filepath)
-		if (!globalRsp) return null
-		const index = globalRsp.findIndex(data => data.pack_id === uuid)
-		if (index === -1) {
-			globalRsp.push({ pack_id: uuid, version })
-			await writeGlobalRspFile(filepath, globalRsp)
-			return true
-		} else if (globalRsp[index].version.join(".") !== version.join(".")) {
-			globalRsp[index].version = version
-			await writeGlobalRspFile(filepath, globalRsp)
-			return true
-		}
-		return false
-	} catch (error) {
-		return null
+export async function enable(uuid: string, packVersion: [number, number, number], filepath: string) {
+	let globalRsp = await readGlobalRspFile(filepath)
+	if (!globalRsp) {
+		if (!fs.existsSync(path.dirname(filepath))) return null
+		globalRsp = []
 	}
+
+	const existing = globalRsp.find(data => data.pack_id === uuid)
+	if (!existing) {
+		globalRsp.push({ pack_id: uuid, version: packVersion })
+		await writeGlobalRspFile(filepath, globalRsp)
+		return true
+	}
+
+	if (existing.version.join(".") !== packVersion.join(".")) {
+		existing.version = packVersion
+		await writeGlobalRspFile(filepath, globalRsp)
+		return true
+	}
+
+	return false
 }
 
 export async function disable(uuid: string, filepath: string) {
-	try {
-		let globalRsp = await readGlobalRspFile(filepath)
-		if (!globalRsp) return null
-		let isWrite = false
-		globalRsp = globalRsp.filter(data => {
-			if (data.pack_id === uuid) isWrite = true
-			return data.pack_id !== uuid
-		})
-		if (isWrite) {
-			await writeGlobalRspFile(filepath, globalRsp)
-			return true
-		} else return false
-	} catch (error) {
-		return null
+	const globalRsp = await readGlobalRspFile(filepath)
+	if (!globalRsp) return null
+
+	const filtered = globalRsp.filter(data => data.pack_id !== uuid)
+	if (filtered.length === globalRsp.length) return false
+
+	await writeGlobalRspFile(filepath, filtered)
+	return true
+}
+
+async function getRspTargets(filterConfiguredGdkUser: boolean): Promise<{ label?: string; file: string }[]> {
+	if (!pathinfo.gamepath) return []
+
+	if (!pathinfo.isGdk) {
+		return [{ file: getGlobalResourcePackFile(pathinfo.gamepath) }]
 	}
+
+	const usersRoot = path.join(pathinfo.gamepath, "../../..")
+	const configuredId = config.compiler?.gdkUserId
+	let userIds: string[]
+
+	if (filterConfiguredGdkUser && configuredId && /^\d+$/.test(configuredId)) {
+		userIds = [configuredId]
+	} else {
+		const entries = await fsp.readdir(usersRoot)
+		userIds = filterConfiguredGdkUser ? entries.filter(id => id !== "Shared") : entries
+	}
+
+	return userIds.map(id => ({
+		label: id,
+		file: getGlobalResourcePackFile(path.join(usersRoot, id, "games/com.mojang")),
+	}))
 }
 
 export async function enableRSP() {
-	if (pathinfo.isGdk && pathinfo.gamepath) {
-		const ids: string[] = [],
-			gamepath = path.join(pathinfo.gamepath, "../../..")
-		if (config.compiler?.gdkUserId && /^\d+$/.test(config.compiler.gdkUserId)) ids.push(config.compiler.gdkUserId)
-		else
-			ids.push(...(await fsp.readdir(gamepath, { withFileTypes: false })).filter((id: string) => id !== "Shared"))
+	const targets = await getRspTargets(true)
+	if (!targets.length) return
 
-		const [uuid] = await Promise.all([BuildCache.get<[string, string]>("uuid")])
+	const uuid = await BuildCache.get<[string, string]>("uuid")
+	if (!uuid) return
 
-		if (!uuid) return
-		await Promise.all(
-			ids.map(async (id: string) =>
-				enable(uuid[0]!, version, getGlobalResourcePackFile(path.join(gamepath, id, "games/com.mojang"))).then(
-					v => {
-						if (v) {
-							Log("INFO", "Resource Pack enabled automaticly for " + id)
-						}
-					},
-				),
-			),
-		)
-	} else if (pathinfo.gamepath) {
-		const [uuid] = await Promise.all([BuildCache.get<[string, string]>("uuid")])
-		if (!uuid) return
-		await enable(uuid[0]!, version, getGlobalResourcePackFile(pathinfo.gamepath)).then(v => {
-			if (v) {
-				Log("INFO", "Resource Pack enabled automaticly")
+	await Promise.all(
+		targets.map(async ({ label, file }) => {
+			if (await enable(uuid[0], version, file)) {
+				Log("INFO", `Resource Pack enabled automaticly${label ? ` for ${label}` : ""}`)
 			}
-		})
-	}
+		}),
+	)
 }
 
 export async function disableRSP() {
-	if (pathinfo.isGdk && pathinfo.gamepath) {
-		const gamepath = path.join(pathinfo.gamepath, "../../..")
-		const [uuid] = await Promise.all([BuildCache.get<[string, string]>("uuid")])
-		if (!uuid) return
-		await Promise.all(
-			(await fsp.readdir(gamepath, { withFileTypes: false })).map(async (id: string) =>
-				disable(uuid[0]!, getGlobalResourcePackFile(path.join(gamepath, id, "games/com.mojang"))).then(v => {
-					if (v) {
-						Log("INFO", "Resource Pack disabled automaticly for " + id)
-					}
-				}),
-			),
-		)
-	} else if (pathinfo.gamepath) {
-		const [uuid] = await Promise.all([BuildCache.get<[string, string]>("uuid")])
-		if (!uuid) return
-		await disable(uuid[0]!, getGlobalResourcePackFile(pathinfo.gamepath)).then(v => {
-			if (v) {
-				Log("INFO", "Resource Pack disabled automaticly")
+	const targets = await getRspTargets(false)
+	if (!targets.length) return
+
+	const uuid = await BuildCache.get<[string, string]>("uuid")
+	if (!uuid) return
+
+	await Promise.all(
+		targets.map(async ({ label, file }) => {
+			if (await disable(uuid[0], file)) {
+				Log("INFO", `Resource Pack disabled automaticly${label ? ` for ${label}` : ""}`)
 			}
-		})
+		}),
+	)
+}
+
+function resolveGdkSharedPath(appDataRoaming: string): string | null {
+	const edition = config.compiler?.importToPreview ? "Minecraft Bedrock Preview" : "Minecraft Bedrock"
+	const gdkPath = path.join(appDataRoaming, edition, "Users/Shared/games/com.mojang")
+	if (fs.existsSync(gdkPath)) {
+		pathinfo.isGdk = true
+		return gdkPath
 	}
+	return null
 }
 
 export function getGamedataPath() {
 	switch (pathinfo.os) {
 		case "win32": {
 			if (/Windows (10|11)/.test(os.version())) {
-				let gamedata = path.join(
-					process.env.APPDATA!,
-					config.compiler?.importToPreview ? "Minecraft Bedrock Preview" : "Minecraft Bedrock",
-					"\\Users\\Shared\\games\\com.mojang",
-				)
+				const gdkPath = resolveGdkSharedPath(process.env.APPDATA!)
+				if (gdkPath) return (pathinfo.gamepath = gdkPath)
 
-				if (fs.existsSync(gamedata)) {
-					pathinfo.isGdk = true
-					return (pathinfo.gamepath = gamedata)
-				}
-
-				gamedata = path.join(
+				const isPreview = config.compiler?.importToPreview
+				const uwpPath = path.join(
 					process.env.LOCALAPPDATA!,
 					"Packages",
-					config.compiler?.importToPreview
+					isPreview
 						? "Microsoft.MinecraftWindowsBeta_8wekyb3d8bbwe"
 						: "Microsoft.MinecraftUWP_8wekyb3d8bbwe",
-					"LocalState\\games\\com.mojang",
+					"LocalState/games/com.mojang",
 				)
-
-				if (fs.existsSync(gamedata)) {
-					return (pathinfo.gamepath = gamedata)
+				if (fs.existsSync(uwpPath)) {
+					return (pathinfo.gamepath = uwpPath)
 				}
 			}
+			break
 		}
 
 		case "linux": {
-			const gamedata = path.join(process.env.HOME!, "/.local/share/mcpelauncher/games/com.mojang")
-			if (fs.existsSync(gamedata)) return (pathinfo.gamepath = gamedata)
-			else {
-				return (pathinfo.gamepath = path.join(
-					process.env.HOME!,
-					"/.var/app/io.mrarm.mcpelauncher/data/mcpelauncher/games/com.mojang",
-				))
+			const dataHome = process.env.XDG_DATA_HOME || path.join(process.env.HOME!, ".local/share")
+			const bolAppData = path.join(
+				dataHome,
+				"bedrock-on-linux/compatdata/pfx/drive_c/users/steamuser/AppData/Roaming",
+			)
+			const bolGdkPath = resolveGdkSharedPath(bolAppData)
+			if (bolGdkPath) return (pathinfo.gamepath = bolGdkPath)
+
+			const mcpelauncherPaths = [
+				path.join(dataHome, "mcpelauncher/games/com.mojang"),
+				path.join(process.env.HOME!, ".var/app/io.mrarm.mcpelauncher/data/mcpelauncher/games/com.mojang"),
+			]
+			for (const candidate of mcpelauncherPaths) {
+				if (fs.existsSync(candidate)) return (pathinfo.gamepath = candidate)
 			}
+			break
 		}
 
-		default: {
-			console.warn(`Your platform is not supported the install feature yet! \nYour OS version: ${os.version()}`)
-		}
+		default:
+			console.warn(`Your platform is not supported the install feature yet!\nYour OS version: ${os.version()}`)
 	}
 }
