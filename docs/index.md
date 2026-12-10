@@ -22,6 +22,17 @@ title: AsaJS Documentation
 | [Modifying Vanilla UI](./ui/modify.md) | `Modify()`: insert, replace and remove controls, bindings and button mappings in the game's own UI |
 | [Animations](./ui/animations.md) | `Animation`, keyframes, smart animation modes |
 
+### Tutorials
+| Page | What it covers |
+|---|---|
+| [Adding HUD Elements](./tutorials/adding-hud-elements.md) | Add images and labels to the HUD with `Modify("hud", "root_panel")` |
+| [Aseprite Animations](./tutorials/aseprite-animations.md) | Play an Aseprite sprite sheet with `AsepriteFlipBookKeyframe` |
+| [Buttons and Toggles](./tutorials/buttons-and-toggles.md) | Vanilla buttons, toggles, hover text and click animations |
+| [Dynamic Content Generation](./tutorials/dynamic-content-generation.md) | Factories and grids |
+| [Modifying Server Forms](./tutorials/modifying-server-forms.md) | Custom action and modal forms that don't overlap vanilla |
+| [Preserve Title Texts](./tutorials/preserve-title-texts.md) | A reusable label that keeps title text containing a keyword |
+| [Type Conversion](./tutorials/type-conversion.md) | String, number, float and boolean conversions in bindings |
+
 ### Advanced
 | Page | What it covers |
 |---|---|

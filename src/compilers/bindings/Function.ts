@@ -217,13 +217,35 @@ export const defaultFunctions: Record<string, Callback> = {
 		}
 	},
 
-	int: input => {
-		requireArgs("int", [input], 1)
-		const target = RandomBindingString()
-		return {
-			genBindings: [{ source: `${input}`, target }],
-			value: target,
+	int: (input, length) => {
+		requireArgs("int", [input, length], 2)
+		if (!isNumber(length) || !Number.isInteger(+length) || +length < 1 || +length > 9) {
+			throw new Error("Function 'int' requires a digit count between 1 and 9")
 		}
+
+		const genBindings: GenBinding[] = []
+		const absolute = defaultFunctions.abs(input)
+		genBindings.push(...absolute.genBindings!)
+
+		// Peel off one decimal digit per step, from the highest one down.
+		let rest = absolute.value
+		const digits: string[] = []
+		for (let i = +length - 1; i >= 0; i--) {
+			const unit = 10 ** i
+			const steps = Array.from({ length: 9 }, (_, c) => `(${rest} >= ${(c + 1) * unit})`).join(" + ")
+			const digit = RandomBindingString()
+			genBindings.push({ source: `(${unit} * (${steps}))`, target: digit })
+			digits.push(digit)
+
+			if (i === 0) break
+			const next = RandomBindingString()
+			genBindings.push({ source: `(${rest} - ${digit})`, target: next })
+			rest = next
+		}
+
+		const value = RandomBindingString()
+		genBindings.push({ source: `((${digits.join(" + ")}) * (1 - (${input} < 0) * 2))`, target: value })
+		return { genBindings, value }
 	},
 }
 

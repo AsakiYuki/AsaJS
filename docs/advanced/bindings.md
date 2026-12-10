@@ -69,7 +69,7 @@ If a binding has `source_control_name`, every variable in the expression is read
 | `sqrt(n)` | Square root (iterative; negative input yields `-1`) |
 | `vector_length(x, y, z)` | √(x² + y² + z²) |
 | `new(expr)` | Store `expr` in a fresh binding and return it |
-| `int(x)` | Same as `new(x)` (forces a fresh binding) |
+| `int(x, digits)` | Truncate a float toward zero; `digits` (1-9, a literal) is the max number of integer digits. `int(6.7, 1)` is `6`, `int(-45.5, 2)` is `-45` |
 | `bind(value, bait)` | Re-evaluate `value` whenever `bait` changes |
 | `cache_value(cache, override, is_read)` | `is_read ? cache : override` |
 | `strlen(str)` | String length (`str` must contain a binding) |
